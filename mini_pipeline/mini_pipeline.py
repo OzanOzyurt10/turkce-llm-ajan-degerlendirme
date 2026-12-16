@@ -27,9 +27,12 @@ Kullanim:
 import argparse
 import copy
 import json
+from datetime import date
 import os
 import time
 from collections import defaultdict
+
+from normallestirme import ISTEM_KURALLARI, normallestir
 from datetime import datetime
 
 # Tarih sabit: "bu cuma", "yarin" gibi ifadelerin dogru cevabi degismesin.
@@ -294,7 +297,7 @@ def expected_db(task):
 # ----------------------------------------------------------------------------
 # 4) Ajan dongusu
 # ----------------------------------------------------------------------------
-def run_agent(model, user_message, db, max_steps=10, completion_fn=None, bekle=0.0):
+def run_agent(model, user_message, db, max_steps=10, completion_fn=None, bekle=0.0, system_prompt=None):
     extra = {}
     if completion_fn is None:
         import litellm
@@ -302,7 +305,7 @@ def run_agent(model, user_message, db, max_steps=10, completion_fn=None, bekle=0
         completion_fn = litellm.completion
         extra = {"num_retries": 3}  # ucretsiz API'lerde hiz sinirina takilirsa bekleyip tekrar dene
 
-    messages = [{"role": "system", "content": SYSTEM_PROMPT},
+    messages = [{"role": "system", "content": system_prompt or SYSTEM_PROMPT},
                 {"role": "user", "content": user_message}]
     tokens = {"input": 0, "output": 0}
     for _ in range(max_steps):
@@ -343,6 +346,8 @@ def main():
                    help="her model istegi oncesi beklenecek saniye (or. dakikada 5 istek icin 13)")
     p.add_argument("--devam", action="store_true",
                    help="--out dosyasinda hatasiz tamamlanmis denemeleri atla, yalnizca eksikleri calistir")
+    p.add_argument("--mudahale", default="yok", choices=["yok", "normallestirme", "istem", "ikisi"],
+                   help="AS3 mudahalesi: Turkce mesajlara normallestirme notu ve/veya sistem istemine Turkce kurallar")
     p.add_argument("--oracle", action="store_true",
                    help="LLM cagirmadan gorevlerin cozulebilir oldugunu dogrula")
     a = p.parse_args()
@@ -393,7 +398,11 @@ def main():
                             continue
                         db = fresh_db()
                         try:
-                            messages, tok = run_agent(a.model, text, db, bekle=a.bekle)
+                            agent_text = text
+                            if a.mudahale in ("normallestirme", "ikisi") and v != "en":
+                                agent_text = normallestir(text, date.fromisoformat(TODAY))
+                            prompt = SYSTEM_PROMPT + (ISTEM_KURALLARI if a.mudahale in ("istem", "ikisi") else "")
+                            messages, tok = run_agent(a.model, agent_text, db, bekle=a.bekle, system_prompt=prompt)
                             ok, err = (db == target), None
                         except Exception as e:  # API hatasi vb. -> kaldi say, devam et
                             messages, tok, ok, err = [], {"input": 0, "output": 0}, False, repr(e)
@@ -402,7 +411,8 @@ def main():
                         f.write(json.dumps({"task": task["id"], "tags": task["tags"], "variant": v,
                                             "phrasing": ph, "text": text,
                                             "trial": trial, "passed": ok, "error": err,
-                                            "model": a.model, "tokens": tok, "messages": messages},
+                                            "model": a.model, "mudahale": a.mudahale,
+                                            "tokens": tok, "messages": messages},
                                            ensure_ascii=False) + "\n")
                         f.flush()  # yarida kesilirse tamamlanan denemeler kaybolmasin
                         print(f"  {'GECTI' if ok else 'KALDI'}  {label}" + (f"  [{err}]" if err else ""))

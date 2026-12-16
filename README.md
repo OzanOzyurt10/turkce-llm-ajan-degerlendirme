@@ -4,7 +4,7 @@
 
 İTÜ Bilgisayar Mühendisliği bitirme projesi · Ozan Özyurt · Danışman: Nizamettin Aydın · Eş danışman: Fikret Sivrikaya
 
-> **Durum (16 Aralık 2026):** Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve τ²-bench için ilk Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor.
+> **Durum (16 Aralık 2026):** Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve τ²-bench için ilk Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor. AS3'ün ilk müdahalesi (Türkçe normalleştirme katmanı) yazıldı ve sınandı.
 
 ---
 
@@ -226,11 +226,42 @@ Müşteri ve ajan talimatları model çağırmadan oluşturulup incelendi (`tau2
 
 - **Görevler:** Perakende alanının sabit 50 görevinden, yalnızca veritabanı durumuyla puanlanan 32 görev içinden 20'si (`tau2_turkce/pilot_20.json`). Dağılım: 6 değişim, 5 adres değişikliği, 3 iade, 5 bekleyen sipariş, 1 aktarım; 10 kadın, 10 erkek müşteri. Doğal dil denetimi içeren görevler dışarıda bırakıldı, çünkü τ²-bench bu denetimde hakem olarak sabit bir kapalı model kullanıyor.
 - **Koşullar:** `en`, `tr`, `tr-x-zor`.
-- **Model:** Ajan ve müşteri rolünde qwen3:4b, yerel (Ollama, 16k bağlam), 100 adım sınırı.
+- **Model:** Ajan ve müşteri rolünde qwen3:4b-instruct (düşünmeyen sürüm), yerel (Ollama, 16k bağlam), 100 adım sınırı.
 - **Maliyet gerekçesi:** Perakende politikası ve 16 araç tanımı her ajan çağrısında ~4.700 token tutuyor. Yayımlanmış GPT-4.1 sonuçlarında bir görev ortalama 64.000 token harcamış. Ücretsiz API katmanları bu yük için yetersiz.
 - **Analiz:** `tau2_turkce/tau2_analiz.py` başarı oranını, hata türünü, konuşma uzunluğunu, token kullanımını ve dil tutarlılığını çıkarır. Betik, τ²-bench'in yayımlanmış GPT-4.1 perakende sonucunu (%74) aynen yeniden üretti.
 
 **Pilot sonuçları:** Pilot yürütülüyor, sonuçlar burada yayımlanacak.
+
+### 8.3 İlk τ²-bench denemelerinden yöntem dersleri
+
+Tek görevlik denemeler (görev 6, Türkçe müşteri) pilot öncesinde üç sorun ortaya çıkardı:
+
+1. **Düşünen model konuşmayı bozuyor.** Ollama'da `qwen3:4b` etiketi [düşünen 2507 sürümünü](https://ollama.com/library/qwen3/tags) gösteriyor. Bu model iç düşüncesini mesaj içeriğine yazdığı için müşteri simülatörü Türkçe mesaj yerine "Okay, let's see. The user is Mei Kovacs…" gibi İngilizce iç düşünceler gönderdi. LiteLLM'in `reasoning_effort: none` ayarı bunu kapatmadı. Bir görev 35 dakika sürdü. Düşünmeyen `qwen3:4b-instruct` sürümüne geçilince konuşma tamamen Türkçe oldu ve görev yaklaşık 4 dakikaya indi. **Ders:** Müşteri simülatörü olarak düşünen modeller, düşünce metni ayrıştırılmadıkça kullanılmamalı.
+2. **Küçük müşteri simülatörü konuşmayı bitiremiyor.** qwen3:4b-instruct görev tamamlanınca `###STOP###` üretmek yerine "Elinize sağlık!" döngüsüne girip 100 adım sınırına ulaştı. Senaryoda olmayan ayrıntılar da uydurdu ("mavi" masa lambası).
+3. **Küçük ajan işlemi yapmadan yaptığını söylüyor.** Ajan değişim aracını hiç çağırmadan işlemi tamamladığını bildirdi ve bir kargo takip numarası uydurdu. Veritabanı tabanlı ölçüt bu hatayı yakalıyor.
+
+Bu nedenle pilot sonuçları küçük bir modelin tabanını gösterecektir. Güvenilir bir karşılaştırma için en azından müşteri simülatörünün güçlü bir model olması gerekir; τ²-bench yazarları bu rol için GPT-4.1 kullanmıştır.
+
+## 8.4 AS3: Normalleştirme katmanı ve istem müdahalesi
+
+İlk müdahale `mini_pipeline/normallestirme.py` dosyasındadır. Kullanıcı mesajı ajana ulaşmadan önce Türkçe göreli tarih ve sayı ifadelerini bulur, ölçünlü karşılıklarını mesajın sonuna bir not olarak ekler. Mesajın kendisi değiştirilmez.
+
+```
+TR100200302 haftaya saliya kalsin
+
+[Normalization] 'haftaya saliya' = 2026-11-24 (Tuesday)
+```
+
+- **Kapsam:**
+  - göreli tarihler: bugün, yarın, öbür gün; bu / haftaya / gelecek hafta / önümüzdeki hafta + gün adı,
+  - Türkçe sırayla yazılmış mutlak tarihler: 20.11.2026, 24 Kasım,
+  - Türkçe biçimli sayılar: 1.250,50,
+  - yazıyla tutarlar: "bin ikiyuzelli lira elli kurus".
+- Türkçe karakterli ve karaktersiz yazımın ikisi de desteklenir.
+- **Sınama** (`test_normallestirme.py`): Mini düzenekteki 36 Türkçe söyleyişin 36'sında doğru tarih ve tutar bulundu, gereksiz not eklenmedi. Katman yazılırken görülmemiş, farklı kalıplardaki 15 ifadenin 15'i de doğru çözüldü.
+- **Kapsam dışı:** Ad eşleştirme bu katmanda yapılmaz, çünkü "sukru"daki hangi harfin "ş" olduğu bilinemez. Bu iş ikinci müdahaleye, sistem istemine eklenen Türkçe kurallara (`ISTEM_KURALLARI`) bırakılmıştır. Kurallar şunları anlatır: Türkçe göreli tarihler, ondalık virgülü, Türkçe karaktersiz yazım ve ad aramasında karakterleri geri koyarak yeniden deneme.
+
+Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dört koşul karşılaştırılır (`windows/mudahale_calistir.bat`). Bu deney pilottan sonra yerelde çalıştırılacaktır.
 
 ## 9. Sınırlılıklar
 
@@ -261,6 +292,8 @@ Müşteri ve ajan talimatları model çağırmadan oluşturulup incelendi (`tau2
 │   └── ilerleme_raporu.pdf        # danışmana sunulan ilerleme raporu
 ├── mini_pipeline/                 # küçük, bağımsız deney düzeneği
 │   ├── mini_pipeline.py           # 6 görev × 3 biçim × 3 söyleyiş, 8 araç, durum tabanlı değerlendirme
+│   ├── normallestirme.py          # AS3: Türkçe tarih/sayı normalleştirme katmanı + istem kuralları
+│   ├── test_normallestirme.py     # katmanın 36 düzenek + 15 ayrı ifade üzerinde sınanması
 │   ├── analiz.py                  # başarı, otomatik hata türü, dil tutarlılığı, token; CSV çıktısı
 │   ├── incele.py                  # kalan denemelerin konuşmalarını okunur biçimde gösterir
 │   ├── sonuclar/                  # ham konuşma kayıtları (jsonl) ve analiz çıktıları
@@ -286,6 +319,8 @@ python mini_pipeline.py --oracle                                   # görevlerin
 python mini_pipeline.py --model ollama_chat/qwen3:4b --out sonuc.jsonl            # tüm söyleyişler
 python mini_pipeline.py --model ollama_chat/qwen3:4b --tek-ifade --trials 3       # ilk deneylerdeki düzen
 python analiz.py sonuc.jsonl --kalanlar                            # başarı, hata türü, dil tutarlılığı
+python test_normallestirme.py                                      # normalleştirme katmanının sınaması
+python mini_pipeline.py --model ollama_chat/qwen3:4b-instruct --mudahale ikisi --out m.jsonl   # AS3
 ```
 
 Model adı LiteLLM biçimindedir: `ollama_chat/<model>`, `groq/<model>`, `gemini/<model>` gibi. Ücretsiz API katmanlarının hız sınırları için `--bekle <saniye>` ve yarım kalan çalıştırmalar için `--devam` kullanılabilir.
@@ -299,7 +334,7 @@ uv sync --python 3.12
 python ../tau2_turkce/kur.py .                 # paketleri ve betikleri yerleştir
 uv run tau2 languages validate tr
 uv run tau2 run --domain retail --language tr --task-ids 6 \
-  --agent-llm ollama_chat/qwen3:4b --user-llm ollama_chat/qwen3:4b \
+  --agent-llm ollama_chat/qwen3:4b-instruct --user-llm ollama_chat/qwen3:4b-instruct \
   --agent-llm-args '{"temperature": 0, "num_ctx": 16384}' \
   --user-llm-args '{"temperature": 0, "num_ctx": 16384}' \
   --communicate-scorer substring --max-steps 100 --save-to deneme_tr
