@@ -242,7 +242,9 @@ Tek görevlik denemeler (görev 6, Türkçe müşteri) pilot öncesinde üç sor
 
 Bu nedenle pilot sonuçları küçük bir modelin tabanını gösterecektir. Güvenilir bir karşılaştırma için en azından müşteri simülatörünün güçlü bir model olması gerekir; τ²-bench yazarları bu rol için GPT-4.1 kullanmıştır.
 
-### 8.4 AS3: Normalleştirme katmanı ve istem müdahalesi
+### 8.4 AS3: Normalleştirme katmanı ve istem müdahalesi (ön prototip)
+
+> Bu bölüm erken bir prototiptir. Normalleştirme katmanının asıl tasarımı, UHeM'deki ana deneylerin hata dağılımı belli olduktan sonra yapılacaktır. Aşağıdaki kod yalnızca mini düzenekteki hataların bu yolla giderilebilir olduğunu gösterir.
 
 İlk müdahale `mini_pipeline/normallestirme.py` dosyasındadır. Kullanıcı mesajı ajana ulaşmadan önce Türkçe göreli tarih ve sayı ifadelerini bulur, ölçünlü karşılıklarını mesajın sonuna bir not olarak ekler. Mesajın kendisi değiştirilmez.
 
@@ -261,7 +263,7 @@ TR100200302 haftaya saliya kalsin
 - **Sınama** (`test_normallestirme.py`): Mini düzenekteki 36 Türkçe söyleyişin 36'sında doğru tarih ve tutar bulundu, gereksiz not eklenmedi. Katman yazılırken görülmemiş, farklı kalıplardaki 15 ifadenin 15'i de doğru çözüldü.
 - **Kapsam dışı:** Ad eşleştirme bu katmanda yapılmaz, çünkü "sukru"daki hangi harfin "ş" olduğu bilinemez. Bu iş ikinci müdahaleye, sistem istemine eklenen Türkçe kurallara (`ISTEM_KURALLARI`) bırakılmıştır. Kurallar şunları anlatır: Türkçe göreli tarihler, ondalık virgülü, Türkçe karaktersiz yazım ve ad aramasında karakterleri geri koyarak yeniden deneme.
 
-Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dört koşul karşılaştırılır (`windows/mudahale_calistir.bat`). Bu deney pilottan sonra yerelde çalıştırılacaktır.
+Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dört koşul karşılaştırılabilir (`windows/mudahale_calistir.bat`). Müdahale deneyleri, sağlam düzenek UHeM'de kurulduktan sonra yapılacaktır.
 
 ## 9. Sınırlılıklar
 
@@ -277,10 +279,10 @@ Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dör
 |---|---|---|
 | Kasım 2026 ✓ | Literatür, yöntem, mini düzenek, ilk deneyler | Proje planı, ilk bulgular |
 | Aralık 2026 (sürüyor) | τ²-bench'e geçiş, Türkçe dil paketleri, 20 görevlik pilot | Pilot sonuçları |
-| Ocak 2027 | Güçlük sınıflamasının kesinleştirilmesi, bölgesel Türkçe veritabanı (LanguageFactory), ara rapor; UHeM'e GPU kotası sorusu | Yerelleştirme kılavuzu, ara rapor |
-| Şubat–Mart 2027 | 60–80 görevlik Türkçe set, elle doğrulama; UHeM başvurusu | Etiketli Türkçe görev seti |
+| Ocak 2027 | **Sağlam değerlendirme düzeneği:** τ²-bench'in İTÜ UHeM'e taşınması (vLLM ile büyük açık modeller, güçlü müşteri simülatörü), tekrarlanabilirlik ve tutarlılık sınamaları; güçlük sınıflamasının kesinleştirilmesi, ara rapor | Çalışan UHeM düzeneği, ara rapor |
+| Şubat–Mart 2027 | 60–80 görevlik Türkçe set, elle doğrulama; bölgesel Türkçe veritabanı (LanguageFactory) | Etiketli Türkçe görev seti |
 | Nisan 2027 | Ana deneyler: 4–6 model, tüm kademeler, ≥3 tekrar; büyük açık modeller UHeM'de | AS1 sonuçları |
-| Mayıs 2027 | Hata çözümlemesi ve üç müdahale | AS2 ve AS3 sonuçları |
+| Mayıs 2027 | Hata çözümlemesi; ana deneylerin hata dağılımına göre normalleştirme katmanının tasarımı ve müdahale deneyleri (UHeM) | AS2 ve AS3 sonuçları |
 | Haziran 2027 | Bitirme raporu ve sunum | Rapor, sunum; isteğe bağlı τ²-bench katkısı |
 
 ## 11. Depo yapısı
