@@ -139,7 +139,7 @@ GPU erişimi sağlanırsa (İTÜ UHeM) küçük bir açık modelin Türkçe ajan
 
 Her görevin doğru çözümüyle çözülebilir olduğu otomatik olarak doğrulanır (`--oracle`).
 
-### 7.2 qwen3:4b (yerel, 3 tekrar, 54 deneme)
+### 7.2 qwen3:4b (yerel, düşünen 2507 sürümü, 3 tekrar, 54 deneme)
 
 | Görev | Denediği güçlük | İngilizce | Türkçe | Güçlük eklenmiş Türkçe |
 |---|---|---|---|---|
@@ -242,7 +242,7 @@ Tek görevlik denemeler (görev 6, Türkçe müşteri) pilot öncesinde üç sor
 
 Bu nedenle pilot sonuçları küçük bir modelin tabanını gösterecektir. Güvenilir bir karşılaştırma için en azından müşteri simülatörünün güçlü bir model olması gerekir; τ²-bench yazarları bu rol için GPT-4.1 kullanmıştır.
 
-## 8.4 AS3: Normalleştirme katmanı ve istem müdahalesi
+### 8.4 AS3: Normalleştirme katmanı ve istem müdahalesi
 
 İlk müdahale `mini_pipeline/normallestirme.py` dosyasındadır. Kullanıcı mesajı ajana ulaşmadan önce Türkçe göreli tarih ve sayı ifadelerini bulur, ölçünlü karşılıklarını mesajın sonuna bir not olarak ekler. Mesajın kendisi değiştirilmez.
 
