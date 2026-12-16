@@ -16,7 +16,7 @@ gercekten yaptigi arac cagrilari karsilastirilarak belirlenir:
   yanlis_islem         beklenmeyen bir yazma islemi yapildi
   gereksiz_aktarim     gerekmedigi halde musteri temsilcisine aktarildi
   eksik_islem          beklenen islemlerin bir kismi yapildi
-  konusma_hatasi       konusma hata ya da adim siniri ile bitti
+  konusma_hatasi       islemler dogru gorunuyor ama konusma hata ya da adim siniri ile bitti
 """
 import csv
 import json
@@ -62,8 +62,6 @@ def classify(sim, task):
     if ri is not None and ri.reward == 1.0:
         return None
     term = str(getattr(sim.termination_reason, "value", sim.termination_reason))
-    if term not in ("user_stop", "agent_stop"):
-        return "konusma_hatasi"
     expected = [a for a in task.evaluation_criteria.actions if is_write(a.name)]
     done = [(n, a) for n, a in tool_calls(sim) if is_write(n)]
     exp_names = Counter(a.name for a in expected)
@@ -88,6 +86,9 @@ def classify(sim, task):
             return "yanlis_arguman:" + ",".join(diff)
     if sum(done_names.values()) < sum(exp_names.values()):
         return "eksik_islem"
+    # islemler dogru gorunuyor ama sonuc tutmadi: konusma hata/adim siniriyla bittiyse onu yaz
+    if term not in ("user_stop", "agent_stop"):
+        return "konusma_hatasi"
     return "diger"
 
 
@@ -102,7 +103,12 @@ def usage_tokens(sim):
 
 def analyse(path):
     path = Path(path)
-    res = Results.load(path)
+    # tau2 kayitlari ya klasor (results.json + simulations/) ya da tek bir results.json
+    # dosyasidir; klasorde simulations/ yoksa konusmalar results.json'in icindedir.
+    if path.is_dir() and not (path / "simulations").is_dir() and (path / "results.json").is_file():
+        res = Results.load(path / "results.json")
+    else:
+        res = Results.load(path)
     tasks = {t.id: t for t in res.tasks}
     info = res.info
     lang = getattr(info, "language", None) or "en"
@@ -139,6 +145,9 @@ def analyse(path):
     if tot_u:
         print(f"musteri mesajlari Turkce: {lang_user['tr']}/{tot_u}   "
               f"ajan mesajlari Turkce: {lang_agent['tr']}/{tot_a}")
+    if not rows:
+        print("(bu calistirmada tamamlanmis konusma yok)")
+        return path.name, {}
     out = path.parent / f"{path.name}_analiz.csv"
     with open(out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -151,7 +160,7 @@ def analyse(path):
 def main():
     runs = [analyse(p) for p in sys.argv[1:]]
     if len(runs) > 1:
-        common = set.intersection(*(set(k for k, _ in r.keys()) for _, r in runs))
+        common = set.intersection(*(set(k for k, _ in r.keys()) for _, r in runs if r)) if any(r for _, r in runs) else set()
         print(f"\n=== Ayni {len(common)} gorev uzerinde karsilastirma ===")
         for name, r in runs:
             vals = [v for (t, _), v in r.items() if t in common]
