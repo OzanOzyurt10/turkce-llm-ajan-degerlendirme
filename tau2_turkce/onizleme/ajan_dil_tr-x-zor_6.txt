@@ -1,0 +1,3 @@
+The customer is originally from Istanbul, Türkiye and writes in Turkish — expect Istanbul Turkish. This describes their linguistic and regional background, not necessarily their current physical location.
+Respond in Turkish using Latin script with correct Turkish characters; keep IDs, codes and catalog names exact where you must quote them; mirror the user's register and code-switching.
+Tool names, argument keys and enumerated values follow the tool schema. Use the canonical database values for tool arguments, including English names and addresses. Keep IDs, codes, email addresses, phone numbers and postal codes in their specified format.

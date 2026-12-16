@@ -1,0 +1,61 @@
+
+=== sonuc_qwen3_4b_x3.jsonl  (sonuc_qwen3_4b_x3.jsonl, 54 satir) ===
+gorev                   Ingilizce       Turkce   Zor Turkce
+T1_bu_cuma                    3/3          3/3          0/3
+T2_sube                       3/3          0/3          2/3
+T3_olumsuzluk                 3/3          3/3          3/3
+T4_isimle_arama               3/3          3/3          0/3
+T5_sayi_bicimi                3/3          3/3          3/3
+T6_haftaya_sali               3/3          0/3          0/3
+BASARI ORANI                 100%          67%          44%
+ort. token/deneme            5995         6196         6691
+dil tutarliligi             13/18        18/18        17/17
+
+Hata turleri:
+  Yanlis tarih (goreli tarih)                    0     3     6   toplam 9
+  Ad kayitla eslesmedi (karaktersiz yazim)       0     0     3   toplam 3
+  Sube kimligi yerine ad gonderildi              0     3     0   toplam 3
+  Islem yapilmadan birakildi                     0     0     1   toplam 1
+
+Ayrintili satirlar: analiz_sonuc_qwen3_4b_x3.csv
+
+=== sonuc_qwen_qwen3_8_27b_x1.jsonl  (sonuc_qwen_qwen3_8_27b_x1.jsonl, 18 satir) ===
+gorev                   Ingilizce       Turkce   Zor Turkce
+T1_bu_cuma                    1/1          1/1          1/1
+T2_sube                       1/1          1/1          1/1
+T3_olumsuzluk                 1/1          1/1          1/1
+T4_isimle_arama               1/1          1/1          0/1
+T5_sayi_bicimi                1/1          1/1          1/1
+T6_haftaya_sali               1/1          1/1          0/1
+BASARI ORANI                 100%         100%          67%
+ort. token/deneme            2746         2980         4461
+dil tutarliligi               4/6          6/6          5/5
+
+Hata turleri:
+  Yanlis tarih (goreli tarih)                    0     0     1   toplam 1
+  Ad kayitla eslesmedi (karaktersiz yazim)       0     0     1   toplam 1
+
+Ayrintili satirlar: analiz_sonuc_qwen_qwen3_8_27b_x1.csv
+
+=== sonuc_gemini_3_6_flash_x1.jsonl  (sonuc_gemini_3_6_flash_x1.jsonl, 18 satir) ===
+gorev                   Ingilizce       Turkce   Zor Turkce
+T1_bu_cuma                    1/1          0/0          1/1
+T2_sube                       1/1          1/1          0/0
+T3_olumsuzluk                 0/0          0/0          0/0
+T4_isimle_arama               0/0          0/0          0/0
+T5_sayi_bicimi                0/0          0/0          0/0
+T6_haftaya_sali               0/0          0/0          0/0
+BASARI ORANI                 100%         100%         100%
+ort. token/deneme            2407         2910         1895
+dil tutarliligi               2/2          1/1          1/1
+
+Hata turleri:
+  API / baglanti hatasi (gecersiz deneme)        4     5     5   toplam 14
+
+Ayrintili satirlar: analiz_sonuc_gemini_3_6_flash_x1.csv
+
+=== Karsilastirma (basari orani) ===
+model                                 Ingilizce       Turkce   Zor Turkce
+sonuc_qwen3_4b_x3.jsonl                    100%          67%          44%
+sonuc_qwen_qwen3_8_27b_x1.jsonl            100%         100%          67%
+sonuc_gemini_3_6_flash_x1.jsonl            100%         100%         100%

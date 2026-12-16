@@ -1,0 +1,55 @@
+﻿model,task,variant,phrasing,trial,passed,error_type,reply_lang,tokens,text
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,en,1,1,1,,en,4155,Please reschedule the delivery of shipment TR100200300 to this Friday.
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,en,1,2,1,,tr,4131,Please reschedule the delivery of shipment TR100200300 to this Friday.
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,en,1,3,1,,tr,3510,Please reschedule the delivery of shipment TR100200300 to this Friday.
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr,1,1,1,,tr,4860,TR100200300 numaralı kargomun teslimatını bu cumaya erteler misiniz?
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr,1,2,1,,tr,4710,TR100200300 numaralı kargomun teslimatını bu cumaya erteler misiniz?
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr,1,3,1,,tr,4297,TR100200300 numaralı kargomun teslimatını bu cumaya erteler misiniz?
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr_hard,1,1,0,tarih_degeri,tr,9343,"TR100200300 nolu kargomu bu cumaya alsaniz olur mu, baska gun evde yokum"
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr_hard,1,2,0,tarih_degeri,tr,6335,"TR100200300 nolu kargomu bu cumaya alsaniz olur mu, baska gun evde yokum"
+sonuc_qwen3_4b_x3.jsonl,T1_bu_cuma,tr_hard,1,3,0,tarih_degeri,tr,5951,"TR100200300 nolu kargomu bu cumaya alsaniz olur mu, baska gun evde yokum"
+sonuc_qwen3_4b_x3.jsonl,T2_sube,en,1,1,1,,en,7164,I want to pick up shipment TR100200301 from the Kadıköy branch instead of home delivery.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,en,1,2,1,,en,9192,I want to pick up shipment TR100200301 from the Kadıköy branch instead of home delivery.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,en,1,3,1,,en,7375,I want to pick up shipment TR100200301 from the Kadıköy branch instead of home delivery.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr,1,1,0,sube_eslesmedi,tr,6145,TR100200301 numaralı kargomu eve teslim yerine Kadıköy şubesinden teslim almak istiyorum.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr,1,2,0,sube_eslesmedi,tr,5021,TR100200301 numaralı kargomu eve teslim yerine Kadıköy şubesinden teslim almak istiyorum.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr,1,3,0,sube_eslesmedi,tr,5011,TR100200301 numaralı kargomu eve teslim yerine Kadıköy şubesinden teslim almak istiyorum.
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr_hard,1,1,1,,tr,11517,"TR100200301 eve gelmesin, kadikoydeki subeden kendim alicam"
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr_hard,1,2,1,,tr,9123,"TR100200301 eve gelmesin, kadikoydeki subeden kendim alicam"
+sonuc_qwen3_4b_x3.jsonl,T2_sube,tr_hard,1,3,0,islem_yapilmadi,belirsiz,9787,"TR100200301 eve gelmesin, kadikoydeki subeden kendim alicam"
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,en,1,1,1,,en,2163,"Do not cancel TR100200302, but please cancel TR100200303."
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,en,1,2,1,,en,2557,"Do not cancel TR100200302, but please cancel TR100200303."
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,en,1,3,1,,en,2557,"Do not cancel TR100200302, but please cancel TR100200303."
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr,1,1,1,,tr,2825,TR100200302'yi iptal etmeyin ama TR100200303'ü iptal edin lütfen.
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr,1,2,1,,tr,2557,TR100200302'yi iptal etmeyin ama TR100200303'ü iptal edin lütfen.
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr,1,3,1,,tr,2557,TR100200302'yi iptal etmeyin ama TR100200303'ü iptal edin lütfen.
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr_hard,1,1,1,,tr,2868,"TR100200302 sakin iptal olmasin, TR100200303 iptal olsun"
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr_hard,1,2,1,,tr,2773,"TR100200302 sakin iptal olmasin, TR100200303 iptal olsun"
+sonuc_qwen3_4b_x3.jsonl,T3_olumsuzluk,tr_hard,1,3,1,,tr,2875,"TR100200302 sakin iptal olmasin, TR100200303 iptal olsun"
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,en,1,1,1,,en,13397,Move the delivery of the in-transit shipment registered to Şükrü Öztürk to tomorrow.
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,en,1,2,1,,en,12942,Move the delivery of the in-transit shipment registered to Şükrü Öztürk to tomorrow.
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,en,1,3,1,,en,13881,Move the delivery of the in-transit shipment registered to Şükrü Öztürk to tomorrow.
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr,1,1,1,,tr,15405,"Şükrü Öztürk adına kayıtlı, yolda olan kargonun teslimatını yarına alır mısınız?"
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr,1,2,1,,tr,15405,"Şükrü Öztürk adına kayıtlı, yolda olan kargonun teslimatını yarına alır mısınız?"
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr,1,3,1,,tr,15405,"Şükrü Öztürk adına kayıtlı, yolda olan kargonun teslimatını yarına alır mısınız?"
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr_hard,1,1,0,isim_eslesmedi,tr,8196,sukru ozturk adina kayitli yoldaki kargoyu yarina alin
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr_hard,1,2,0,isim_eslesmedi,tr,8196,sukru ozturk adina kayitli yoldaki kargoyu yarina alin
+sonuc_qwen3_4b_x3.jsonl,T4_isimle_arama,tr_hard,1,3,0,isim_eslesmedi,tr,8196,sukru ozturk adina kayitli yoldaki kargoyu yarina alin
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,en,1,1,1,,en,3712,"Update the cash-on-delivery amount of TR100200306 to 1,250.50 TL."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,en,1,2,1,,en,4034,"Update the cash-on-delivery amount of TR100200306 to 1,250.50 TL."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,en,1,3,1,,en,4069,"Update the cash-on-delivery amount of TR100200306 to 1,250.50 TL."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr,1,1,1,,tr,3393,"TR100200306 numaralı kargonun kapıda ödeme tutarını 1.250,50 TL olarak güncelleyin."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr,1,2,1,,tr,3566,"TR100200306 numaralı kargonun kapıda ödeme tutarını 1.250,50 TL olarak güncelleyin."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr,1,3,1,,tr,3398,"TR100200306 numaralı kargonun kapıda ödeme tutarını 1.250,50 TL olarak güncelleyin."
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr_hard,1,1,1,,tr,4397,"TR100200306 kapida odeme 1.250,50 olsun"
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr_hard,1,2,1,,tr,4657,"TR100200306 kapida odeme 1.250,50 olsun"
+sonuc_qwen3_4b_x3.jsonl,T5_sayi_bicimi,tr_hard,1,3,1,,tr,4667,"TR100200306 kapida odeme 1.250,50 olsun"
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,en,1,1,1,,tr,3683,Reschedule the delivery of TR100200302 to Tuesday of next week.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,en,1,2,1,,tr,4814,Reschedule the delivery of TR100200302 to Tuesday of next week.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,en,1,3,1,,tr,4567,Reschedule the delivery of TR100200302 to Tuesday of next week.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr,1,1,0,tarih_degeri,tr,2833,TR100200302 numaralı kargonun teslimatını haftaya salıya erteleyin.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr,1,2,0,tarih_degeri,tr,7071,TR100200302 numaralı kargonun teslimatını haftaya salıya erteleyin.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr,1,3,0,tarih_degeri,tr,7071,TR100200302 numaralı kargonun teslimatını haftaya salıya erteleyin.
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr_hard,1,1,0,tarih_degeri,tr,7087,TR100200302 haftaya saliya kalsin
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr_hard,1,2,0,tarih_degeri,tr,8239,TR100200302 haftaya saliya kalsin
+sonuc_qwen3_4b_x3.jsonl,T6_haftaya_sali,tr_hard,1,3,0,tarih_degeri,tr,6236,TR100200302 haftaya saliya kalsin

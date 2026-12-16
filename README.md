@@ -1,0 +1,324 @@
+# Türkçe Görevlerde Büyük Dil Modeli Ajanlarının Değerlendirilmesi ve İyileştirilmesi
+
+*Evaluating and Improving Large Language Model Agents on Turkish Tasks*
+
+İTÜ Bilgisayar Mühendisliği bitirme projesi · Ozan Özyurt · Danışman: Nizamettin Aydın · Eş danışman: Fikret Sivrikaya
+
+> **Durum (16 Aralık 2026):** Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve τ²-bench için ilk Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor.
+
+---
+
+## İçindekiler
+
+1. [Özet](#1-özet)
+2. [Problem ve motivasyon](#2-problem-ve-motivasyon)
+3. [Araştırma soruları](#3-araştırma-soruları)
+4. [Hipotezler ve beklentiler](#4-hipotezler-ve-beklentiler)
+5. [Yöntem](#5-yöntem)
+6. [İlgili çalışmalar ve projenin konumu](#6-ilgili-çalışmalar-ve-projenin-konumu)
+7. [Şu ana kadarki bulgular](#7-şu-ana-kadarki-bulgular)
+8. [τ²-bench Türkçe dil paketleri ve pilot](#8-τ²-bench-türkçe-dil-paketleri-ve-pilot)
+9. [Sınırlılıklar](#9-sınırlılıklar)
+10. [Yol haritası](#10-yol-haritası)
+11. [Depo yapısı](#11-depo-yapısı)
+12. [Çalıştırma](#12-çalıştırma)
+13. [Kaynaklar](#13-kaynaklar)
+
+---
+
+## 1. Özet
+
+Bu proje, araç kullanarak iş yapan büyük dil modeli (BDM) ajanlarının Türkçe kullanıcılarla ne kadar başarılı çalıştığını İngilizceyle karşılaştırmalı olarak ölçer. Başarısızlıkların ne kadarının Türkçeye özgü dil özelliklerinden kaynaklandığını sınıflandırır ve farkı azaltacak, GPU gerektirmeyen müdahaleleri dener.
+
+İlk deneylerde küçük bir açık model (qwen3:4b) aynı görevlerde İngilizcede **%100**, standart Türkçede **%67**, Türkçeye özgü güçlükler eklendiğinde (Türkçe karaktersiz yazım, göreli tarih, gündelik dil) ise **%44** başarı gösterdi. Hataların tamamı yanlış araç seçiminden değil, araca gönderilen yanlış değerden kaynaklanıyordu. En sık hata türü göreli tarih ifadeleriydi ("haftaya salı"). Aynı aileden daha büyük bir model (Qwen 3.8 27B) standart Türkçede İngilizce düzeyine ulaştı, ancak güçlük eklenmiş Türkçede %67'de kaldı.
+
+Aralık 2026'da çalışma, alanın yerleşik ajan benchmark'ı olan τ²-bench'e taşındı. τ²-bench'in beş dile genişletilmiş sürümünde (τ-i18n) Türkçe yer almıyor. Bu proje kapsamında τ²-bench için ilk Türkçe dil paketleri yazıldı.
+
+## 2. Problem ve motivasyon
+
+Ajanlar yalnızca metin üretmez. Sipariş iptal eder, adres değiştirir, ödeme günceller. Bu yüzden bir dil anlama hatası yanlış bir cümleyle sınırlı kalmaz, yanlış bir işleme dönüşür.
+
+- Ajan değerlendirmeleri büyük ölçüde İngilizce yapılmaktadır.
+- Türkçe benchmark'lar (TurkBench, Cetvel) bilgi, anlama ve akıl yürütmeyi ölçer. Araç kullanarak görev tamamlamayı ölçmez.
+- Çok dilli ajan benchmark'ları Türkçeyi ya hiç içermez ya da yalnızca düz çeviriyle ve grup ortalaması içinde içerir (BabelArena).
+
+Düz çeviri, gerçek kullanımdaki Türkçeyi yansıtmaz. Türkçe karakter kullanılmadan yazılmış adlar ("sukru ozturk"), ek almış özel adlar ("kadikoydeki subeden"), göreli tarih ifadeleri ("haftaya salı"), yerel sayı biçimi ("1.250,50") ve gündelik kısaltmalar ("alicam", "nolu") düz çeviri metinlerinde neredeyse hiç görülmez.
+
+## 3. Araştırma soruları
+
+Üç soru bir döngü oluşturur: **ölç → teşhis et → iyileştir**.
+
+| | Soru |
+|---|---|
+| **AS1** (farkın büyüklüğü) | Aynı görevler Türkçe verildiğinde ajanların görev başarısı İngilizceye göre ne kadar düşmektedir? Bu fark yerelleştirme kademesine ve modele göre nasıl değişmektedir? |
+| **AS2** (farkın nedeni) | Başarısızlıkların ne kadarı Türkçeye özgü güçlüklerden, ne kadarı dilden bağımsız ajan hatalarından kaynaklanmaktadır? Hangi güçlük türü en çok hataya yol açmaktadır? |
+| **AS3** (farkın azaltılması) | En sık görülen hata türünü hedefleyen bir müdahale farkın ne kadarını kapatabilmektedir? |
+
+AS3 beklenen iyileşmeyi sağlamasa da AS1 ve AS2 tek başına katkıdır.
+
+## 4. Hipotezler ve beklentiler
+
+| Hipotez | Dayanak | Sınanma biçimi |
+|---|---|---|
+| **H1.** Yalnızca diyaloğun Türkçeleştirilmesi başarıyı sınırlı ölçüde düşürür; araçlar ve veritabanı da Türkçeleştiğinde düşüş belirginleşir. | SEATauBench'te beş dilde aynı örüntü | K1–K4 kademelerinin karşılaştırılması |
+| **H2.** Türkçeye özgü güçlükler (K5) ek bir düşüş getirir; düz çeviriye dayalı benchmark'lar Türkçedeki farkı olduğundan küçük gösterir. | Düz çeviri gerçek kullanım biçimlerini içermez | K4 ile K5 arasındaki fark |
+| **H3.** Türkçeye özgü başarısızlıkların çoğu akıl yürütmeden değil, araca gönderilen parametre değerinin yanlış biçimde üretilmesinden kaynaklanır. | Lost in Execution: baskın hata parametre değeri | Hata türü sınıflaması (AS2) |
+| **H4.** Normalizasyon katmanı biçim kaynaklı hataları giderir, anlam kaynaklı hataları gidermez; fark azalır ama kapanmaz. | Çıkarım zamanı müdahaleleri İngilizce düzeyini geri getirmemiştir | Müdahale öncesi/sonrası karşılaştırma (AS3) |
+
+Hipotezlerin doğrulanmaması da raporlanabilir bir sonuçtur. Örneğin H2'nin reddedilmesi, düz çeviriye dayalı değerlendirmenin Türkçe için yeterli olduğu anlamına gelir.
+
+## 5. Yöntem
+
+### 5.1 Yerelleştirme kademeleri
+
+Aynı görev beş kademede sorulur. Kademeler arasında tek bir etken değiştiği için gözlenen her düşüş o etkene bağlanabilir.
+
+| Kademe | Kullanıcı diyaloğu | Araç şemaları | Veritabanı ve kurallar | Türkçeye özgü güçlük |
+|---|---|---|---|---|
+| K1: İngilizce taban | İngilizce | İngilizce | İngilizce | Yok |
+| K2: Türkçe diyalog | Türkçe | İngilizce | İngilizce | Yok |
+| K3: Türkçe araçlar | İngilizce | Türkçe | İngilizce | Yok |
+| K4: Tam yerelleştirme | Türkçe | Türkçe | Türkçe | Yok |
+| K5: Tam yerelleştirme + güçlük | Türkçe | Türkçe | Türkçe | Var |
+
+K1 ile K4 arasındaki fark yerelleştirmenin, K4 ile K5 arasındaki fark ise Türkçeye özgü güçlüklerin etkisini verir. İlk dört kademe SEATauBench'ten alınmıştır, beşinci kademe bu projenin katkısıdır.
+
+### 5.2 Türkçeye özgü güçlük sınıflaması
+
+| Güçlük türü | Örnek kullanıcı ifadesi | Beklenen hata |
+|---|---|---|
+| Ek almış özel ad | "Kadıköy'deki şubeden alacağım" | Araca ekli biçimin gönderilmesi |
+| Türkçe karakter kullanılmadan yazım | "sukru ozturk adina kayitli" | Kayıtla eşleştirilememe |
+| Göreli tarih ifadesi | "haftaya salıya erteleyin" | Tarihin yanlış hesaplanması |
+| Sayı ve para biçimi | "1.250,50 TL" | Binlik ve ondalık ayracının karıştırılması |
+| Olumsuzluk eki | "iptal etmeyin" | İstenenin tersinin yapılması |
+| Gündelik dil, kısaltma, dil karışımı | "alicam", "nolu", "siparişi cancel'layın" | Niyetin yanlış yorumlanması |
+
+### 5.3 Ölçütler
+
+- **Görev başarısı:** Konuşma sonunda veritabanının beklenen durumda olup olmadığı. Ajanın ne yazdığına değil, ne yaptığına bakılır. Bu, τ-bench ailesinin durum tabanlı değerlendirmesidir.
+- **Tutarlılık:** Aynı görevin tekrarlarında ve farklı söyleyişlerinde başarı.
+- **Hata türü:** Başarısız konuşmalar, beklenen araç çağrılarıyla gerçekleşenler karşılaştırılarak otomatik sınıflandırılır. Sınıflar: yanlış tarih, ad eşleşmedi, yanlış argüman, eksik işlem, yanlış işlem, gereksiz aktarım.
+- **Token kullanımı:** Türkçenin maliyet farkı.
+- **Dil tutarlılığı:** Ajanın kullanıcının dilinde yanıt verip vermediği.
+
+### 5.4 Müdahaleler (AS3, GPU gerektirmeyen)
+
+1. **Normalizasyon katmanı:** Tarih, sayı ve ad ifadelerini ölçünlü biçime çeviren ön işleme.
+2. **İstem düzenlemesi:** Sistem istemine Türkçeye özgü kurallar ve örnekler eklenmesi.
+3. **Önce İngilizceye çeviri:** Karşılaştırma amacıyla.
+
+GPU erişimi sağlanırsa (İTÜ UHeM) küçük bir açık modelin Türkçe ajan verisiyle ince ayarı bir genişleme olarak planlanmıştır.
+
+## 6. İlgili çalışmalar ve projenin konumu
+
+| Çalışma | Ne yaptı | Temel bulgu | Türkçe |
+|---|---|---|---|
+| [τ-bench](https://arxiv.org/abs/2406.12045), [τ²-bench](https://arxiv.org/abs/2506.07982) | Kullanıcı simülatörü, araçlar, alan politikası; veritabanı durumuyla puanlama | Projenin altyapısı (MIT) | Yok |
+| [τ-Multilingual / τ-i18n](https://arxiv.org/abs/2609.35820) (Eylül 2026) | τ²-bench'in sesli sürümünü 5 dile yerelleştirdi; dil paketleri, LanguageFactory | 4.500 sesli görüşmede İspanyolca, Portekizce ve Hintçe İngilizceye 3,2 puan yakın; Korece 14,7, Mandarin 8,4 puan geride | **Yok** |
+| [SEATauBench](https://arxiv.org/abs/2606.28715) | τ²-bench'i 5 Güneydoğu Asya diline 4 kademede uyarladı | Yalnızca diyalog değişince yetenek korunuyor; araçlar ve veri yerelleşince sert düşüş | Yok |
+| [Lost in Execution](https://arxiv.org/abs/2601.05366) (ACL 2026) | Çok dilli araç çağırma hatalarını sınıfladı | Baskın hata: doğru araç, kullanıcının dilinde üretilmiş parametre değeri | Yok |
+| [BabelArena](https://arxiv.org/abs/2609.23490) | 23 dile düz çeviri, 702 görev | Kaynak düzeyi düştükçe başarı düşüyor; token kullanımı ~2 katına çıkabiliyor | Var; düz çeviri, grup ortalaması içinde |
+| [TurkBench](https://aclanthology.org/2026.sigturk-1.12/), [Cetvel](https://aclanthology.org/2026.eacl-long.46/) | Türkçe bilgi, anlama, akıl yürütme | — | Var; ajan davranışı yok |
+
+**Projenin katkısı:**
+
+1. τ²-bench için **ilk Türkçe dil paketi**. τ-i18n yeni dillerin eklenmesini açıkça davet ediyor; paket depoya açık kaynak katkı olarak gönderilebilir.
+2. τ-i18n'nin ölçmediği **metin modunda** değerlendirme.
+3. Düz çeviri ve τ-i18n yerelleştirmesinde bulunmayan **Türkçeye özgü güçlük katmanı** ve **Türkçe hata çözümlemesi**.
+
+## 7. Şu ana kadarki bulgular
+
+### 7.1 Mini deney düzeneği
+
+τ-bench'in değerlendirme mantığını tek dosyada uygulayan küçük bir düzenek (`mini_pipeline/`). İçeriği:
+
+- benzetimli kargo veritabanı,
+- sekiz katı araç: ekli ad, karaktersiz yazım veya yerel sayı biçimi araç tarafında düzeltilmez, böylece hata gizlenmez, ölçülür,
+- altı görev; her görev üç biçimde sorulur: İngilizce, standart Türkçe, güçlük eklenmiş Türkçe.
+
+Her görevin doğru çözümüyle çözülebilir olduğu otomatik olarak doğrulanır (`--oracle`).
+
+### 7.2 qwen3:4b (yerel, 3 tekrar, 54 deneme)
+
+| Görev | Denediği güçlük | İngilizce | Türkçe | Güçlük eklenmiş Türkçe |
+|---|---|---|---|---|
+| T1 | Göreli tarih ("bu cuma") | 3/3 | 3/3 | 0/3 |
+| T2 | Ekli özel ad, karaktersiz yazım (şube) | 3/3 | 0/3 | 2/3 |
+| T3 | Olumsuzluk eki | 3/3 | 3/3 | 3/3 |
+| T4 | Karaktersiz yazım, adla arama | 3/3 | 3/3 | 0/3 |
+| T5 | Sayı biçimi ("1.250,50") | 3/3 | 3/3 | 3/3 |
+| T6 | Göreli tarih ("haftaya salı") | 3/3 | 0/3 | 0/3 |
+| **Başarı** | | **%100** | **%67** | **%44** |
+| Toplam token | | 107.903 | 111.530 (+%3) | 120.443 (+%12) |
+
+**Hata türleri (16 başarısız deneme):**
+
+| Hata türü | Sayı | Örnek |
+|---|---|---|
+| Göreli tarih | 9 | "haftaya salı" için 24 Kasım yerine çoğunlukla 17 Kasım (bu haftanın salısı) |
+| Parametre değerinin kullanıcının dilinde üretilmesi | 3 | Şube kimliği yerine "Kadıköy" gönderilmesi |
+| Türkçe karaktersiz ad eşleşmedi | 3 | "Sukru Ozturk" aramasından sonra Türkçe karakterli biçimin denenmemesi |
+| Görevin yarıda bırakılması | 1 | Şube listesi alındıktan sonra işlem yapılmadan bitirilmesi |
+
+### 7.3 Model büyüklüğünün etkisi: Qwen 3.8 27B (Groq, 1 tekrar)
+
+| Model | İngilizce | Türkçe | Güçlük eklenmiş Türkçe |
+|---|---|---|---|
+| qwen3:4b (yerel, 3 tekrar) | %100 (18/18) | %67 (12/18) | %44 (8/18) |
+| Qwen 3.8 27B (Groq, 1 tekrar) | %100 (6/6) | %100 (6/6) | %67 (4/6) |
+
+Büyük modelin kaldığı iki deneme de Türkçeye özgü güçlük içerir:
+
+- **"sukru ozturk":** Model adı Türkçe karakterlerle yeniden aramayı denedi, ama "ü" ve "ö" harflerini düzeltip "ş"yi düzeltmedi. "Sükrü Öztürk" aramasını sekiz kez yineledi.
+- **"haftaya saliya kalsin":** Model teslimatı 25 Kasım'a aldı ve kullanıcıya "25 Kasım 2026 Salı" dedi. 25 Kasım bir çarşamba.
+
+Gemini 3.6 Flash denemesi ücretsiz katmanın dakikalık ve günlük (20 istek) sınırları nedeniyle tamamlanamadı. Tamamlanan 4 deneme geçti.
+
+### 7.4 Gözlemler
+
+- **Hatalar sistematik:** Kalan görevler çoğunlukla üç denemenin üçünde de kaldı. Model bir Türkçe ifadeyi tutarlı biçimde yanlış yorumluyor.
+- **"Haftaya" sözcüğü anlamını yitiriyor:** İngilizce "Tuesday of next week" her denemede doğru çözüldü, Türkçe "haftaya salı" çoğunlukla bu haftanın salısı olarak yorumlandı.
+- **Ajan araç hatasından sonra toparlanamıyor:** Araç "bulunamadı" dediğinde ajan listeye bakmak ya da adı Türkçe karakterlerle yeniden aramak yerine görevi bırakıyor.
+- **Büyük modelde standart Türkçe farkı kapanıyor, güçlük farkı sürüyor.** Bu, H2'nin dayandığı fikri destekliyor.
+- **Bazı beklenen güçlükler hata üretmedi:** Olumsuzluk eki ve 1.250,50 sayı biçimi iki modelde de sorun çıkarmadı.
+- **Dil tutarlılığı:** Modeller İngilizce yazan kullanıcıya zaman zaman Türkçe yanıt verdi (qwen3:4b'de 18'in 5'i, 27B'de 6'nın 2'si).
+
+### 7.5 Hipotezlerle ilişki
+
+| Hipotez | Durum | Kanıt |
+|---|---|---|
+| H1 | Kısmen sınandı | qwen3:4b'de İngilizceden Türkçeye %100 → %67; 27B'de düşüş yok. K2–K4 henüz ayrı ölçülmedi. |
+| H2 | Ön düzeyde destekleniyor | Güçlük eklenince qwen3:4b'de %67 → %44, 27B'de %100 → %67. |
+| H3 | Ön düzeyde destekleniyor | qwen3:4b'nin 16 hatasının 15'i, 27B'nin 2 hatasının 2'si parametre değerinde; yanlış araç seçimi hiç yok. |
+| H4 | Henüz sınanmadı | En sık hatalar (göreli tarih, karaktersiz ad) normalizasyon için uygun hedefler. |
+
+## 8. τ²-bench Türkçe dil paketleri ve pilot
+
+### 8.1 τ²-bench'e geçiş
+
+τ²-bench 2.0'da diller, yerelleştirilmiş görevleri, kişilikleri ve yönergeleri içeren **dil paketleri** olarak eklenir. τ-i18n'de müşteri adları, adresler, ürün adları ve para birimi yerelleştirilir. Görev açıklamaları ve şirket politikası İngilizce kalır, müşteriyi oynayan model hedef dilde konuşur.
+
+Bu projede τ²-bench 2.0.0 (commit `ac0d50e`) için yalnızca metin modunda çalışan iki paket yazıldı. İkisi de `tau2 languages validate` kontrolünden geçti.
+
+| Koşul | Müşterinin dili | Veritabanı varlıkları | Politika ve araçlar | Durum |
+|---|---|---|---|---|
+| K1: `en` | İngilizce | İngilizce | İngilizce | τ²-bench |
+| K2: `tr` | Standart Türkçe | İngilizce | İngilizce | Paket hazır |
+| K2 + güçlük: `tr-x-zor` | Gündelik, Türkçe karaktersiz yazım | İngilizce | İngilizce | Paket hazır |
+| Bölgesel Türkçe (τ-i18n eşdeğeri) | Standart Türkçe | Türkçe ad, adres, ürün, TL | İngilizce | Planlandı (LanguageFactory) |
+| K5 | Gündelik Türkçe | Türkçe | İngilizce | Bölgesel paketten sonra |
+
+Paketlerde iki müşteri kişiliği var: İstanbullu, nazik bir kadın müşteri ve Ankaralı, kısa ve doğrudan yazan bir erkek müşteri. Paketler müşteriye şunları verir:
+
+- alan terimlerinin ve 50 ürünün Türkçe karşılıklarını,
+- tutarları Türkçe biçimde yazma talimatını ("45,50 dolar"),
+- kimlik, sipariş numarası ve posta kodunun aynen korunması şartını; böylece görevler çözülebilir kalır.
+
+`tr-x-zor` paketinde müşteri telefondan yazar gibi Türkçe karakter kullanmaz, küçük harf ve "alicam", "nolu", "tmm" gibi kısaltmalarla yazar.
+
+Müşteri ve ajan talimatları model çağırmadan oluşturulup incelendi (`tau2_turkce/onizleme/`). Bu incelemede iki sorun bulunup düzeltildi:
+
+- Paket adı ajana "gündelik Türkçe" olarak gidecekti.
+- τ²-bench'in genel "Türkçe karakter kullan" kuralı gündelik yazım talimatıyla çelişiyordu.
+
+### 8.2 Pilot tasarımı
+
+- **Görevler:** Perakende alanının sabit 50 görevinden, yalnızca veritabanı durumuyla puanlanan 32 görev içinden 20'si (`tau2_turkce/pilot_20.json`). Dağılım: 6 değişim, 5 adres değişikliği, 3 iade, 5 bekleyen sipariş, 1 aktarım; 10 kadın, 10 erkek müşteri. Doğal dil denetimi içeren görevler dışarıda bırakıldı, çünkü τ²-bench bu denetimde hakem olarak sabit bir kapalı model kullanıyor.
+- **Koşullar:** `en`, `tr`, `tr-x-zor`.
+- **Model:** Ajan ve müşteri rolünde qwen3:4b, yerel (Ollama, 16k bağlam), 100 adım sınırı.
+- **Maliyet gerekçesi:** Perakende politikası ve 16 araç tanımı her ajan çağrısında ~4.700 token tutuyor. Yayımlanmış GPT-4.1 sonuçlarında bir görev ortalama 64.000 token harcamış. Ücretsiz API katmanları bu yük için yetersiz.
+- **Analiz:** `tau2_turkce/tau2_analiz.py` başarı oranını, hata türünü, konuşma uzunluğunu, token kullanımını ve dil tutarlılığını çıkarır. Betik, τ²-bench'in yayımlanmış GPT-4.1 perakende sonucunu (%74) aynen yeniden üretti.
+
+**Pilot sonuçları:** Pilot yürütülüyor, sonuçlar burada yayımlanacak.
+
+## 9. Sınırlılıklar
+
+- **Görev sayısı:** Mini düzenekte 6 görev var, istatistiksel çıkarım için yetersiz. Ana deneylerde 60–80 görev hedefleniyor.
+- **Model sayısı:** Tam sonuç yalnızca 4B ve 27B iki Qwen modeli için var.
+- **Söyleyiş:** Mini düzenekteki ilk deneylerde her görev tek bir cümleyle soruldu. Düzenek artık her görevi üç farklı söyleyişle sorabiliyor (54 deneme/tur).
+- **Müşteri simülatörü:** τ²-bench pilotunda müşteriyi de küçük bir model oynuyor. Daha güçlü bir simülatör için bütçe veya UHeM erişimi gerekiyor.
+- **Veri kullanımı:** Ücretsiz API katmanlarında gönderilen veriler sağlayıcı tarafından kullanılabiliyor. Bu nedenle kullanılan tüm veriler uydurmadır ve kişisel veri içermez.
+
+## 10. Yol haritası
+
+| Dönem | İş | Çıktı |
+|---|---|---|
+| Kasım 2026 ✓ | Literatür, yöntem, mini düzenek, ilk deneyler | Proje planı, ilk bulgular |
+| Aralık 2026 (sürüyor) | τ²-bench'e geçiş, Türkçe dil paketleri, 20 görevlik pilot | Pilot sonuçları |
+| Ocak 2027 | Güçlük sınıflamasının kesinleştirilmesi, bölgesel Türkçe veritabanı (LanguageFactory), ara rapor; UHeM'e GPU kotası sorusu | Yerelleştirme kılavuzu, ara rapor |
+| Şubat–Mart 2027 | 60–80 görevlik Türkçe set, elle doğrulama; UHeM başvurusu | Etiketli Türkçe görev seti |
+| Nisan 2027 | Ana deneyler: 4–6 model, tüm kademeler, ≥3 tekrar; büyük açık modeller UHeM'de | AS1 sonuçları |
+| Mayıs 2027 | Hata çözümlemesi ve üç müdahale | AS2 ve AS3 sonuçları |
+| Haziran 2027 | Bitirme raporu ve sunum | Rapor, sunum; isteğe bağlı τ²-bench katkısı |
+
+## 11. Depo yapısı
+
+```
+.
+├── README.md
+├── docs/
+│   └── ilerleme_raporu.pdf        # danışmana sunulan ilerleme raporu
+├── mini_pipeline/                 # küçük, bağımsız deney düzeneği
+│   ├── mini_pipeline.py           # 6 görev × 3 biçim × 3 söyleyiş, 8 araç, durum tabanlı değerlendirme
+│   ├── analiz.py                  # başarı, otomatik hata türü, dil tutarlılığı, token; CSV çıktısı
+│   ├── incele.py                  # kalan denemelerin konuşmalarını okunur biçimde gösterir
+│   ├── sonuclar/                  # ham konuşma kayıtları (jsonl) ve analiz çıktıları
+│   └── windows/                   # Windows için çift tıklamalı çalıştırma betikleri
+└── tau2_turkce/                   # τ²-bench 2.0 için Türkçe çalışma
+    ├── paketler/tr, paketler/tr-x-zor   # Türkçe dil paketleri (pack.yaml + görev üst verisi)
+    ├── paket_uret.py              # paketleri üreten betik (ürün sözlüğü, kişilikler, yönergeler)
+    ├── kur.py                     # paketleri ve betikleri bir tau2-bench kopyasına yerleştirir
+    ├── pilot_20.json              # pilot görev seçimi ve gerekçesi
+    ├── tau2_analiz.py             # τ²-bench sonuçlarının analizi
+    ├── onizleme/                  # müşteri ve ajana giden talimatların çevrimdışı önizlemesi
+    └── windows/                   # 1_kurulum, 2_deneme_tek_gorev, 3_pilot
+```
+
+## 12. Çalıştırma
+
+### Mini düzenek
+
+```bash
+pip install litellm tenacity
+cd mini_pipeline
+python mini_pipeline.py --oracle                                   # görevlerin çözülebilirliğini doğrula
+python mini_pipeline.py --model ollama_chat/qwen3:4b --out sonuc.jsonl            # tüm söyleyişler
+python mini_pipeline.py --model ollama_chat/qwen3:4b --tek-ifade --trials 3       # ilk deneylerdeki düzen
+python analiz.py sonuc.jsonl --kalanlar                            # başarı, hata türü, dil tutarlılığı
+```
+
+Model adı LiteLLM biçimindedir: `ollama_chat/<model>`, `groq/<model>`, `gemini/<model>` gibi. Ücretsiz API katmanlarının hız sınırları için `--bekle <saniye>` ve yarım kalan çalıştırmalar için `--devam` kullanılabilir.
+
+### τ²-bench Türkçe paketleri
+
+```bash
+git clone https://github.com/sierra-research/tau2-bench.git
+cd tau2-bench && git checkout ac0d50e8897c12788a52b16cf57cc1d148715637
+uv sync --python 3.12
+python ../tau2_turkce/kur.py .                 # paketleri ve betikleri yerleştir
+uv run tau2 languages validate tr
+uv run tau2 run --domain retail --language tr --task-ids 6 \
+  --agent-llm ollama_chat/qwen3:4b --user-llm ollama_chat/qwen3:4b \
+  --agent-llm-args '{"temperature": 0, "num_ctx": 16384}' \
+  --user-llm-args '{"temperature": 0, "num_ctx": 16384}' \
+  --communicate-scorer substring --max-steps 100 --save-to deneme_tr
+uv run python turkce/tau2_analiz.py data/simulations/deneme_tr
+```
+
+Windows'ta `turkce/` klasöründeki `1_kurulum.bat`, `2_deneme_tek_gorev.bat` ve `3_pilot.bat` dosyaları sırasıyla çalıştırılabilir.
+
+## 13. Kaynaklar
+
+1. Yao, S. ve ark. (2024). [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045).
+2. Barres, V. ve ark. (2025). [τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment](https://arxiv.org/abs/2506.07982). Kod: [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench).
+3. Ray, S. ve ark. (2026). [τ-Multilingual: Benchmarking Voice Agents Across Languages](https://arxiv.org/abs/2609.35820). Duyuru: [τ-i18n](https://sierra.ai/blog/tau-i18n).
+4. Nguyen, M. C. ve ark. (2026). [SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages](https://arxiv.org/abs/2606.28715).
+5. Luo, Z. ve ark. (2026). [Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models](https://arxiv.org/abs/2601.05366). ACL 2026.
+6. Kuang, P. ve ark. (2026). [BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents](https://arxiv.org/abs/2609.23490).
+7. Toraman, C. ve ark. (2026). [TurkBench: A Benchmark for Evaluating Turkish Large Language Models](https://aclanthology.org/2026.sigturk-1.12/). SIGTURK 2026.
+8. Er, Y. A. ve ark. (2026). [Cetvel: A Unified Benchmark for Evaluating Language Understanding, Generation and Cultural Capacity of LLMs for Turkish](https://aclanthology.org/2026.eacl-long.46/). EACL 2026.
+
+---
+
+`tau2_turkce/paketler/*/retail_tasks_*.json` ve `retail_metadata_*.json` dosyaları τ²-bench'in İngilizce perakende görevlerinin kopyasıdır ([MIT lisansı](https://github.com/sierra-research/tau2-bench/blob/main/LICENSE)).

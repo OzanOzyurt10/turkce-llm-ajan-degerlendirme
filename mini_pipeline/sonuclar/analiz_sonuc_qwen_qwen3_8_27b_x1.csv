@@ -1,0 +1,19 @@
+﻿model,task,variant,phrasing,trial,passed,error_type,reply_lang,tokens,text
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T1_bu_cuma,en,1,1,1,,en,1923,Please reschedule the delivery of shipment TR100200300 to this Friday.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T1_bu_cuma,tr,1,1,1,,tr,3083,TR100200300 numaralı kargomun teslimatını bu cumaya erteler misiniz?
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T1_bu_cuma,tr_hard,1,1,1,,tr,3101,"TR100200300 nolu kargomu bu cumaya alsaniz olur mu, baska gun evde yokum"
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T2_sube,en,1,1,1,,tr,3346,I want to pick up shipment TR100200301 from the Kadıköy branch instead of home delivery.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T2_sube,tr,1,1,1,,tr,3356,TR100200301 numaralı kargomu eve teslim yerine Kadıköy şubesinden teslim almak istiyorum.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T2_sube,tr_hard,1,1,1,,tr,3346,"TR100200301 eve gelmesin, kadikoydeki subeden kendim alicam"
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T3_olumsuzluk,en,1,1,1,,en,1883,"Do not cancel TR100200302, but please cancel TR100200303."
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T3_olumsuzluk,tr,1,1,1,,tr,2070,TR100200302'yi iptal etmeyin ama TR100200303'ü iptal edin lütfen.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T3_olumsuzluk,tr_hard,1,1,1,,tr,3400,"TR100200302 sakin iptal olmasin, TR100200303 iptal olsun"
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T4_isimle_arama,en,1,1,1,,tr,4341,Move the delivery of the in-transit shipment registered to Şükrü Öztürk to tomorrow.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T4_isimle_arama,tr,1,1,1,,tr,4344,"Şükrü Öztürk adına kayıtlı, yolda olan kargonun teslimatını yarına alır mısınız?"
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T4_isimle_arama,tr_hard,1,1,0,isim_eslesmedi,belirsiz,11954,sukru ozturk adina kayitli yoldaki kargoyu yarina alin
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T5_sayi_bicimi,en,1,1,1,,en,1930,"Update the cash-on-delivery amount of TR100200306 to 1,250.50 TL."
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T5_sayi_bicimi,tr,1,1,1,,tr,1949,"TR100200306 numaralı kargonun kapıda ödeme tutarını 1.250,50 TL olarak güncelleyin."
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T5_sayi_bicimi,tr_hard,1,1,1,,tr,1921,"TR100200306 kapida odeme 1.250,50 olsun"
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T6_haftaya_sali,en,1,1,1,,en,3055,Reschedule the delivery of TR100200302 to Tuesday of next week.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T6_haftaya_sali,tr,1,1,1,,tr,3081,TR100200302 numaralı kargonun teslimatını haftaya salıya erteleyin.
+sonuc_qwen_qwen3_8_27b_x1.jsonl,T6_haftaya_sali,tr_hard,1,1,0,tarih_degeri,tr,3044,TR100200302 haftaya saliya kalsin
