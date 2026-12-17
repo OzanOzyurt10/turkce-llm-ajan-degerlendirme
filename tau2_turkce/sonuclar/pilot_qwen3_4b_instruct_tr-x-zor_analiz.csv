@@ -1,0 +1,15 @@
+﻿run,language,agent_model,user_model,task_id,trial,reward,error_type,termination,turns,tokens
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,6,0,0.0,"yanlis_arguman:item_ids,new_item_ids,order_id,payment_method_id",max_steps,98,916493
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,11,0,0.0,islem_yapilmadi,user_stop,12,46048
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,17,0,0.0,islem_yapilmadi,user_stop,16,67015
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,22,0,0.0,islem_yapilmadi,max_steps,100,484534
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,23,0,0.0,islem_yapilmadi,max_steps,98,778072
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,42,0,0.0,eksik_islem,user_stop,23,112042
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,49,0,,islem_yapilmadi,infrastructure_error,0,0
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,50,0,1.0,,user_stop,11,42736
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,53,0,0.0,islem_yapilmadi,user_stop,28,150954
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,56,0,0.0,yanlis_islem,max_steps,99,483680
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,58,0,0.0,islem_yapilmadi,max_steps,99,784098
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,64,0,0.0,islem_yapilmadi,max_steps,101,675216
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,66,0,0.0,islem_yapilmadi,user_stop,28,134832
+pilot_qwen3_4b_instruct_tr-x-zor,tr-x-zor,ollama_chat/qwen3:4b-instruct,ollama_chat/qwen3:4b-instruct,71,0,0.0,islem_yapilmadi,max_steps,100,564598

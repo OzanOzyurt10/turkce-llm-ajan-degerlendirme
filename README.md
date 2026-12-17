@@ -230,7 +230,28 @@ Müşteri ve ajan talimatları model çağırmadan oluşturulup incelendi (`tau2
 - **Maliyet gerekçesi:** Perakende politikası ve 16 araç tanımı her ajan çağrısında ~4.700 token tutuyor. Yayımlanmış GPT-4.1 sonuçlarında bir görev ortalama 64.000 token harcamış. Ücretsiz API katmanları bu yük için yetersiz.
 - **Analiz:** `tau2_turkce/tau2_analiz.py` başarı oranını, hata türünü, konuşma uzunluğunu, token kullanımını ve dil tutarlılığını çıkarır. Betik, τ²-bench'in yayımlanmış GPT-4.1 perakende sonucunu (%74) aynen yeniden üretti.
 
-**Pilot sonuçları:** Pilot yürütülüyor, sonuçlar burada yayımlanacak.
+**Pilot sonuçları (17 Aralık 2026, ara sonuç).** `en` ve `tr` koşuları tamamlandı. `tr-x-zor` koşusunda 20 görevin 14'ü bitti. Ham kayıtlar ve analiz çıktısı `tau2_turkce/sonuclar/` altında.
+
+| Koşul | Başarı (pass^1) | Ort. mesaj | Ort. token / görev | Adım sınırına takılan | Ajan mesajı Türkçe |
+|---|---|---|---|---|---|
+| `en` | 2/20 (%10) | 41,5 | 223.000 | 7 | – |
+| `tr` | 1/20 (%5) | 57,0 | 394.000 | 10 | 465/550 (%85) |
+| `tr-x-zor` (14 görev) | 1/14 (%7) | 58,1 | 374.000 | 7 | 311/399 (%78) |
+
+Hata türleri (başarısız görevler):
+- `en`: 9 işlem yapılmadı, 4 gereksiz aktarım, 2 yanlış argüman, 2 konuşma hatası, 1 yanlış işlem.
+- `tr`: 15 işlem yapılmadı, 4 yanlış argüman (yeni ürün kimliği, adres alanları).
+- `tr-x-zor`: 10 işlem yapılmadı, 1 yanlış argüman, 1 eksik işlem, 1 yanlış işlem.
+
+Ortak 14 görevde üç koşulun başarısı da %7. Yani pilot bu modelle **dil farkını ölçemiyor: başarı tabana yapışık**. Pilotun asıl çıktısı yöntemle ilgili:
+
+1. **Taban etkisi.** 4B'lik bir ajan İngilizcede bile görevlerin %90'ında başarısız oluyor. En sık hata, gerekli yazma işlemini hiç yapmamak: ajan işlemi yaptığını söylüyor ama aracı çağırmıyor. Dil karşılaştırması için ajanın İngilizce başarısının en az %40–70 bandında olması gerekiyor.
+2. **Türkçede konuşmalar uzuyor.** Başarı aynı kalsa da Türkçe koşulda konuşmalar %37 daha uzun, token kullanımı %77 daha fazla ve adım sınırına takılma daha sık (7 → 10). Bu, AS1 için başarı dışında bir verimlilik ölçütünün de raporlanması gerektiğini gösteriyor.
+3. **Ajan dili tutturamıyor.** Türkçe konuşmalarda ajan mesajlarının yaklaşık %15–22'si İngilizce (sezgisel dil tespiti).
+4. **Güçlük katmanı küçük simülatörde tutmadı.** `tr-x-zor` müşterisinin mesajlarının %85'i küçük harfle yazılmış. Ancak yalnızca %4'ü Türkçe karaktersiz; persona "ş, ğ, ı kullanma" kuralını uygulamadı. **Ders:** Her koşuda müşteri mesajlarının gerçekten istenen güçlüğü taşıdığı otomatik olarak denetlenmeli (manipülasyon denetimi).
+5. **Simülatör uyduruyor.** Küçük müşteri modeli var olmayan sipariş numaraları uydurdu (ör. `#W9876543`). Aynı cümleyi döngü halinde tekrarladı, bir görev 24 dakika sürdü.
+
+**Sonuç:** Bu pilot, düzeneğin uçtan uca Türkçe çalıştığını ve küçük bir modelin tabanını gösteriyor. Asıl karşılaştırma için düzenek İTÜ UHeM'e taşınacak: büyük açık modeller vLLM ile sunulacak, bütün koşullarda aynı güçlü müşteri simülatörü kullanılacak, persona uyumu her koşuda denetlenecek ve önce İngilizcede yayımlanmış bir sonuç yeniden üretilecek (bkz. Bölüm 10).
 
 ### 8.3 İlk τ²-bench denemelerinden yöntem dersleri
 

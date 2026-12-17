@@ -1,0 +1,26 @@
+
+=== pilot_qwen3_4b_instruct_en  (dil: en, ajan: ollama_chat/qwen3:4b-instruct, musteri: ollama_chat/qwen3:4b-instruct) ===
+basari (pass^1): 2/20 = 10%
+ort. mesaj sayisi: 41.5   ort. token: 223027
+bitis nedenleri: {'user_stop': 11, 'max_steps': 7, 'infrastructure_error': 2}
+hata turleri: {'islem_yapilmadi': 9, 'gereksiz_aktarim': 4, 'konusma_hatasi': 2, 'yanlis_arguman:new_item_ids': 1, 'yanlis_arguman:order_id': 1, 'yanlis_islem': 1}
+musteri mesajlari Turkce: 0/372   ajan mesajlari Turkce: 0/389
+
+=== pilot_qwen3_4b_instruct_tr  (dil: tr, ajan: ollama_chat/qwen3:4b-instruct, musteri: ollama_chat/qwen3:4b-instruct) ===
+basari (pass^1): 1/20 = 5%
+ort. mesaj sayisi: 57.0   ort. token: 394259
+bitis nedenleri: {'user_stop': 10, 'max_steps': 10}
+hata turleri: {'islem_yapilmadi': 15, 'yanlis_arguman:new_item_ids': 2, 'yanlis_arguman:address1': 1, 'yanlis_arguman:address1,address2,zip': 1}
+musteri mesajlari Turkce: 530/540   ajan mesajlari Turkce: 465/550
+
+=== pilot_qwen3_4b_instruct_tr-x-zor  (dil: tr-x-zor, ajan: ollama_chat/qwen3:4b-instruct, musteri: ollama_chat/qwen3:4b-instruct) ===
+basari (pass^1): 1/14 = 7%
+ort. mesaj sayisi: 58.1   ort. token: 374308
+bitis nedenleri: {'max_steps': 7, 'user_stop': 6, 'infrastructure_error': 1}
+hata turleri: {'islem_yapilmadi': 10, 'yanlis_arguman:item_ids,new_item_ids,order_id,payment_method_id': 1, 'eksik_islem': 1, 'yanlis_islem': 1}
+musteri mesajlari Turkce: 379/383   ajan mesajlari Turkce: 311/399
+
+=== Ayni 14 gorev uzerinde karsilastirma ===
+  pilot_qwen3_4b_instruct_en                   7%
+  pilot_qwen3_4b_instruct_tr                   7%
+  pilot_qwen3_4b_instruct_tr-x-zor             7%
