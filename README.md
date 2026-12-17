@@ -326,6 +326,7 @@ Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dör
     ├── paket_uret.py              # paketleri üreten betik (ürün sözlüğü, kişilikler, yönergeler)
     ├── kur.py                     # paketleri ve betikleri bir tau2-bench kopyasına yerleştirir
     ├── pilot_20.json              # pilot görev seçimi ve gerekçesi
+    ├── sonuclar/                  # pilot ham kayıtları, analiz CSV ve özet
     ├── tau2_analiz.py             # τ²-bench sonuçlarının analizi
     ├── onizleme/                  # müşteri ve ajana giden talimatların çevrimdışı önizlemesi
     └── windows/                   # 1_kurulum, 2_deneme_tek_gorev, 3_pilot
