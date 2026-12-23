@@ -164,6 +164,24 @@ th,td{padding:0.35em 0.6em;border-bottom:1px solid rgba(19,35,58,0.16);vertical-
 <aside class="notlar">Çalışma üç adımlı bir döngü izliyor: önce farkı ölçüyoruz, sonra nedenini teşhis ediyoruz, en sonda en sık hatayı hedefleyen bir müdahaleyle farkı kapatmaya çalışıyoruz.</aside>
 </section>
 
+<section id="kaynaklar" lang="tr">
+<p class="eyebrow">REFERANS ALINAN ÇALIŞMALAR</p>
+<h2 class="title">Aynı ölçüm, daha ayrıntılı karşılaştırma</h2>
+<table class="tbl">
+<tr><th style="width:320px">Çalışma</th><th style="width:740px">Nasıl ölçtü</th><th>Projedeki yeri</th></tr>
+<tr><td><b>τ-bench, τ²-bench</b></td><td>Son veritabanı durumu; tekrarlı deneme (pass^k)</td><td>Altyapı: koşucu ve puanlayıcı</td></tr>
+<tr><td><b>SEATauBench</b></td><td>Diyalog, araç ve veri ayrı ayrı yerelleşir; 4 kademe</td><td>Kademe fikri</td></tr>
+<tr><td><b>BabelArena</b></td><td>Türkçe dahil 23 dil; 3 deneme, dil tutarlılığı</td><td>164 Türkçe görevin kaynağı</td></tr>
+<tr><td><b>τ-bench-LILT</b></td><td>Türkçe dahil 4 dil, tek koşul; 4 deneme</td><td>En yakın çalışma</td></tr>
+<tr><td><b>J-τ</b></td><td>Tam Japonca; boş çıktı ajan hatası sayılır</td><td>Hata kuralı, simülatör seçimi</td></tr>
+<tr><td><b>Lost in Execution</b></td><td>Tek tur; çağrı, beklenen çağrıyla eşleştirilir</td><td>Hata sınıflaması, müdahale fikri</td></tr>
+<tr><td class="on"><b>Bu proje</b></td><td class="on">τ²-bench puanlaması; 8 kademe, 3 deneme</td><td class="on">Farkı: Türkçe güçlükler, eşleştirilmiş güven aralıkları, boş ajan tabanı</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="note">Onlar önde: yayımlanmış sonuçları var. Bizim ana düzenek henüz gerçek bir modelle koşulmadı.</p>
+<aside class="notlar">Ölçme yöntemi τ²-bench’in, kademe fikri SEATauBench’e yakın. BabelArena ve τ-bench-LILT dil başına tek koşul veriyor; biz aynı görevleri sekiz kademede koşarak düşüşün nereden geldiğini ayırıyoruz. Onların önde olduğu yer: yayımlanmış sonuçları var, bizim ana düzenek henüz gerçek bir modelle koşulmadı.</aside>
+</section>
+
 <section id="katki" class="sand" lang="tr">
 <p class="eyebrow">LİTERATÜRDEKİ YERİ</p>
 <h2 class="title">Türkçe artık kapsanıyor; katkımız açık kalan boşluklarda</h2>
