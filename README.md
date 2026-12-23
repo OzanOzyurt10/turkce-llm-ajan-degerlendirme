@@ -4,7 +4,7 @@
 
 İTÜ Bilgisayar Mühendisliği bitirme projesi · Ozan Özyurt · Danışman: Nizamettin Aydın · Eş danışman: Fikret Sivrikaya
 
-> **Durum (23 Aralık 2026):** Mini düzenek ve pilotun yerine **ana deney düzeneği** (`turkce_ajan/`) kuruldu: üç alanda 278 görev, sekiz yerelleştirme kademesi (K1–K7 + K2Z; K6/K7 Türkçe kişi adlarıyla güçlük katmanı), sabitlenmiş ve doğrulanmış Türkçe varlıklar (BabelArena + proje çevirisi), τ²-bench 2.0 üzerinde; sahte sunucuyla uçtan uca sınandı ([`docs/ana_duzenek.md`](docs/ana_duzenek.md), Bölüm 8.5). Bundan önce literatürdeki ajan benchmarklarının yöntem ve düzenek çözümlemesi yapıldı ([`docs/benchmark_analizi.md`](docs/benchmark_analizi.md)) ve ana deney düzeneği buna göre UHeM için yazıldı ([`uhem/`](uhem/BENIOKU.md)); düzenek sahte sunucuyla uçtan uca sınandı. τ-bench-LILT verisi denetlendi: Türkçe perakende verisi açık değil, yalnızca Türkçe bankacılık (97 görev, erişim kapılı) yayımlanmış ([`docs/tau_bench_lilt_denetimi.md`](docs/tau_bench_lilt_denetimi.md)). Önceki durum (16 Aralık 2026): Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor. AS3'ün ilk müdahalesi (Türkçe normalleştirme katmanı) yazıldı ve sınandı.
+> **Durum (23 Aralık 2026):** Mini düzenek ve pilotun yerine **ana deney düzeneği** (`turkce_ajan/`) kuruldu: üç alanda 278 görev, sekiz yerelleştirme kademesi (K1–K7 + K2Z; K6/K7 Türkçe kişi adlarıyla güçlük katmanı), sabitlenmiş ve doğrulanmış Türkçe varlıklar (BabelArena + proje çevirisi), τ²-bench 2.0 üzerinde; sahte sunucuyla uçtan uca sınandı ([`docs/ana_duzenek.md`](docs/ana_duzenek.md), Bölüm 8.5). Bundan önce literatürdeki ajan benchmarklarının yöntem ve düzenek çözümlemesi yapıldı ([`docs/benchmark_analizi.md`](docs/benchmark_analizi.md)) ve ana deney düzeneği buna göre UHeM için yazıldı ([`uhem/`](uhem/BENIOKU.md)); düzenek sahte sunucuyla uçtan uca sınandı. τ-bench-LILT verisi denetlendi: Türkçe perakende verisi açık değil, yalnızca Türkçe bankacılık (97 görev, erişim kapılı) yayımlanmış ([`docs/tau_bench_lilt_denetimi.md`](docs/tau_bench_lilt_denetimi.md)). Önceki durum (16 Aralık 2026): Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor. AS3'ün ilk müdahalesi (Türkçe normalleştirme katmanı) yazıldı ve sınandı. Güncel durum ve yol haritası sunumu: [`docs/sunum/durum_sunumu.pdf`](docs/sunum/durum_sunumu.pdf).
 
 ---
 
@@ -352,7 +352,8 @@ Mini düzenek ve 20 görevlik pilot, literatürdeki düzeneklerin (τ-i18n, SEAT
 │   ├── tau_bench_lilt_denetimi.md # τ-bench-LILT Türkçe verisinin kapsam ve lisans denetimi
 │   ├── pipeline_incelemesi.md     # literatürdeki benchmarkların düzenek mimarileri
 │   ├── ana_duzenek.md             # ana deney düzeneği: kademeler, varlıklar, doğrulama, komutlar
-│   └── ilerleme_raporu.pdf        # danışmana sunulan ilerleme raporu
+│   ├── ilerleme_raporu.pdf        # danışmana sunulan ilerleme raporu
+│   └── sunum/                     # durum ve yol haritası sunumu (PDF ve tek dosyalık HTML, 23 Aralık 2026)
 ├── turkce_ajan/                   # ANA DÜZENEK: python -m turkce_ajan {varlik,paket,kademeler,kos,ozet}
 │   ├── kademeler.yaml             # K1–K7 tanımları (düzey + dil paketi), alanlar ve düzeyler
 │   ├── gorevler/                  # retail.txt (114), airline.txt (50), telecom.txt (114)

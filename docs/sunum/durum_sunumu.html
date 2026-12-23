@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Türkçe görevlerde LLM ajanları: durum ve yol haritası</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--ink:#13233A;--paper:#F6F4EF;--sand:#ECE7DD;--card:#FCFBF8;--accent:#B8441A;--accent-soft:#F5DFD3;--blue:#2B5C8A;--mist:#B9C6D6;--soft:#4A5568;--rule:#D3CBBD;--track:#E2DCD0;--on-dark:#C3CEDB;--peach:#F0A27F;--on-accent:#FBF3EE;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;box-sizing:border-box;background:var(--paper);display:flex;flex-direction:column;}
+section.sand{background:var(--sand);}
+section.dark{background:var(--ink);}
+section.accent{background:var(--accent);}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;color:var(--ink);}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;color:var(--accent);margin:0 0 20px;}
+.dark .eyebrow{color:var(--peach);}
+.accent .eyebrow{color:var(--on-accent);}
+.title{font-size:64px;font-weight:600;line-height:1.1;margin:0 0 56px;}
+.dark .title,.accent .title{color:var(--paper);}
+.spacer{flex:1;}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.rise{animation:rise 600ms ease-out both;animation-delay:calc(var(--i) * 120ms);}
+
+/* kapak */
+.cover-mark{position:absolute;left:1440px;top:150px;width:300px;height:760px;}
+.cover-title{font-size:96px;font-weight:600;line-height:1.05;color:var(--paper);width:1200px;margin:0 0 32px;}
+.cover-sub{font-size:40px;line-height:1.3;color:var(--on-dark);margin:0;width:1200px;}
+.cover-meta{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--peach);padding-left:28px;width:1200px;box-sizing:border-box;}
+.cover-name{font-size:28px;font-weight:600;color:var(--paper);margin:0;}
+.cover-line{font-size:24px;line-height:1.4;color:var(--on-dark);margin:0;}
+
+/* kartlar */
+.row{display:flex;gap:32px;}
+.card{flex:1;background:var(--card);border-top:6px solid var(--accent);padding:44px 44px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;}
+.tag{font-size:24px;font-weight:600;letter-spacing:2px;color:var(--accent);margin:0;}
+.card-title{font-size:40px;font-weight:600;line-height:1.15;}
+.body{font-size:28px;line-height:1.45;color:var(--soft);margin:0;}
+.lead{font-size:28px;line-height:1.45;color:var(--soft);margin:0;}
+
+/* katkı ızgarası */
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:56px;row-gap:56px;}
+.item{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--rule);padding-top:24px;}
+.num{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:600;line-height:1;color:var(--accent);margin:0;}
+.dark .num{color:var(--peach);}
+.item-title{font-size:28px;font-weight:600;line-height:1.25;}
+.small{font-size:24px;line-height:1.45;color:var(--soft);margin:0;}
+
+/* büyük sayılar */
+.stats{display:flex;gap:32px;margin-bottom:72px;}
+.stat{flex:1;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--accent);padding-left:28px;}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:96px;font-weight:600;line-height:1;color:var(--ink);margin:0;}
+.label{font-size:24px;line-height:1.35;color:var(--soft);margin:0;}
+
+/* yığılmış çubuklar */
+.bars{display:flex;flex-direction:column;gap:24px;}
+.bar-row{display:flex;align-items:center;gap:32px;}
+.bar-name{width:220px;font-size:28px;font-weight:600;margin:0;}
+.track{width:1150px;height:64px;display:flex;gap:4px;}
+.seg{height:64px;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;}
+.seg-label{font-size:24px;font-weight:600;margin:0;white-space:nowrap;}
+.seg.ba{background:var(--blue);}
+.seg.proje{background:var(--accent);}
+.seg.kardes{background:var(--mist);}
+.seg.ba .seg-label,.seg.proje .seg-label{color:var(--paper);}
+.seg.kardes .seg-label{color:var(--ink);}
+.bar-total{width:120px;font-size:28px;font-weight:600;text-align:right;margin:0;}
+
+/* tablolar */
+.tbl{width:1664px;font-size:28px;color:var(--ink);font-family:'Inter',Arial,sans-serif;}
+.tbl th{text-align:left;font-weight:600;color:var(--soft);}
+.tbl td{text-align:left;}
+.tbl .on{background:var(--accent-soft);}
+.tbl .k{font-weight:600;}
+
+/* bulgu */
+.split{display:flex;gap:72px;align-items:flex-start;}
+.split-left{width:620px;display:flex;flex-direction:column;gap:28px;}
+.on-accent{font-size:28px;line-height:1.45;color:var(--on-accent);margin:0;}
+.demo{flex:1;background:var(--paper);padding:48px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px;}
+.demo-table{width:876px;font-family:'JetBrains Mono',Consolas,monospace;font-size:28px;color:var(--ink);}
+.demo-table th{text-align:left;font-weight:600;color:var(--soft);}
+.miss{color:var(--accent);font-weight:600;}
+.demo-note{font-size:24px;line-height:1.4;color:var(--soft);margin:0;}
+
+/* adlar */
+.plain-list{font-size:28px;line-height:1.45;color:var(--ink);margin:0;padding-left:36px;}
+.plain-list li{margin-bottom:24px;}
+.side{flex:1;display:flex;flex-direction:column;gap:32px;}
+.side-table{width:972px;font-size:28px;color:var(--ink);font-family:'Inter',Arial,sans-serif;}
+.side-table th{text-align:left;font-weight:600;color:var(--soft);}
+.side-table .on{background:var(--accent-soft);}
+.callout{background:var(--accent-soft);border-left:6px solid var(--accent);padding:32px 36px;box-sizing:border-box;}
+.callout-text{font-size:28px;line-height:1.45;color:var(--ink);margin:0;}
+
+/* boş ajan */
+.base{display:flex;flex-direction:column;gap:40px;}
+.base-row{display:flex;flex-direction:column;gap:12px;}
+.base-top{display:flex;align-items:center;gap:32px;}
+.base-track{width:1100px;height:56px;background:var(--track);display:flex;}
+.fill{height:56px;background:var(--accent);}
+.base-value{width:280px;font-size:28px;font-weight:600;margin:0;}
+.base-why{font-size:24px;line-height:1.4;color:var(--soft);margin:0 0 0 252px;}
+.note{font-size:28px;line-height:1.45;color:var(--ink);margin:0;border-top:2px solid var(--rule);padding-top:28px;}
+
+/* pilot */
+.card-sub{font-size:24px;color:var(--soft);margin:0 0 12px;}
+.mini{display:flex;align-items:center;gap:20px;}
+.mini-name{width:280px;font-size:28px;margin:0;}
+.mini-track{width:300px;height:36px;background:var(--track);display:flex;}
+.mini-fill{height:36px;background:var(--blue);}
+.mini-value{width:100px;font-size:28px;font-weight:600;margin:0;text-align:right;}
+
+/* yol haritası */
+.road{display:flex;gap:24px;}
+.stage{flex:1;background:var(--card);border-top:6px solid var(--rule);padding:32px 28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;}
+.stage.now{border-top:6px solid var(--accent);background:var(--accent-soft);}
+.month{font-size:24px;font-weight:600;color:var(--accent);margin:0;}
+.stage-title{font-size:28px;font-weight:600;line-height:1.2;}
+.stage-text{font-size:24px;line-height:1.4;color:var(--soft);margin:0;}
+.gate{font-size:24px;font-weight:600;line-height:1.35;color:var(--blue);margin:0;border-top:2px solid var(--rule);padding-top:14px;}
+
+/* sonraki */
+.todo{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:40px;}
+.todo-item{display:flex;gap:28px;align-items:flex-start;}
+.todo-text{font-size:28px;line-height:1.45;color:var(--paper);margin:0;}
+.repo{font-size:24px;color:var(--on-dark);margin:0;}
+.todo-item .num{width:76px;flex-shrink:0;}
+.repo a{color:var(--peach);}
+
+
+html,body{margin:0;padding:0;}
+body{background:#2a2f38;}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;margin:0 auto 40px;}
+aside.notlar{display:none;}
+.rise{animation:none;}
+table{border-collapse:collapse;}
+th,td{padding:0.35em 0.6em;border-bottom:1px solid rgba(19,35,58,0.16);vertical-align:top;}
+@page{size:1920px 1080px;margin:0;}
+@media print{body{background:none;}section{margin:0;break-after:page;}}
+
+</style></head><body>
+<section id="kapak" class="dark" lang="tr">
+<svg class="cover-mark" viewBox="0 0 300 760" width="300" height="760" data-alt="decorative"><circle cx="150" cy="92" r="62" fill="none" stroke="#F0A27F" stroke-width="8" stroke-dasharray="18 14"/><rect x="92" y="230" width="116" height="530" rx="22" fill="#B8441A"/></svg>
+<p class="eyebrow">İTÜ BİLGİSAYAR MÜHENDİSLİĞİ · BİTİRME PROJESİ</p>
+<h1 class="cover-title">Türkçe Görevlerde<br>LLM Ajanları</h1>
+<p class="cover-sub">Durum raporu ve yol haritası</p>
+<div class="spacer"></div>
+<div class="cover-meta">
+<p class="cover-name">Ozan Özyurt</p>
+<p class="cover-line">Danışman: Nizamettin Aydın · Eş danışman: Fikret Sivrikaya</p>
+<p class="cover-line">23 Aralık 2026</p>
+</div>
+<aside class="notlar">Projenin bugünkü durumu ve önümüzdeki altı ayın planı. Sağdaki işaret noktası düşmüş bir ı: sunumdaki en ilginç bulgu bu harfle ilgili.</aside>
+</section>
+
+<section id="soru" lang="tr">
+<p class="eyebrow">ARAŞTIRMA SORULARI</p>
+<h2 class="title">Araç kullanan bir ajan, Türkçe konuşan müşteriye İngilizcedeki kadar iyi hizmet verebiliyor mu?</h2>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="tag">AS1 · ÖLÇ</p><h3 class="card-title">Fark ne kadar büyük?</h3><p class="body">Aynı görevler Türkçe verildiğinde başarı ne kadar düşüyor? Bu fark kademeye ve modele göre nasıl değişiyor?</p></div>
+<div class="card rise" style="--i:1"><p class="tag">AS2 · TEŞHİS ET</p><h3 class="card-title">Fark nereden geliyor?</h3><p class="body">Başarısızlıkların ne kadarı Türkçeye özgü güçlüklerden, ne kadarı dilden bağımsız ajan hatalarından geliyor?</p></div>
+<div class="card rise" style="--i:2"><p class="tag">AS3 · İYİLEŞTİR</p><h3 class="card-title">Fark kapatılabilir mi?</h3><p class="body">En sık hata türünü hedefleyen, GPU gerektirmeyen bir müdahale farkın ne kadarını kapatıyor?</p></div>
+</div>
+<aside class="notlar">Çalışma üç adımlı bir döngü izliyor: önce farkı ölçüyoruz, sonra nedenini teşhis ediyoruz, en sonda en sık hatayı hedefleyen bir müdahaleyle farkı kapatmaya çalışıyoruz.</aside>
+</section>
+
+<section id="katki" class="sand" lang="tr">
+<p class="eyebrow">LİTERATÜRDEKİ YERİ</p>
+<h2 class="title">Türkçe artık kapsanıyor; katkımız açık kalan boşluklarda</h2>
+<div class="grid3">
+<div class="item rise" style="--i:0"><p class="num">01</p><h3 class="item-title">Açık ağırlıklı modeller</h3><p class="small">Mevcut Türkçe sonuçlar ağırlıkla kapalı modellerden. 20B–120B açık modeller İTÜ UHeM’de koşulacak.</p></div>
+<div class="item rise" style="--i:1"><p class="num">02</p><h3 class="item-title">Kontrollü kademeler</h3><p class="small">Diyalog, araç açıklamaları, varlıklar ve yazım ayrı ayrı değiştirilerek her katmanın etkisi ayrışıyor.</p></div>
+<div class="item rise" style="--i:2"><p class="num">03</p><h3 class="item-title">Türkçe güçlük katmanı</h3><p class="small">Gündelik, karaktersiz yazım (K5) ve Türkçe kişi adları (K6/K7); hata sınıflaması bunun üstüne kurulacak.</p></div>
+<div class="item rise" style="--i:3"><p class="num">04</p><h3 class="item-title">GPU’suz müdahaleler</h3><p class="small">Konuşmalı, durumlu bir ortamda sınanacak; AS3’ün yanıtı.</p></div>
+<div class="item rise" style="--i:4"><p class="num">05</p><h3 class="item-title">İstatistik</h3><p class="small">Kademe farkları için görev düzeyinde eşleştirilmiş güven aralıkları. İncelenen çok dilli ajan çalışmalarında yok.</p></div>
+<div class="item rise" style="--i:5"><p class="num">06</p><h3 class="item-title">Doğrulanmış Türkçe paketler</h3><p class="small">τ²-bench 2.0’ın dil paketi biçiminde, otomatik denetimden geçmiş Türkçe varlıklar.</p></div>
+</div>
+<aside class="notlar">τ-bench-LILT ve BabelArena Türkçeyi kapsadığı için “ilk Türkçe çalışma” iddiasını kullanmıyoruz. Katkı bu altı boşluğa kaydırıldı.</aside>
+</section>
+
+<section id="olcek" lang="tr">
+<p class="eyebrow">ANA DÜZENEK</p>
+<h2 class="title">20 görevlik pilottan 278 görevlik düzeneğe</h2>
+<div class="stats">
+<div class="stat rise" style="--i:0"><p class="big">278</p><p class="label">görev</p></div>
+<div class="stat rise" style="--i:1"><p class="big">3</p><p class="label">alan: perakende, havayolu, telekom</p></div>
+<div class="stat rise" style="--i:2"><p class="big">8</p><p class="label">yerelleştirme kademesi</p></div>
+<div class="stat rise" style="--i:3"><p class="big">~6.000</p><p class="label">konuşma (bir model, görev başına 3 deneme)</p></div>
+</div>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">Perakende</p><div class="track"><div class="seg ba" style="width:573px"><p class="seg-label">57 BabelArena</p></div><div class="seg proje" style="width:573px"><p class="seg-label">57 proje çevirisi</p></div></div><p class="bar-total">114</p></div>
+<div class="bar-row"><p class="bar-name">Havayolu</p><div class="track"><div class="seg ba" style="width:503px"><p class="seg-label">50 BabelArena</p></div></div><p class="bar-total">50</p></div>
+<div class="bar-row"><p class="bar-name">Telekom</p><div class="track"><div class="seg ba" style="width:573px"><p class="seg-label">57 BabelArena</p></div><div class="seg kardes" style="width:573px"><p class="seg-label">57 kardeş çevirisi</p></div></div><p class="bar-total">114</p></div>
+</div>
+<aside class="notlar">Çubuklar Türkçe metnin nereden geldiğini gösteriyor. Perakendenin yarısını biz çevirdik. Telekomda eksik 57 görevin her cümlesi BabelArena’nın çevirdiği, İngilizcesi birebir aynı bir “kardeş” görevde zaten geçiyor; yeni çeviri yapılmadı.</aside>
+</section>
+
+<section id="kademeler" lang="tr">
+<p class="eyebrow">YERELLEŞTİRME KADEMELERİ</p>
+<h2 class="title" style="margin-bottom:40px">Ardışık iki kademe arasında yalnız bir etken değişiyor</h2>
+<table class="tbl">
+<tr><th style="width:120px">Kademe</th><th style="width:330px">Müşteri</th><th style="width:220px">Araç açıklamaları</th><th style="width:250px">Veritabanı, politika</th><th style="width:200px">Kişi adları</th><th>Ölçtüğü etki</th></tr>
+<tr><td class="k">K1</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce taban</td></tr>
+<tr><td class="k">K2</td><td class="on">Türkçe</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce</td><td>Müşterinin dili</td></tr>
+<tr><td class="k">K2Z</td><td class="on">Gündelik, karaktersiz</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce</td><td>Gündelik yazım, İngilizce ortamda</td></tr>
+<tr><td class="k">K3</td><td>İngilizce</td><td class="on">Türkçe</td><td>İngilizce</td><td>İngilizce</td><td>Araç açıklamalarının dili</td></tr>
+<tr><td class="k">K4</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td>İngilizce</td><td>Tam yerelleştirme</td></tr>
+<tr><td class="k">K5</td><td class="on">Gündelik, karaktersiz</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td>İngilizce</td><td>Gündelik yazım</td></tr>
+<tr><td class="k">K6</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td>Türkçe kişi adları</td></tr>
+<tr><td class="k">K7</td><td class="on">Gündelik, karaktersiz</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td class="on">Türkçe</td><td>Adlar ve gündelik yazım birlikte</td></tr>
+</table>
+<aside class="notlar">K1’den K5’e kadar olan kademeler SEATauBench’in dört kademesine karşılık geliyor. K2Z, K5, K6 ve K7 bu projeye özgü. K6 ve K7 yalnız perakende ve havayolunda var, toplam 22 kademe-alan birleşimi ediyor. Raporlanacak karşılaştırmalar: K1→K2 müşteri dili, K1→K3 araç dili, K2→K4 varlıkların dili, K4→K5 gündelik yazım, K4→K6 ve K5→K7 Türkçe adlar.</aside>
+</section>
+
+<section id="bulgu" class="accent" lang="tr">
+<p class="eyebrow">BULGU</p>
+<h2 class="title">Ad eşleştirmesi noktasız ı’yı tanımıyor</h2>
+<div class="split">
+<div class="split-left">
+<p class="on-accent">τ²’nin ad araması aksanları ve büyük/küçük harfi önemsemiyor: Ş, Ç, Ğ, Ö, Ü ve İ ASCII karşılığına iniyor.</p>
+<p class="on-accent">Noktasız ı ise ayrı bir harf olduğu için olduğu gibi kalıyor. Türkçe karakter kullanmadan yazan müşteri, adında ı olan kendi kaydını doğrulatamıyor.</p>
+</div>
+<div class="demo rise" style="--i:1">
+<table class="demo-table">
+<tr><th style="width:310px">Müşteri yazdı</th><th style="width:310px">Kayıttaki ad</th><th>Sonuç</th></tr>
+<tr><td>Emre Akıncı</td><td>Emre Akıncı</td><td>bulundu</td></tr>
+<tr><td>Emre Akinci</td><td>Emre Akıncı</td><td><span class="miss">bulunamadı</span></td></tr>
+<tr><td>Mehmet Sahin</td><td>Mehmet Şahin</td><td>bulundu</td></tr>
+<tr><td>YILDIZ</td><td>Yıldız</td><td><span class="miss">bulunamadı</span></td></tr>
+</table>
+<p class="demo-note">Görev yine çözülebilir: ajan e-posta isteyebilir, adı Türkçe yazımıyla deneyebilir ya da müşteriye sorabilir.</p>
+</div>
+</div>
+<aside class="notlar">Eşleştirme işlevi fold_for_match. Büyük harfli YILDIZ da eşleşmiyor, çünkü Python’un harf dönüşümü Türkçeye duyarlı değil ve YILDIZ küçük harfe yildiz olarak iniyor. Türkçe karaktersiz yazmak gündelik yazışmada çok yaygın, bu yüzden bu gerçekçi bir güçlük.</aside>
+</section>
+
+<section id="adlar" lang="tr">
+<p class="eyebrow">TÜRKÇE GÜÇLÜK KATMANI · K6/K7</p>
+<h2 class="title">Türkçe adlar, ı’ya göre dengelenmiş gruplarla</h2>
+<div class="split">
+<div class="split-left">
+<ul class="plain-list">
+<li>Ortak 30 ad ve 30 soyadı, cinsiyet korunarak Türkçe adlarla değişti: Brown → Akıncı, Garcia → Yıldız.</li>
+<li>Kimlikler ve e-postalar ASCII’ye çevrildi: yusuf_rossi_9620 → riza_ilicak_9620.</li>
+<li>Politika ve araçlar K4 ile aynı. K4 ile K6 arasında yalnız adlar değişiyor.</li>
+</ul>
+</div>
+<div class="side">
+<table class="side-table">
+<tr><th style="width:500px">Görevdeki işlevli adlar</th><th style="width:236px">Perakende</th><th>Havayolu</th></tr>
+<tr><td class="on"><b>ı içeriyor</b></td><td class="on"><b>44</b></td><td class="on"><b>6</b></td></tr>
+<tr><td>Yalnız diğer Türkçe harfler</td><td>24</td><td>5</td></tr>
+<tr><td>Türkçe harf yok</td><td>20</td><td>0</td></tr>
+<tr><td>Ad görevde işlevsiz</td><td>26</td><td>39</td></tr>
+</table>
+<div class="callout rise" style="--i:1"><p class="callout-text"><b>Beklenti:</b> K5 → K7 düşüşü yalnız ı grubunda görülmeli. Gruplar aynı görev kümesinde olduğu için bu doğrudan sınanabiliyor.</p></div>
+</div>
+</div>
+<aside class="notlar">Adların görevlere dağılımı, adın işe karıştığı görevlerin yaklaşık yarısı ı grubuna düşecek şekilde ayarlandı. Havayolunda müşteri kullanıcı kimliğiyle doğrulandığı için ad yalnız yolcu bilgilerinde işlev görüyor, bu yüzden oradaki grup küçük.</aside>
+</section>
+
+<section id="veri" class="sand" lang="tr">
+<p class="eyebrow">VERİ KALİTESİ</p>
+<h2 class="title">Bütün görevler iki dilde aynı sonucu veriyor</h2>
+<div class="split">
+<div class="split-left" style="gap:48px">
+<div class="stat rise" style="--i:0"><p class="big">278/278</p><p class="label">görevin doğru eylemleri İngilizce ve Türkçe ortamda yeniden oynatıldı; sonuçlar aynı</p></div>
+<div class="stat rise" style="--i:1"><p class="big">164/164</p><p class="label">Türkçe adlı sürüm (K6), K4’ün ad dönüştürülmüş hâline birebir eşit</p></div>
+</div>
+<div class="side">
+<table class="side-table">
+<tr><th style="width:620px">BabelArena’da düzeltilen hata</th><th>Kapsam</th></tr>
+<tr><td class="on"><b>“Lei” → “Çelenk”, “Ahmed” → “Ahmet”</b></td><td class="on"><b>4 görev çözülemiyordu</b></td></tr>
+<tr><td>Adlar sözcük anlamıyla çevrilmiş: Brown → Kahverengi</td><td>60 kullanıcı</td></tr>
+<tr><td>Havayolu adresleri çevrilmiş</td><td>500 kullanıcı</td></tr>
+<tr><td>“4 Fincanlar” gibi dil bilgisi hataları</td><td>10 değer, 182 yer</td></tr>
+<tr><td>Yarı çevrilmiş fatura kalemi (“Veri Overage”)</td><td>19 kalem</td></tr>
+<tr><td>Kimliğe yapışan ek (mei_kovacs_8020siniz)</td><td>3 görev</td></tr>
+</table>
+</div>
+</div>
+<aside class="notlar">Denetimler: araç şemaları, doğru eylemlerin iki dilde yeniden oynatılması, kimliklerin ve kişi adlarının metinde bozulmadan geçmesi, Türkçe adlı sürümün K4 ile eşitliği. En ciddi hata ilk satırdaki: müşteri kendini doğru tanıtsa bile kaydı bulunmuyordu, yani bu 4 görev BabelArena’nın Türkçesinde hiç çözülemiyordu. Her düzeltme gerekçesiyle duzeltmeler.json dosyasında.</aside>
+</section>
+
+<section id="bos" lang="tr">
+<p class="eyebrow">BOŞ AJAN TABANI</p>
+<h2 class="title">Hiçbir şey yapmayan bir ajan havayolu görevlerinin %46’sını geçiyor</h2>
+<div class="base">
+<div class="base-row"><div class="base-top"><p class="bar-name">Havayolu</p><div class="base-track"><div class="fill rise" style="width:506px;--i:0"></div></div><p class="base-value">23/50 · %46</p></div><p class="base-why">İsteği reddetmeyi bekleyen görevler; veritabanı değişmediği için boş ajan da geçiyor.</p></div>
+<div class="base-row"><div class="base-top"><p class="bar-name">Perakende</p><div class="base-track"><div class="fill rise" style="width:58px;--i:1"></div></div><p class="base-value">6/114 · %5,3</p></div><p class="base-why">Görev 10, 12, 25, 50, 57 ve 65.</p></div>
+<div class="base-row"><div class="base-top"><p class="bar-name">Telekom</p><div class="base-track"></div><p class="base-value">0/114 · %0</p></div><p class="base-why">Bedava geçilen görev yok.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">Bu yüzden sonuçlar bedava görevler <b>dahil ve hariç</b> iki biçimde raporlanacak. Sayılar kademeden bağımsız; K1, K4 ve K6’da aynı.</p>
+<aside class="notlar">Sahte sunucuyla, hiçbir araç çağırmayan bir ajan koşturduk. Havayolunda bu tabanı çıkarmadan verilen bir başarı oranı yanıltıcı olur.</aside>
+</section>
+
+<section id="pilot" lang="tr">
+<p class="eyebrow">ÖNCEKİ ARA SONUÇLAR</p>
+<h2 class="title">İlk küçük denemeler yön gösteriyor, kanıt değil</h2>
+<div class="row">
+<div class="card rise" style="--i:0;border-top-color:#2B5C8A"><h3 class="card-title">Mini düzenek</h3><p class="card-sub">qwen3:4b · 6 görev</p>
+<div class="mini"><p class="mini-name">İngilizce</p><div class="mini-track"><div class="mini-fill" style="width:300px"></div></div><p class="mini-value">%100</p></div>
+<div class="mini"><p class="mini-name">Standart Türkçe</p><div class="mini-track"><div class="mini-fill" style="width:201px"></div></div><p class="mini-value">%67</p></div>
+<div class="mini"><p class="mini-name">Türkçe güçlüklerle</p><div class="mini-track"><div class="mini-fill" style="width:132px"></div></div><p class="mini-value">%44</p></div>
+<p class="small">Hataların hepsi araca gönderilen yanlış değerden.</p></div>
+<div class="card rise" style="--i:1;border-top-color:#2B5C8A"><h3 class="card-title">τ²-bench pilotu</h3><p class="card-sub">qwen3:4b-instruct · 20 görev</p>
+<div class="mini"><p class="mini-name">İngilizce</p><div class="mini-track"><div class="mini-fill" style="width:30px"></div></div><p class="mini-value">2/20</p></div>
+<div class="mini"><p class="mini-name">Türkçe</p><div class="mini-track"><div class="mini-fill" style="width:15px"></div></div><p class="mini-value">1/20</p></div>
+<div class="mini"><p class="mini-name">Zor Türkçe</p><div class="mini-track"><div class="mini-fill" style="width:21px"></div></div><p class="mini-value">1/14</p></div>
+<p class="small">6 görev tamamlanmadı. Türkçede başarılı görünen görev 50, boş ajanın da geçtiği bir görev.</p></div>
+</div>
+<aside class="notlar">Bu sonuçlar ana düzenekten önce, çok küçük ölçekte alındı. Asıl soruya UHeM’deki ana deneyler yanıt verecek.</aside>
+</section>
+
+<section id="kararlar" class="sand" lang="tr">
+<p class="eyebrow">AÇIK KARARLAR</p>
+<h2 class="title">İlk gerçek koşudan önce beş karar</h2>
+<table class="tbl">
+<tr><th style="width:560px">Karar</th><th>Önerim</th></tr>
+<tr><td class="on"><b>Yargıç modeli · en acil</b></td><td class="on">Ayrı ve sabit bir model; Türkçe iddiaların puanlanması örneklemle elle denetlenir. Sonradan değişirse koşular tekrarlanır.</td></tr>
+<tr><td><b>Müşteri simülatörü</b></td><td>UHeM iş düğümlerinden internete çıkış varsa API modeli, yoksa UHeM’de açık bir model.</td></tr>
+<tr><td><b>57 görevlik proje çevirisi</b></td><td>Yazar tamamını okur; ikinci bir okur örneklemle denetler.</td></tr>
+<tr><td><b>242 İngilizce seçenek değeri</b></td><td>Olduğu gibi kalır; BabelArena ile karşılaştırılabilirlik korunur.</td></tr>
+<tr><td><b>LILT’in düzelttiği 16 görev</b></td><td>Düzeltmeli ve düzeltmesiz iki sonuç da raporlanır.</td></tr>
+</table>
+<aside class="notlar">Yargıç, 40 perakende görevindeki doğal dil iddialarını puanlıyor. τ²’nin varsayılan yargıcı UHeM’de yok. Hangi model seçilirse seçilsin bütün kademelerde aynı kalmalı.</aside>
+</section>
+
+<section id="yol" lang="tr">
+<p class="eyebrow">YOL HARİTASI</p>
+<h2 class="title">Önce kalibrasyon, sonra ana deneyler</h2>
+<div class="road">
+<div class="stage now rise" style="--i:0"><p class="month">OCAK 2027</p><h3 class="stage-title">UHeM’de ilk gerçek koşular</h3><p class="stage-text">Kurulum; müşteri simülatörü ve yargıç seçimi; perakende K1 kalibrasyonu; ilk modelle bütün kademeler; ara rapor.</p><div class="spacer"></div><p class="gate">Kapı: K1 kalibrasyonu kabul edildi</p></div>
+<div class="stage rise" style="--i:1"><p class="month">ŞUBAT–MART 2027</p><h3 class="stage-title">Doğrulama ve genişletme</h3><p class="stage-text">Proje çevirisinin ve yargıcın Türkçe puanlamasının elle denetimi. Yeni güçlükler: göreli tarih, yerel sayı biçimi, ek almış özel adlar.</p></div>
+<div class="stage rise" style="--i:2"><p class="month">NİSAN 2027</p><h3 class="stage-title">Ana deneyler (AS1)</h3><p class="stage-text">4–6 açık model (20–120 milyar parametre), 8 kademe, 3 alan, en az 3 tekrar; eşleştirilmiş güven aralıkları.</p><div class="spacer"></div><p class="gate">Kapı: ana koşular tamamlandı</p></div>
+<div class="stage rise" style="--i:3"><p class="month">MAYIS 2027</p><h3 class="stage-title">Çözümleme ve müdahaleler (AS2, AS3)</h3><p class="stage-text">Türkçe hata sınıflaması; GlotLID ile dil tutarlılığı; hata dağılımına göre normalleştirme katmanı.</p></div>
+<div class="stage rise" style="--i:4"><p class="month">HAZİRAN 2027</p><h3 class="stage-title">Bitirme raporu ve sunum</h3><p class="stage-text">İsteğe bağlı: Türkçe dil paketlerini τ²‑bench’e katkı olarak sunmak.</p></div>
+</div>
+<aside class="notlar">Ocak’taki kalibrasyon kabul edilmeden ana deneylere geçmiyoruz; ana koşular bitmeden de hata çözümlemesine başlamıyoruz. Normalleştirme katmanı bilerek sona bırakıldı: ana deneylerin hata dağılımına göre tasarlanacak. Yol haritasındaki 60–80 görevlik hedef 278 görevle aşıldı, bu yüzden Şubat–Mart doğrulamaya ayrıldı.</aside>
+</section>
+
+<section id="sonraki" class="dark" lang="tr">
+<p class="eyebrow">HEMEN YAPILACAKLAR</p>
+<h2 class="title">Ocak’taki ilk koşuya hazırlık</h2>
+<div class="todo">
+<div class="todo-item rise" style="--i:0"><p class="num">01</p><p class="todo-text">Proje çevirisini ve Türkçe ad seçimini gözden geçirmek</p></div>
+<div class="todo-item rise" style="--i:1"><p class="num">02</p><p class="todo-text">Yargıç modelini ve müşteri simülatörünü seçmek</p></div>
+<div class="todo-item rise" style="--i:2"><p class="num">03</p><p class="todo-text">UHeM hesap ve kuyruk adlarını doğrulamak; internete çıkışı sınamak</p></div>
+<div class="todo-item rise" style="--i:3"><p class="num">04</p><p class="todo-text">Perakende K1 kalibrasyon koşusunu yapmak</p></div>
+<div class="todo-item rise" style="--i:4"><p class="num">05</p><p class="todo-text">Analiz betiklerini yeni kayıt adlarıyla sınamak; dil tutarlılığını GlotLID’e taşımak</p></div>
+<div class="todo-item rise" style="--i:5"><p class="num">06</p><p class="todo-text">τ-bench-LILT Türkçe perakende verisi için izin başvurusu yapmak</p></div>
+</div>
+<div class="spacer"></div>
+<p class="repo">Kod ve belgeler: <a href="https://github.com/OzanOzyurt10/turkce-llm-ajan-degerlendirme">github.com/OzanOzyurt10/turkce-llm-ajan-degerlendirme</a></p>
+<aside class="notlar">Bu altı iş bitince UHeM’de ilk gerçek model koşusuna geçebiliriz.</aside>
+</section>
+
+<script>
+function sigdir(){var o=Math.min(1,(window.innerWidth-40)/1920);document.querySelectorAll('section').forEach(function(s){s.style.zoom=o;});}
+window.addEventListener('resize',sigdir);window.addEventListener('load',sigdir);window.matchMedia('print').addListener(function(m){if(m.matches)document.querySelectorAll('section').forEach(function(s){s.style.zoom=1;});else sigdir();});
+</script>
+</body></html>
