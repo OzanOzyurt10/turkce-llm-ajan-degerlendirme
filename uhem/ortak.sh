@@ -39,6 +39,6 @@ sunucu_baslat() {
 api_anahtari_yukle() {
   [ -n "${OPENAI_API_KEY:-}" ] && return 0
   local F="$HOME/.config/turkce-ajan/openai_key"
-  [ -r "$F" ] || { echo "OpenAI anahtari yok: $F (musteri api: ya da KAPSAM=tam icin gerekli)"; return 1; }
+  [ -r "$F" ] || { echo "OpenAI anahtari yok: $F (musteri ya da yargic api: ise gerekli)"; return 1; }
   OPENAI_API_KEY="$(tr -d '[:space:]' <"$F")"; export OPENAI_API_KEY
 }

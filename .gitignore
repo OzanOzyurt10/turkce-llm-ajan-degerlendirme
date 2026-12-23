@@ -4,3 +4,9 @@ __pycache__/
 .env
 results.jsonl
 data/simulations/
+
+# τ-bench-LILT verisi (erişim kapılı, depoya konmaz; bkz. docs/tau_bench_lilt_denetimi.md)
+lilt_veri/
+
+# turkce_ajan turetilmis verisi (indirilen ve duzeltilen varliklar; depoya konmaz)
+veri/

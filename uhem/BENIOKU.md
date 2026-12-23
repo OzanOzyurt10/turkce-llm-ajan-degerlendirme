@@ -8,8 +8,8 @@ Her SLURM işi şu adımları izler:
 1. Ajan modelini vLLM ile bir GPU düğümünde sunar.
 2. İsteğe bağlı olarak müşteri simülatörü modelini aynı düğümde ikinci bir sunucuda açar.
 3. Araç çağrısı ön sınamasını yapar (`arac_sinamasi.py`). Ayrıştırıcı yanlışsa ya da düşünce metni sızıyorsa iş saatler harcanmadan durur.
-4. Seçilen dillerde (`en`, `tr`, `tr-x-zor`) τ²-bench koşularını yapar.
-5. Sonuçları analiz eder (`tau2_analiz.py`) ve persona denetiminden (`persona_denetimi.py`) geçirir.
+4. Seçilen alan ve kademelerde (üç alan, 278 görev; K1–K7, K6/K7 yalnız perakende ve havayolu) ana düzenekle (`python -m turkce_ajan kos`) τ²-bench koşularını yapar. Kademeler ve gerekçesi: [`docs/ana_duzenek.md`](../docs/ana_duzenek.md).
+5. Kademe özetini (`turkce_ajan ozet`), analizi (`tau2_analiz.py`) ve persona denetimini (`persona_denetimi.py`) çıkarır.
 
 ## Kurulum (tek sefer, giriş düğümünde)
 
@@ -17,7 +17,7 @@ Her SLURM işi şu adımları izler:
 git clone https://github.com/OzanOzyurt10/turkce-llm-ajan-degerlendirme.git
 cd turkce-llm-ajan-degerlendirme
 nano uhem/ayarlar.sh                 # UHEM_HESAP, kuyruk adları, modül adları
-bash uhem/kur.sh                     # uv, tau2-bench (sabit sürüm), Türkçe paketler, vLLM
+bash uhem/kur.sh                     # uv, tau2-bench (sabit sürüm), Türkçe varlıklar + doğrulama, kademe paketleri, vLLM
 bash uhem/model_indir.sh gptoss-20b  # modeller giriş düğümünde indirilir
 ```
 
@@ -34,14 +34,16 @@ bash uhem/model_indir.sh gptoss-20b  # modeller giriş düğümünde indirilir
 # Kuru çalıştırma: yalnızca sbatch komutunu yazar
 bash uhem/gonder.sh gptoss-20b --kuru
 
-# Açık ajan + API müşteri simülatörü (tau2 varsayılanı GPT-4.1), veritabanı görevleri, 3 tekrar
-bash uhem/gonder.sh gptoss-20b --kullanici api:gpt-4.1-2025-04-14 --kapsam db --tekrar 3 --deney ana1
+# Açık ajan + API müşteri simülatörü (tau2 varsayılanı GPT-4.1), bütün alan ve kademeler, yargıç = müşteri modeli, 3 tekrar
+# (yaklaşık 6.000 konuşma; önce --alanlar retail --kademeler "K1" --tekrar 1 ile kalibrasyon önerilir)
+bash uhem/gonder.sh gptoss-20b --kullanici api:gpt-4.1-2025-04-14 --alanlar "retail airline telecom" \
+    --kademeler "K1 K2 K2Z K3 K4 K5 K6 K7" --yargic kullanici --tekrar 3 --deney ana1
 
 # Tamamen yerel: ajan ve müşteri UHeM'de (4 GPU'lu düğüm)
 bash uhem/gonder.sh gptoss-20b --kullanici vllm:qwen35-122b-a10b --deney yerel1
 ```
 
-API kullanılan durumlarda (`--kullanici api:...` ya da `--kapsam tam`) OpenAI anahtarı depoya değil, `~/.config/turkce-ajan/openai_key` dosyasına yazılır (`chmod 600`). İş düğümlerinden internete çıkış olup olmadığı UHeM'de sınanmalıdır. Çıkış yoksa yalnızca yerel simülatör kullanılabilir.
+API kullanılan durumlarda (`--kullanici api:...` ya da `--yargic api:...`) OpenAI anahtarı depoya değil, `~/.config/turkce-ajan/openai_key` dosyasına yazılır (`chmod 600`). İş düğümlerinden internete çıkış olup olmadığı UHeM'de sınanmalıdır. Çıkış yoksa yalnızca yerel simülatör kullanılabilir.
 
 ## Dosyalar
 
@@ -54,7 +56,7 @@ API kullanılan durumlarda (`--kullanici api:...` ya da `--kapsam tam`) OpenAI a
 | `tau2_vllm.sbatch`, `ortak.sh` | işin kendisi |
 | `arac_sinamasi.py` | vLLM sunucusunun araç çağrısı ve Türkçe yanıt sınaması |
 | `sahte_vllm.py` | GPU gerektirmeyen sahte sunucu: düzeneğin borularını sınamak ve boş ajan tabanını ölçmek için |
-| `gorevler_db32.txt` | yalnızca veritabanı durumuyla puanlanan 32 perakende görevi |
+| `gorevler_db32.txt` | pilotun 32 veritabanı görevi (eski mini düzenek; ana düzenek `turkce_ajan/gorevler/<alan>.txt` kullanır) |
 
 ## Yerelde doğrulama (GPU gerekmez)
 

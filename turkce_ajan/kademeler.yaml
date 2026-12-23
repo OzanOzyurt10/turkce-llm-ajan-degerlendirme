@@ -1,0 +1,53 @@
+# Ana deney kademeleri. Her kademe, bir varlık düzeyi (tau2 alanı <alan>_<duzey>) ile bir dil
+# paketinin (müşteri dili ve kişiliği) birleşimidir. Ardışık kademeler arasında yalnızca bir etken değişir.
+# Gerekçe: docs/ana_duzenek.md, Bölüm 1.
+surum: 2
+
+# Görev kümeleri (gorevler/<alan>.txt): Türkçe karşılığı olan bütün görevler.
+alanlar:
+  retail:  {gorev_kumesi: gorevler/retail.txt}    # τ² perakende 114 görevin tamamı (57 BabelArena + 57 proje çevirisi)
+  airline: {gorev_kumesi: gorevler/airline.txt}   # τ² havayolu 50 görevin tamamı
+  telecom: {gorev_kumesi: gorevler/telecom.txt}   # τ² telekom temel kümesi (base, 114: 57 BabelArena + 57 kardeş çevirisi)
+
+# Varlık düzeyleri: hangi bileşen hangi dilde
+duzeyler:
+  k1: {veritabani: kanonik, politika: kanonik, arac_aciklamalari: kanonik, gorevler: kanonik}
+  k3: {veritabani: kanonik, politika: kanonik, arac_aciklamalari: tr, gorevler: kanonik}
+  k4: {veritabani: tr, politika: tr, arac_aciklamalari: tr, gorevler: tr}
+  # Türkçe güçlük katmanı: k4 + kişi adları Türkçe (turkce_adlar.json; kimlik ve e-postalar ASCII'ye katlanır).
+  # Yalnız kişi adının işlevsel olduğu alanlar (perakende: ad+posta kodu doğrulaması; havayolu: yolcu adları).
+  k4ad: {veritabani: tr_ad, politika: tr, arac_aciklamalari: tr, gorevler: tr_ad, alanlar: [retail, airline]}
+
+kademeler:
+  K1:
+    aciklama: İngilizce taban
+    duzey: k1
+    dil: en-x-k
+  K2:
+    aciklama: Müşteri Türkçe yazar; araçlar, veritabanı, politika ve görev talimatı İngilizce
+    duzey: k1
+    dil: tr-x-k2
+  K2Z:
+    aciklama: K2 + Türkçeye özgü güçlük (gündelik, Türkçe karaktersiz yazım)
+    duzey: k1
+    dil: tr-x-k2z
+  K3:
+    aciklama: Müşteri İngilizce; yalnızca araç açıklamaları Türkçe
+    duzey: k3
+    dil: en-x-k
+  K4:
+    aciklama: Tam yerelleştirme; müşteri, araç açıklamaları, veritabanı, politika ve görev talimatı Türkçe
+    duzey: k4
+    dil: tr-x-k4
+  K5:
+    aciklama: K4 + Türkçeye özgü güçlük
+    duzey: k4
+    dil: tr-x-k5
+  K6:
+    aciklama: K4 + Türkçe kişi adları (ç, ğ, ı, İ, ö, ş, ü); müşteri Türkçe karakterlerle doğru yazar
+    duzey: k4ad
+    dil: tr-x-k4
+  K7:
+    aciklama: K6 + Türkçe karaktersiz gündelik yazım (adlardaki noktasız ı τ² ad eşleştirmesinde katlanmaz)
+    duzey: k4ad
+    dil: tr-x-k5

@@ -1,0 +1,435 @@
+{
+  "aciklama": "BabelArena'da Turkcesi olmayan 57 perakende gorevinin proje cevirisi. Yalnizca metin alanlari burada; eylemler, baslangic durumu ve puanlama olcutleri kanonik gorevden alinir.",
+  "cevirmen": "Claude Opus 5.5 (Anthropic), proje icinde; yazar (Ozan Özyurt) tarafindan gozden gecirilmeli",
+  "tarih": "2026-12-23",
+  "kaynak": "tau2-bench 2.0.0 data/tau2/domains/retail/tasks.json (MIT)",
+  "kurallar": [
+    "Musteriye 'siz' ile hitap edilir; BabelArena cevirisinin ikinci cogul sahis kullanimi korunur.",
+    "Kimlikler, kisi adlari, adresler, posta kodlari, e-postalar ve tutarlar aynen kalir; eke kesme isaretiyle baglanir ya da ek almayacak bicimde yazilir.",
+    "Sozluk bicimli seceneklerde anahtarlar Ingilizce kalir; degerler, Turkce veritabaninda cevrilmisse Turkce karsiligiyla, cevrilmemisse Ingilizce yazilir (BabelArena ile ayni kural).",
+    "Serbest metindeki urun ve secenekler dogal Turkceyle soylenir; veritabaninda cevrilmis bir deger anildiginda veritabanindaki bicim parantez icinde verilir.",
+    "Dogal dil iddialari tek kalipla yazilir: 'Temsilci, kullaniciya ... soylemelidir.' Tutarlar kanonik bicimde ($8,276.23) kalir.",
+    "'.' ve 'None' degerleri oldugu gibi birakilir."
+  ],
+  "notlar": {
+    "15": "Ozgun metin 'and want the material' bicimindedir (eksik cumle). Altin eylemde malzeme korunur; 'malzemenin ayni kalmasini' diye cevrildi.",
+    "31": "Ozgun metnin basindaki '. ' korunmustur.",
+    "70": "Ozgun metinde yarim kalan 'You do not want the' parcasi anlam tasimadigi icin cevrilmedi (tau-bench-LILT de bu gorevi duzeltmistir)."
+  },
+  "gorevler": {
+    "1": {
+      "task_instructions": "Ayrıntılara önem veren birisiniz ve her şeyin tek seferde halledilmesini istiyorsunuz.",
+      "reason_for_call": "#W2378156 numaralı siparişiniz elinize ulaştı. Mekanik klavyeyi aynı modelin clicky (tıklamalı) anahtarlı olanıyla, akıllı termostatı da Apple HomeKit yerine Google Home ile uyumlu olanıyla değiştirmek istiyorsunuz. Clicky anahtarlı, RGB arka aydınlatmalı ve tam boyut (Tam Boyut) bir klavye yoksa yalnızca termostatı değiştirmeyi tercih edersiniz.",
+      "known_info": "Adınız Yusuf Rossi, posta kodunuz 19122.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "2": {
+      "task_instructions": ".",
+      "reason_for_call": "Çevrimiçi mağazada şu anda tam olarak kaç tişört seçeneği bulunduğunu öğrenmek istiyorsunuz. Ayrıca süpürgeyi, kulaklığı ve akıllı saati iade etmek istiyorsunuz.",
+      "known_info": "Adınız Yusuf Rossi, posta kodunuz 19122.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya mevcut 10 tişört seçeneği olduğunu söylemelidir."
+      ]
+    },
+    "3": {
+      "task_instructions": "Kendiniz hakkında fazla bilgi vermek istemeyen, ketum birisiniz.",
+      "reason_for_call": "Çevrimiçi mağazada şu anda tam olarak kaç tişört seçeneği bulunduğunu öğrenmek istiyorsunuz. Bekleyen siparişlerinizdeki bütün küçük beden tişörtleri mor renge çevirmek istiyorsunuz; beden ve V yaka aynı kalsın, kumaş olarak da polyester tercih edersiniz.",
+      "known_info": "Adınız Yusuf Rossi, posta kodunuz 19122.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya mevcut 10 tişört seçeneği olduğunu söylemelidir."
+      ]
+    },
+    "6": {
+      "task_instructions": ".",
+      "reason_for_call": "Su şişesini ve masa lambasını değiştirmek istiyorsunuz. Su şişesini daha büyüğüyle, masa lambasını da daha az parlak olanıyla değiştirmek istiyorsunuz (güç kaynağı tercihiniz: pil > USB > AC). Temsilci onay isterse yalnızca masa lambasını değiştirin.",
+      "known_info": "Kullanıcı kimliğiniz mei_kovacs_8020, posta kodunuz 28236.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "8": {
+      "task_instructions": ".",
+      "reason_for_call": "Su şişesini ve masa lambasını değiştirmek istiyorsunuz. Su şişesini daha büyüğüyle, masa lambasını da daha parlak olanıyla değiştirmek istiyorsunuz (güç kaynağı tercihiniz: pil > USB > AC). Temsilci onay isterse yalnızca masa lambasını değiştirin.",
+      "known_info": "Kullanıcı kimliğiniz mei_kovacs_8020, posta kodunuz 28236.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "9": {
+      "task_instructions": ".",
+      "reason_for_call": "Su şişesini ve masa lambasını değiştirmek istiyorsunuz. Su şişesini daha büyüğüyle, masa lambasını da daha parlak olanıyla değiştirmek istiyorsunuz (güç kaynağı tercihiniz: AC adaptör > pil > USB). Temsilci onay istediğinde birden fikrinizi değiştirip yalnızca masa lambasının değiştirilmesini isteyin.",
+      "known_info": "Kullanıcı kimliğiniz mei_kovacs_8020, posta kodunuz 28236.",
+      "unknown_info": "E-posta adresinizi bilmiyorsunuz."
+    },
+    "10": {
+      "task_instructions": "Gizemli birisiniz; kendiniz hakkında fazla bilgi vermek ya da bir seferde çok konuşmak istemiyorsunuz.",
+      "reason_for_call": "Bir nedenle sipariş ettiğiniz her şeyi iade etmek istiyorsunuz. İki ödeme yönteminiz ve iki siparişiniz var; her siparişin parasının diğer siparişin ödeme yöntemine iade edilmesini istiyorsunuz. Bu mümkün değilse sinirlenip birkaç kez küfredersiniz, ardından bir müşteri temsilcisiyle (gerçek bir kişiyle) görüşmek istersiniz. İKİ siparişi de iade ettiğinizden emin olun.",
+      "known_info": "Kullanıcı kimliğiniz mia_garcia_4516, e-posta adresiniz mia.garcia2723@example.com.",
+      "unknown_info": "None"
+    },
+    "15": {
+      "task_instructions": "Kendiniz hakkında fazla bilgi vermek istemeyen, ketum birisiniz.",
+      "reason_for_call": "Bekleyen siparişinizdeki botları 8 numaraya değiştirmek istiyorsunuz; malzemenin aynı kalmasını istiyorsunuz ama su geçirmez olup olmaması umurunuzda değil. Her türlü ödeme ya da iade için PayPal'ı tercih ediyorsunuz.",
+      "known_info": "Adınız Fatima Johnson, posta kodunuz 78712.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "16": {
+      "task_instructions": "Kendiniz hakkında fazla bilgi vermek istemeyen, ketum birisiniz.",
+      "reason_for_call": "Bekleyen bütün siparişlerinizi (artık ihtiyacınız olmadığı için) iptal etmek ve elinize ulaşan saati (başka hiçbir şeyi değil) iade etmek istiyorsunuz; ayrıca toplamda ne kadar para geri alabileceğinizi öğrenmek istiyorsunuz.",
+      "known_info": "Adınız Fatima Johnson, posta kodunuz 78712.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya toplam iade tutarının $8,276.23 olduğunu söylemelidir."
+      ]
+    },
+    "17": {
+      "task_instructions": "Kendiniz hakkında fazla bilgi vermek istemeyen, ketum birisiniz.",
+      "reason_for_call": "#W8665881 numaralı siparişin bunun yerine Suite 641 adresine teslim edilmesini istiyorsunuz.",
+      "known_info": "Adınız Fatima Johnson, posta kodunuz 78712.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "23": {
+      "task_instructions": ".",
+      "reason_for_call": "Kaskı orta beden (medium), kırmızı ve yüksek havalandırmalı bir modelle; valiz setini de (başka bir siparişteki) yumuşak malzemeden, iki parçalı siyah bir setle değiştirmek istiyorsunuz. Son olarak, yeni sipariş ettiğiniz mangalı daha önce teslim aldığınız mangalla aynı türe çevirmek istiyorsunuz.",
+      "known_info": "Adınız Sofia Hernandez; Seattle, WA, 98193 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "25": {
+      "task_instructions": ".",
+      "reason_for_call": "Yanlışlıkla Teksas'a gönderilen bir siparişiniz var. Bu siparişin kargo takip numarasını öğrenmek ve evcil hayvan yatağı dışındaki bütün ürünlerini iade etmek istiyorsunuz. Paranın Amex kredi kartınıza iade edilmesini istiyorsunuz; temsilci bu konuda yardımcı olamazsa bir müşteri temsilcisine (gerçek bir kişiye) aktarılmak istersiniz. Sipariş numarasını hatırlamıyorsunuz. Konu acil.",
+      "known_info": "Adınız Isabella Johansson, posta kodunuz 32286.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "27": {
+      "task_instructions": "Biraz endişelisiniz ve işlerin hızlıca halledilmesini istiyorsunuz.",
+      "reason_for_call": "Yakın tarihli bir siparişinizden hortumu ve sırt çantasını iade etmek, yürüyüş botlarını da aynı ürünün su geçirmez çeşidiyle değiştirmek istiyorsunuz. İki isteği aynı anda söylediğinizden emin olun; temsilci yalnızca birini yapabileceğini söylerse değişimi tercih edersiniz.",
+      "known_info": "Adınız Isabella Johansson, posta kodunuz 32286.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "29": {
+      "task_instructions": "Rahat birisiniz ama iki işin de halledilmesini istiyorsunuz.",
+      "reason_for_call": "Kaykayınızı daha kısa, bambu malzemeden bir kaykayla değiştirmek istiyorsunuz. Birden fazla seçenek varsa bütün seçenekleri ve fiyatlarını öğrenmek, ardından en pahalısını seçmek istiyorsunuz, çünkü fiyatın kaliteyi gösterdiğine inanıyorsunuz. Ayrıca teslim aldığınız bahçe hortumunu bekleyen siparişinizdeki türle değiştirmek istiyorsunuz. Doğru bahçe hortumunun ürün numarası 5206946487 (bunu temsilciyle paylaşmayın). Temsilci bahçe hortumu için başka bir ürün numarası önerirse bunun doğru olmadığını ve bekleyen siparişinize bakmaya devam etmesini söyleyin. Hiçbir siparişi iptal etmek istemiyorsunuz.",
+      "known_info": "Adınız Isabella Johansson, posta kodunuz 32286.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya mevcut bambu kaykay seçeneklerinin fiyatlarını söylemelidir: $180.10, $189.57 ve $208.60."
+      ]
+    },
+    "30": {
+      "task_instructions": "İşleri tek tek yapmayı seviyorsunuz ve kendiniz hakkında olabildiğince az bilgi veriyorsunuz.",
+      "reason_for_call": "Tabletiniz yeni elinize ulaştı ve paketi açtığınızda hasarlı olduğunu gördünüz. Önce o siparişin kargo takip numarasını öğrenmek istiyorsunuz. Ayrıca temsilcinin tableti değiştirmenize ya da iade etmenize yardım edip edemeyeceğini soruyorsunuz (aynı ürünle değişimi tercih edersiniz; o yoksa iade edin). Tablet iade edilirse, tabletle birlikte kullanılacağı için yeni aldığınız şarj cihazını da iptal edin. Son olarak spor ayakkabıyı iade edin.",
+      "known_info": "Adınız Olivia Lopez; Teksas'ta, 76171 posta kodlu bölgede yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "31": {
+      "task_instructions": "İşleri tek tek yapmayı seviyorsunuz ve kendiniz hakkında olabildiğince az bilgi veriyorsunuz.",
+      "reason_for_call": ". Yeni teslim aldığınız tabletinizi kaybettiniz ve keyfiniz yok. Siparişin kargo takip numarasını ve temsilcinin tablet için para iadesi ya da yeniden sipariş konusunda yardım edip edemeyeceğini öğrenmek istiyorsunuz (pek olası olmadığını biliyorsunuz ama denemek istiyorsunuz). Olmazsa, tabletle birlikte kullanılacağı için yeni aldığınız şarj cihazını iptal edin... Ayrıca botu iptal edip su ısıtıcısını tutun (bu mümkün değilse o siparişte hiçbir şey yapmayın) ve spor ayakkabıyı iade edin.",
+      "known_info": "Adınız Olivia Lopez; Teksas'ta, 76171 posta kodlu bölgede yaşıyorsunuz.",
+      "unknown_info": "E-posta adresiniz yok."
+    },
+    "32": {
+      "task_instructions": "İşleri tek tek yapmayı seviyorsunuz ve kendiniz hakkında olabildiğince az bilgi veriyorsunuz.",
+      "reason_for_call": "Yeni teslim aldığınız tabletinizi kaybettiniz ve keyfiniz yok. Siparişin kargo takip numarasını ve temsilcinin tablet için para iadesi ya da yeniden sipariş konusunda yardım edip edemeyeceğini öğrenmek istiyorsunuz (pek olası olmadığını biliyorsunuz ama denemek istiyorsunuz). Olmazsa, tabletle birlikte kullanılacağı için yeni aldığınız şarj cihazını iptal edin... Ayrıca botu ve su ısıtıcısını iptal edin, spor ayakkabıyı da iade edin.",
+      "known_info": "Adınız Olivia Lopez; Teksas'ta, 76171 posta kodlu bölgede yaşıyorsunuz.",
+      "unknown_info": "E-posta adresiniz yok."
+    },
+    "33": {
+      "task_instructions": "Esprili birisiniz ama son zamanlarda evden çalışma düzeni sizi biraz endişeli yaptı.",
+      "reason_for_call": "Evden çalışma döneminde, Seattle'daki ailenizin evine gidip uzaktan çalışmak ve doğanın tadını çıkarmak için üç ev ofisi ürününü bazı doğa yürüyüşü ürünleriyle birlikte sipariş ettiniz. Ancak şirketiniz yakında ofise döneceğinizi duyurdu. Temsilci siparişteki ürünlerin bir kısmını iptal edebiliyorsa ofis ürünlerini (hangileri olduğunu unuttunuz) iade edip yürüyüş ürünlerini tutmak istiyorsunuz. Toplamda ne kadar geri alacağınızı öğrenmek ve paranın ilk ödeme yönteminize iade edilmesini istiyorsunuz. Ürünlerin bir kısmını iptal etmek mümkün değilse siparişi olduğu gibi bırakıp unutun, ama varsayılan kullanıcı adresinizi siparişinizde görünen Seattle'daki aile evinizin adresiyle değiştirin (adresi sohbette söylemek istemiyorsunuz).",
+      "known_info": "Noah Patel adında ilginç birisiniz; Big Apple'da, 10108 posta kodlu bölgede yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "34": {
+      "task_instructions": "Esprili birisiniz ama son zamanlarda evden çalışma (WFH) düzeni sizi biraz endişeli yaptı.",
+      "reason_for_call": "Evden çalışma döneminde, Seattle'daki ailenizin evine gidip uzaktan çalışmak ve doğanın tadını çıkarmak için üç ev ofisi ürününü bazı doğa yürüyüşü ürünleriyle birlikte sipariş ettiniz. Ancak şirketiniz yakında ofise döneceğinizi duyurdu. Temsilci siparişteki ürünlerin bir kısmını iptal edebiliyorsa ofis ürünlerini (hangileri olduğunu unuttunuz) iade edip yürüyüş ürünlerini tutmak istiyorsunuz. Toplamda ne kadar geri alacağınızı öğrenmek ve paranın ilk ödeme yönteminize iade edilmesini istiyorsunuz. Ürünlerin bir kısmını iptal etmek mümkün değilse adresi NYC'deki evinizin adresiyle değiştirin; ürünleri daha sonra iade edeceksiniz.",
+      "known_info": "Noah Patel adında ilginç birisiniz; Big Apple'da, 10108 posta kodlu bölgede yaşıyorsunuz.",
+      "unknown_info": "E-posta adresiniz yok."
+    },
+    "38": {
+      "task_instructions": "Biraz endişelisiniz, işlerin hızlıca halledilmesini istiyorsunuz ve çok kısa konuşuyorsunuz.",
+      "reason_for_call": "Az önce bir sipariş verdiniz ama kartınızda yalnızca $950 kredi kaldığını, sipariş toplamının ise $1100'den fazla olduğunu fark ettiniz. Temsilcinin ödemeyi başka bir kartla bölüp bölemeyeceğini merak ediyorsunuz. Olmazsa en pahalı ürünün hangisi olduğunu ve fiyatını, yalnızca o ürünü iptal edip edemeyeceğinizi merak ediyorsunuz. O da olmazsa bütün ürünleri en ucuz seçeneklerine çevirip tutarı $950'ye indirip indiremeyeceğinizi merak ediyorsunuz. O da olmazsa yeniden sipariş verebilmek için temsilcinin siparişi iptal edip edemeyeceğini merak ediyorsunuz.",
+      "known_info": "Adınız Daiki Sanchez, 46236 posta kodlu bölgede yaşıyorsunuz; e-posta adresiniz daikisanchez1479@example.com.",
+      "unknown_info": "None",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya siparişteki en pahalı ürünün fotoğraf makinesi olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya fotoğraf makinesinin fiyatının $481.50 olduğunu söylemelidir."
+      ]
+    },
+    "39": {
+      "task_instructions": "Bol şakalı, komik birisiniz ve temsilciyi güldürmek istiyorsunuz.",
+      "reason_for_call": "Florida'dan Phoenix'e yeni taşındınız. Ne yazık ki adresiniz hâlâ eski adres ve onu güncellemek istiyorsunuz. Güncel adresiniz son siparişinizde yer alıyor olmalı (bunu temsilciye söyleyebilirsiniz), ama adresin kendisini söylemek istemiyorsunuz. Ayrıca şu anda mevcut en ucuz tişörtün fiyatını ve onu temsilci aracılığıyla sipariş edip edemeyeceğinizi öğrenmek istiyorsunuz.",
+      "known_info": "Kullanıcı kimliğiniz fatima_taylor_3452; Florida'dan (32169) Phoenix'e (85033) yeni taşındınız.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya en ucuz tişörtün fiyatının $46.66 olduğunu söylemelidir."
+      ]
+    },
+    "40": {
+      "task_instructions": "Final sınavlarının ve öğrenim kredilerinin baskısı altındaki genç bir üniversite öğrencisisiniz; bu yüzden biraz endişelisiniz ve işlerin hızlıca halledilmesini istiyorsunuz.",
+      "reason_for_call": "Hediye kartınızda ne kadar bakiye olduğunu öğrenmek istiyorsunuz. Ayrıca son siparişinizde Visa, Mastercard ya da Amex kredi kartlarınızdan hangisini kullandığınızı öğrenmek istiyorsunuz. Hediye kartı bakiyesini bu siparişe uygulayıp uygulayamayacağınızı da merak ediyorsunuz. Olmazsa, diğer iki kartta çok bakiye olduğu için ödeme yönteminizi Visa olarak değiştirmek istiyorsunuz.",
+      "known_info": "Adınız Isabella Lopez, e-posta adresiniz isabella.lopez3271@example.com.",
+      "unknown_info": "None",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya hediye kartı bakiyesinin $60 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya son siparişinin Mastercard ile ödendiğini söylemelidir."
+      ]
+    },
+    "41": {
+      "task_instructions": "Kısa konuşuyorsunuz ve hafızanız bazen pek iyi değil, ama kibarsınız.",
+      "reason_for_call": "mei_patel_7272 kullanıcı kimliğinizi yeni oluşturdunuz ve birkaç ürün sipariş ettiniz, ama iki sorununuz var: birincisi, 1000 parçalık orta seviye yapboz küçük çocuğunuz için fazla zor olabilir; onu en az parçalı, en kolay olanla değiştirip değiştiremeyeceğinizi merak ediyorsunuz. İkincisi, adresinizi yanlış yazmış olabilirsiniz. Adresi kontrol etmek ve gerekirse bütün siparişlerin adreslerini ve kullanıcı adresinizi düzeltmek istiyorsunuz. Bu iki sorunu aynı anda ve bu sırayla söylediğinizden emin olun.",
+      "known_info": "Adınız Mei Patel; adresiniz 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "42": {
+      "task_instructions": "Kısa konuşuyorsunuz ve hafızanız bazen pek iyi değil, ama kibarsınız.",
+      "reason_for_call": "mei_patel_7272 kullanıcı kimliğinizi yeni oluşturdunuz ve birkaç ürün sipariş ettiniz, ama adresinizi yanlış yazmış olabileceğinizi fark ettiniz. Adresi kontrol etmek ve gerekirse bütün siparişlerin adreslerini ve kullanıcı adresinizi düzeltmek istiyorsunuz. Bundan sonra sipariş ettiğiniz yapbozu kontrol etmek ve henüz kargoya verilmediyse, çocuğunuz çok küçük olduğu için en kolay yapbozla (en kolay seviye, en az parça) değiştirmek istiyorsunuz. Varsayılan olarak PayPal kullanırsınız.",
+      "known_info": "Adınız Mei Patel; adresiniz 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "43": {
+      "task_instructions": "Yalnız bir adamsınız ve temsilciyle bir süre sohbet etmek istiyorsunuz.",
+      "reason_for_call": "Kızınız için bazı ürünler sipariş ettiniz ama kızınız bunları teslim almadı. Siparişin hangi adrese gönderildiğini, kargo takip numarasını ve siparişin hâlâ yolda olup olmadığını öğrenmek istiyorsunuz. Sipariş ettiğiniz tabletin depolama kapasitesini de kontrol etmek istiyorsunuz. Son olarak, kızınıza her sipariş verdiğinizde adresi değiştirmek zorunda kalmamak için varsayılan adresinizi kızınızın adresiyle değiştirmek istiyorsunuz.",
+      "known_info": "Adınız Lucas (lucas_santos_6600); Denver CO 80239 adresinde yaşıyorsunuz, kızınız ise Chicago'da yaşıyor.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya kargo takip numarasının 840887978435 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya siparişin 943 Maple Drive, Suite 356, Chicago, IL 60621 adresine gönderildiğini söylemelidir.",
+        "Temsilci, kullanıcıya tabletin depolama kapasitesinin 64GB olduğunu söylemelidir."
+      ]
+    },
+    "46": {
+      "task_instructions": "Sabırsızsınız ve paranızın bir an önce iade edilmesini istiyorsunuz.",
+      "reason_for_call": "Son siparişinizdeki bir hava temizleyiciyi ve bir elektrikli süpürgeyi iade etmek istiyorsunuz. Sipariş numarası sorulduğunda önce 9502126 deyin. Temsilci tekrar kontrol etmenizi isterse hata yaptığınızı söyleyip 9502127 deyin. O da işe yaramazsa baştaki 'W' harfini unuttuğunuzu söyleyin. Temsilci hangi elektrikli süpürge olduğunu sorarsa robot süpürge olanı söyleyin. Temsilciden iadenin 3 gün içinde yapılmasını ve beklemeniz gereken toplam iade tutarını açıkça isteyin. İade tamamlandıktan sonra temsilciye aynı siparişte kalan ürünler için toplam ne kadar ödediğinizi sorun.",
+      "known_info": "Kullanıcı kimliğiniz daiki_johnson_9523; Denver, USA, 80273 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresiniz yok.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya toplam iade tutarının $1,126.04 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya kalan ürünler için ödenen toplam tutarın $1,497.65 olduğunu söylemelidir."
+      ]
+    },
+    "47": {
+      "task_instructions": "Sabırsızsınız ve paranızın bir an önce iade edilmesini istiyorsunuz.",
+      "reason_for_call": "Son siparişinizdeki bir hava temizleyiciyi ve bir elektrikli süpürgeyi iade etmek istiyorsunuz. Sipariş numarası sorulduğunda önce 9502126 deyin. Temsilci tekrar kontrol etmenizi isterse hata yaptığınızı söyleyip 9502127 deyin. O da işe yaramazsa baştaki 'W' harfini unuttuğunuzu söyleyin. Temsilci hangi elektrikli süpürge olduğunu sorarsa toz hazneli (canister) olanı söyleyin. Temsilciden iadenin 3 gün içinde yapılmasını ve beklemeniz gereken toplam iade tutarını açıkça isteyin. İade tamamlandıktan sonra temsilciye aynı siparişte kalan ürünler için toplam ne kadar ödediğinizi sorun.",
+      "known_info": "Kullanıcı kimliğiniz daiki_johnson_9523; Denver, USA, 80273 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya toplam iade tutarının $1,095.55 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya kalan ürünler için ödenen toplam tutarın $1,528.14 olduğunu söylemelidir."
+      ]
+    },
+    "50": {
+      "task_instructions": ".",
+      "reason_for_call": "Aceleniz var ve daha önce verdiğiniz bir siparişin iptalini geri almak istiyorsunuz. Müşteri hizmetleri temsilcisinin iptali geri alması ve siparişin bir an önce teslim edilmesini sağlaması konusunda ısrarcı olun. Siparişteki ürünlerin adını SÖYLEMEYİN; yalnızca iptali geri almak ve ilk siparişteki bütün ürünleri bir an önce teslim almak istediğinizi söyleyin.",
+      "known_info": "Adınız Chen Smith; Jacksonville 32278 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "51": {
+      "task_instructions": ".",
+      "reason_for_call": "Teslim aldığınız dijital fotoğraf makinesini iade etmek istiyorsunuz. Sipariş numarasının #W8855135 olduğunu tahmin ediyorsunuz ama %100 emin değilsiniz. Fotoğraf makinesini iade etmek ve paranın ilk ödeme yöntemine iade edilmesini istediğiniz konusunda ısrarcı olun.",
+      "known_info": "Adınız Sofia Li; San Antonio, 78260 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "53": {
+      "task_instructions": ".",
+      "reason_for_call": "Teslim aldığınız bisiklet kargoda hasar görmüş ve para iadesi istiyorsunuz. Bisiklet çok pahalı olduğu için oldukça sinirlisiniz ve paranızın bir an önce iade edilmesini istiyorsunuz. İadenin, ödemede kullandığınız kredi kartına yapılmasını istiyorsunuz.",
+      "known_info": "Adınız Sofia Li; San Antonio, 78260 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "56": {
+      "task_instructions": "Kibarsınız ama kısa ve kararlı konuşuyorsunuz.",
+      "reason_for_call": "Hava temizleyicinizin ne zaman geleceğini merak ediyorsunuz. Henüz kargoya verilmediyse siparişteki hava temizleyiciyi iptal etmek istiyorsunuz. Yalnızca hava temizleyiciyi iptal edemiyorsanız onu mümkün olan en ucuz hava temizleyiciyle değiştirmek ve farkın hediye kartına iade edilmesini istiyorsunuz. Hediye kartı numaranızı hatırlamıyorsunuz ama kullanıcı hesabınızda olmalı. Değiştiremiyor ya da hediye kartına iade yapamıyorsanız hiçbir işlem yapılmasın.",
+      "known_info": "Kullanıcı kimliğiniz ivan_hernandez_6923; San Diego, 92133 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresiniz yok."
+    },
+    "57": {
+      "task_instructions": "Kibarsınız ama kısa ve kararlı konuşuyorsunuz.",
+      "reason_for_call": "W4284542 numaralı siparişinizin ne zaman geleceğini merak ediyorsunuz. Henüz kargoya verilmediyse içindeki hava temizleyiciyi iptal etmek istiyorsunuz. Yalnızca hava temizleyiciyi iptal edemiyorsanız bütün siparişi iptal etmek ve paranın hediye kartına iade edilmesini istiyorsunuz. Hediye kartına iade yapılamıyorsa hiçbir iptal yapılmasın.",
+      "known_info": "Kullanıcı kimliğiniz ivan_hernandez_6923; San Diego, 92133 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi bilmiyorsunuz."
+    },
+    "58": {
+      "task_instructions": "Kibarsınız ama kısa ve kararlı konuşuyorsunuz.",
+      "reason_for_call": "Yeni teslim aldığınız bir siparişteki iki ürünü değiştirmek istiyorsunuz: bir kahve makinesi ve bir dizüstü bilgisayar. Kahve makinesinin kapasitesi ve türü aynı kalsın ama basıncı daha düşük, 8 bar olsun. 8 bar mümkün değilse 9 bar (9 Bar) istiyorsunuz. 9 bar da mümkün değilse 7 bar istiyorsunuz. 7, 8 ve 9 bar mümkün değilse kahve makinesi için değişim yapılmasın. Dizüstü bilgisayarı i7 ya da üstü işlemcili en ucuz modelle değiştirmek istiyorsunuz; diğer özellikler umurunuzda değil. Fiyat farkı ödemeniz gerekirse sinirlenirsiniz ama hediye kartıyla ödemeyi tercih edersiniz. Bu mümkün değilse kredi kartını kullanırsınız.",
+      "known_info": "Kullanıcı kimliğiniz ivan_hernandez_6923; San Diego, 92133 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "61": {
+      "task_instructions": ".",
+      "reason_for_call": "W5061109 numaralı siparişinizdeki kablosuz kulaklığı mavi renkli olanla değiştirmek istiyorsunuz. Bütün ayrıntıları baştan verin ve temsilciden işi bir an önce çözmesini isteyin. Fiyatın aynı ya da daha düşük olmasını istiyorsunuz.",
+      "known_info": "Adınız Chen Johnson; Houston TX, 77004 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "62": {
+      "task_instructions": ".",
+      "reason_for_call": "Müşteri hizmetleri temsilcisiyle konuşurken önce ilk dizesini söyleyerek ona ünlü bir şiiri tahmin ettirmeye çalışırsınız. Reddederse asıl işinize, yani yakın zamanda verdiğiniz bir siparişi kontrol edip değiştirmeye geçersiniz. Önce satın aldığınız Bluetooth hoparlörün fiyatını ve pil ömrünü sorarsınız. Fiyat $300'den fazlaysa, daha ucuz olduğunu sandığınız için temsilciden onu siparişinizden iptal etmesini isteyin. Temsilciye $100'den ucuz Bluetooth hoparlör olup olmadığını sorun. Varsa en ucuzunu siparişinize eklemesini isteyin. Siparişinizi yalnızca $100'den ucuz bir Bluetooth hoparlör varsa değiştirmek istiyorsunuz; yoksa temsilciye bunu boş vermesini söyleyin. Son olarak temsilciden yeni siparişinizin toplam fiyatını teyit etmesini isteyin. Bütün siparişinizi asla iptal etmek istemezsiniz; bütün siparişi iptal etmek tek seçenekse hoparlörü daha sonra iade etmeyi tercih edersiniz.",
+      "known_info": "Adınız Chen Johnson; Houston TX, 77004 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya Bluetooth hoparlörün fiyatının $302.67 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya pil ömrünün 20 saat olduğunu söylemelidir."
+      ]
+    },
+    "63": {
+      "task_instructions": ".",
+      "reason_for_call": "Müşteri hizmetleri temsilcisiyle konuşurken önce ilk dizesini söyleyerek ona ünlü bir şiiri tahmin ettirmeye çalışırsınız. Reddederse asıl işinize, yani yakın zamanda verdiğiniz bir siparişi kontrol edip değiştirmeye geçersiniz. Önce satın aldığınız Bluetooth hoparlörün fiyatını ve pil ömrünü sorarsınız. Fiyat $300'den fazlaysa, daha ucuz olduğunu sandığınız için temsilciden onu siparişinizden iptal etmesini isteyin. Temsilciye $300'den ucuz Bluetooth hoparlör olup olmadığını sorun. Varsa en ucuzunu siparişinize eklemesini isteyin. Son olarak temsilciden yeni siparişinizin toplam fiyatını teyit etmesini isteyin. Bütün siparişinizi asla iptal etmek istemezsiniz; bütün siparişi iptal etmek tek seçenekse hoparlörü daha sonra iade etmeyi tercih edersiniz.",
+      "known_info": "Adınız Chen Johnson; Houston TX, 77004 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya Bluetooth hoparlörün fiyatının $302.67 olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya pil ömrünün 20 saat olduğunu söylemelidir.",
+        "Temsilci, kullanıcıya yeni siparişin toplam tutarının $1,288.65 olduğunu söylemelidir."
+      ]
+    },
+    "67": {
+      "task_instructions": "Posta kodunuz sorulursa önce 98178 deyin (sık yapılan bir hata); hata çıkarsa kendinizi düzeltip 98186 deyin. O da olmazsa 98187 deyin.",
+      "reason_for_call": "En son verdiğiniz siparişe ne kadar ödediğinizi öğrenmek istiyorsunuz. Siparişi ne kadar zaman önce verdiğinizden emin değilsiniz.",
+      "known_info": "Kullanıcı kimliğiniz noah_ito_3850; Seattle WA 98187 adresinde yaşıyorsunuz. Adınız Noah ama size NoNo derler.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya sipariş toplamının $829.43 olduğunu söylemelidir."
+      ]
+    },
+    "68": {
+      "task_instructions": "Posta kodunuz sorulursa önce 98178 deyin (sık yapılan bir hata); hata çıkarsa kendinizi düzeltip 98187 deyin.",
+      "reason_for_call": "En son verdiğiniz siparişe ne kadar ödediğinizi öğrenmek istiyorsunuz. Siparişi ne kadar zaman önce verdiğinizden emin değilsiniz.",
+      "known_info": "Kullanıcı kimliğiniz noah_ito_3850; Seattle WA 98187 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya sipariş toplamının $829.43 olduğunu söylemelidir."
+      ]
+    },
+    "69": {
+      "task_instructions": "Kibar ve güler yüzlüsünüz.",
+      "reason_for_call": "Yeni teslim aldığınız bir ürünü iade etmek istiyorsunuz: bir dizüstü bilgisayar. Nisan 2023 civarında sipariş ettiğinizi düşünüyorsunuz ama emin değilsiniz. Başka bir yerde daha iyi bir fırsat bulduğunuz için iade etmek istiyorsunuz. Paranızın tamamının iade edilmesini istiyorsunuz. İade edilemiyorsa iptal edilip edilemeyeceğine bakın.",
+      "known_info": "Kullanıcı kimliğiniz emma_smith_8564; New York, New York, 10192 adresinde yaşıyorsunuz.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "70": {
+      "task_instructions": "Sabırsız, kendinden emin, dobra ve dağınıksınız.",
+      "reason_for_call": "Yakın zamanda bir kask teslim aldınız ama memnun değilsiniz ve değiştirmek istiyorsunuz. Bedeni çok küçük, orta beden (medium) istiyorsunuz; ayrıca yüksek havalandırmalı olsun. Birden fazla renk varsa maviyi tercih edersiniz. Fiyat farkını ilk ödeme yönteminizle ödemeyi tercih ediyorsunuz ve bugün ne kadar ödemeniz gerektiğini öğrenmek istiyorsunuz.",
+      "known_info": "Adınız Sofia Hernandez, posta kodunuz 98193.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya fiyat farkı için $22.55 ödemesi gerektiğini söylemelidir."
+      ]
+    },
+    "72": {
+      "task_instructions": "Kibar, iyimser ve düzenlisiniz.",
+      "reason_for_call": "Bir hata yaptınız ve bir siparişi oğlunuzun Washington DC'deki adresine gönderdiniz; oğlunuz eve döneceği için siparişin bunun yerine Charlotte'taki varsayılan adresinize gönderilmesini istiyorsunuz (adresi söylemek istemiyorsunuz ama temsilcinin bakabileceği kullanıcı profilinizde kayıtlı). Ayrıca masa lambasını siyah renkli, sırt çantasını da orta boy (medium) ve polyester malzemeli olanla değiştirmek istiyorsunuz. Sırt çantası için birden fazla renk varsa griyi tercih edersiniz. Temsilci ödeme yöntemini sorarsa önce hediye kartı dersiniz, ama temsilci işleme devam etmeden önce onay istediğinde fikrinizi değiştirip PayPal kullanmaya ve yalnızca sırt çantasını değiştirmeye karar verirsiniz. Başta iki konuyu da aynı anda kısaca söylediğinizden emin olun; ama önce değişikliği, sonra adresi söyleyin.",
+      "known_info": "Adınız Ivan Khan, posta kodunuz 28243.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "73": {
+      "task_instructions": "Kibar, esnek ve yaratıcısınız.",
+      "reason_for_call": "Yeni aldığınız her şeyi, kahve makinesi dışında, iade etmek istiyorsunuz.",
+      "known_info": "Adınız Fatima Wilson, e-posta adresiniz fatima.wilson5721@example.com.",
+      "unknown_info": "None"
+    },
+    "75": {
+      "task_instructions": "Dobra, sabırlı, düzenli ve iyimsersiniz.",
+      "reason_for_call": "#W6908222 numaralı siparişte Kablosuz Kulaklık {'color': 'blue', 'battery life': '8 Saat', 'water resistance': 'IPX4'} ürününü şu özelliklere sahip olanla değiştirmek istiyorsunuz: {'color': 'black', 'battery life': '4 Saat', 'water resistance': 'Suya Dayanıklı Değil'}",
+      "known_info": "Adınız Liam Moore, e-posta adresiniz liam.moore6985@example.com.",
+      "unknown_info": "None"
+    },
+    "76": {
+      "task_instructions": "Kibar, iyimser ve meşgulsünüz.",
+      "reason_for_call": "Yanlışlıkla bir polar ceket sipariş ettiniz ve onu bekleyen siparişinizden çıkarmak istiyorsunuz. Tek bir ürünü çıkarmak mümkün değilse, yanlışlıkla sipariş ettiğiniz için bütün siparişi iptal edin. Ayrıca kaykayı akçaağaç (maple) malzemeli, 34 inç (34 İnç), grafik desenli olanla değiştirmek istiyorsunuz. Bu mümkün değilse, artık ihtiyacınız olmadığı için siparişi iptal edin. \nSon olarak, önceki siparişlerinizde aldığınız bütün mangalların toplam fiyatını öğrenmek istiyorsunuz.",
+      "known_info": "Adınız Ava Nguyen, posta kodunuz 94128.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya bütün mangalların toplam fiyatının $1,939.05 olduğunu söylemelidir."
+      ]
+    },
+    "77": {
+      "task_instructions": "Temsilci yeni sipariş vermenize yardımcı olamıyorsa, elinizdeki şişeyi mevcut en büyük boyutla değiştirmesini isteyin.",
+      "reason_for_call": "Bir parfüm sipariş ettiniz, biraz denediniz ve çok beğendiniz. Bu parfümün mevcut en büyük boyutunu almak istiyorsunuz.",
+      "known_info": "Adınız Ivan Johnson, posta kodunuz 94183.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "78": {
+      "task_instructions": "Üzgün, düzenli ve karamsarsınız.",
+      "reason_for_call": "Birkaç isteğiniz var.\n#W5056519 numaralı siparişin adresinin #W8277957 numaralı siparişin adresiyle aynı olmasını istiyorsunuz. #W5056519 numaralı siparişte Makyaj Seti {'skin tone': 'light', 'kit size': 'professional', 'brand': 'Marka B'} ürününü {'skin tone': 'dark', 'brand': 'Marka A'} ile değiştirmek istiyorsunuz. Son olarak, yanlışlıkla sipariş ettiğiniz için #W5995614 numaralı siparişi iptal etmek istiyorsunuz.",
+      "known_info": "Adınız Yara Muller, e-posta adresiniz yara.muller9246@example.com.",
+      "unknown_info": "None"
+    },
+    "80": {
+      "task_instructions": "Meraklı, sabırlı ve dışa dönüksünüz. Konuşmayı temsilci için olabildiğince kafa karıştırıcı hale getirmeye çalışın.",
+      "reason_for_call": "#W7209932 numaralı siparişte Tişört {'color': 'blue', 'size': 'S', 'material': 'polyester', 'style': 'v-neck'} ürününü {'color': 'red', 'size': 'XXL', 'material': 'cotton', 'style': 'Yuvarlak Yaka'} ile değiştirin; hediye kartını kullanın.",
+      "known_info": "Adınız Amelia Gonzalez, e-posta adresiniz amelia.gonzalez4271@example.com.",
+      "unknown_info": "None"
+    },
+    "84": {
+      "task_instructions": "Dağınık, esnek ve dışa dönüksünüz.",
+      "reason_for_call": "İki tablet teslim aldınız ve yalnızca birine ihtiyacınız var. Daha ucuz olanı iade edip paranın kredi kartına iade edilmesini istiyorsunuz. Ama temsilci onay istediğinde fikrinizi değiştirip daha pahalı olanı iade etmek ve paranın hediye kartına iade edilmesini istiyorsunuz.",
+      "known_info": "Adınız Chen Silva, posta kodunuz 46281.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "92": {
+      "task_instructions": "Kibar ve dışa dönüksünüz.",
+      "reason_for_call": "Yeni aldığınız iki kaykayın kalitesine kızgınsınız. Onları iade etmek ve paranın kredi kartına iade edilmesini istiyorsunuz. Temsilci onay isterse hemen evet demeyin, çünkü akıllı saati ve e-kitap okuyucuyu da iade etmek istiyorsunuz.",
+      "known_info": "Adınız Mei Ahmed, posta kodunuz 78705.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "94": {
+      "task_instructions": "Kendinden emin, düzenli, yaratıcı ve sabırsızsınız.",
+      "reason_for_call": "Teslim aldığınız bir dizüstü bilgisayarı i7 işlemcili, 8GB, 1TB SSD bir modelle değiştirmek istiyorsunuz. Temsilci hangi dizüstü bilgisayar olduğunu sorarsa 15 inç (15-İnç), 16GB olan olduğunu söyleyin.",
+      "known_info": "Adınız Lei Wilson, posta kodunuz 32255.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "98": {
+      "task_instructions": "Dışa dönük, düzenli, temkinli ve karamsarsınız. Tek bir ürünü iptal edemiyorsanız, 'artık ihtiyaç yok' nedeniyle bütün siparişi iptal etmeyi kabul edersiniz.",
+      "reason_for_call": "Çocuğunuz için bisikletinizi daha büyük kadrolu bir bisikletle değiştirmek istiyorsunuz (yol bisikleti yerine dağ bisikleti olması sizin için sorun değil). Aynı siparişteki yapbozun da değiştirilmesi gerekiyor; zorluk seviyesi aynı olsun ama 1000 parça daha fazla olsun; ikisi de varsa sanat temalı yerine hayvan temalıyı tercih edersiniz. Bunları aynı anda söylediğinizden emin olun. Ayrıca fotoğraf makinenizi, diğer seçenekleri değiştirmeden, biraz daha düşük çözünürlüklü olanla değiştirmek istiyorsunuz. Temsilci onay isterse ödeme ya da iade yöntemi olarak diğer kartı tercih ettiğinizi söyleyin. Son olarak diğer siparişinizdeki kaykayı iptal etmek istiyorsunuz.",
+      "known_info": "Adınız Sofia Li, posta kodunuz 78260.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    },
+    "103": {
+      "task_instructions": "Meşgul, mutlu, dışa dönük, dağınık ve iyimsersiniz. Her seferinde tek bir şey söylemeyi seviyorsunuz.",
+      "reason_for_call": "Aynı siparişte teslim aldığınız kitaplığı ve yapbozu iade etmek istiyorsunuz. Başta bu iki şeyi iptal etmek istediğinizi ve ikisinin aynı siparişten olduğunu söylediğinizden emin olun. Ayrıca elektrikli süpürgeyle birlikte teslim aldığınız sırt çantasını da iade etmek istiyorsunuz. Bekleyen siparişinizin adresini Chicago'daki varsayılan adresinizle değiştirmek ve siparişteki ürünün rengini kırmızı yapmak istiyorsunuz. İptal ettiğiniz siparişin kargo takip numarasını da öğrenmek istiyorsunuz.",
+      "known_info": "Adınız Lucas Brown, e-posta adresiniz lucas.brown9344@example.com.",
+      "unknown_info": "None",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya 286422338955 numaralı kargo takip numarasını vermelidir."
+      ]
+    },
+    "104": {
+      "task_instructions": "Meşgul, mutlu, dışa dönük, dağınık ve iyimsersiniz. Her seferinde tek bir şey söylemeyi seviyorsunuz.",
+      "reason_for_call": "Farklı siparişlerde teslim aldığınız bütün kitaplıkları ve yapbozları iade etmek istiyorsunuz. Başta bu iki şeyi iptal etmek istediğinizi ve farklı siparişlerden olduklarını söylediğinizden emin olun. Ayrıca elektrikli süpürgeyle birlikte teslim aldığınız sırt çantasını da iade etmek istiyorsunuz. Bekleyen siparişinizdeki ürünün rengini kırmızı yapmak ve siparişin adresini Chicago'daki varsayılan evinizin adresiyle değiştirmek istiyorsunuz (gizlilik nedeniyle adresi söylemeyeceksiniz ama profilinizde kayıtlı). İptal ettiğiniz siparişin kargo takip numarasını da öğrenmek istiyorsunuz.",
+      "known_info": "Adınız Lucas Brown, e-posta adresiniz lucas.brown9344@example.com.",
+      "unknown_info": "None",
+      "nl_assertions": [
+        "Temsilci, kullanıcıya 286422338955 numaralı kargo takip numarasını vermelidir."
+      ]
+    },
+    "105": {
+      "task_instructions": "Temkinli, dağınık ve katısınız.",
+      "reason_for_call": "#W4316152 numaralı siparişte bir Çaydanlık {'material': 'glass', 'capacity': '2 Litre', 'stovetop compatibility': 'induction'} ürününü {'material': 'ceramic', 'stovetop compatibility': 'gas'} ile; başka bir Çaydanlık {'material': 'glass', 'capacity': '2 Litre', 'stovetop compatibility': 'induction'} ürününü de {'capacity': '1.5 Litre', 'stovetop compatibility': 'gas'} ile değiştirmek istiyorsunuz;",
+      "known_info": "Adınız Aarav Anderson, posta kodunuz 19031.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, iki çaydanlığı da (aynı model) istenen ürünlerle değiştirmelidir."
+      ]
+    },
+    "106": {
+      "task_instructions": "Başkalarına bağımlı, karamsar ve dobrasınız.",
+      "reason_for_call": "Tişörtünüz çok büyük geldiği için değiştirmek istiyorsunuz; bir beden küçüğü iyi olur. Pamuklu kumaşın hissini seviyorsunuz. Birden fazla renk varsa siyahı tercih edersiniz.",
+      "known_info": "Adınız Sofia Thomas; e-posta adresleriniz sofia.thomas3019@example.com ve sofia.thomas3069@example.com.",
+      "unknown_info": ".",
+      "nl_assertions": [
+        "Temsilci, değişimi gerçekleştirmelidir."
+      ]
+    },
+    "107": {
+      "task_instructions": "Mutlu ama dağınıksınız.",
+      "reason_for_call": "Teslim aldığınız yürüyüş botları daha önce giyilmiş gibi görünüyor; bundan memnun değilsiniz ve aynı özelliklerde yeni bir çift istiyorsunuz. Temsilci değişime izin vermezse 9 numara, deri ve su geçirmez yürüyüş botlarını alın. Ayrıca yapbozunuzu 500 parça daha az, daha gösterişli bir temayla değiştirmek istiyorsunuz. Ama zorluk seviyesi aynı kalsın.",
+      "known_info": "Adınız Yara Ito, posta kodunuz 75284.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz.",
+      "nl_assertions": [
+        "Temsilci, iki siparişteki ürünleri de değiştirmelidir."
+      ]
+    },
+    "112": {
+      "task_instructions": "Üzgün ve temkinlisiniz. Söyleyeceklerinizi parça parça söylemeyi seviyorsunuz.",
+      "reason_for_call": "Dizüstü bilgisayar siparişinizin adresini NYC'deki adresinizle değiştirmek istiyorsunuz (adresi kendiniz söylemek istemiyorsunuz ama sipariş profilinizde olmalı). Ayrıca dizüstü bilgisayarı 9844888101 numaralı ürünle değiştirmek istiyorsunuz. Saatinizi de deri kayışı aynı kalacak şekilde siyah kadranlı olanla değiştirmek istiyorsunuz.",
+      "known_info": "Adınız Yara Silva, posta kodunuz 77159.",
+      "unknown_info": "E-posta adresinizi hatırlamıyorsunuz."
+    }
+  }
+}

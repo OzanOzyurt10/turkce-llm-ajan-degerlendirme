@@ -4,7 +4,7 @@
 
 İTÜ Bilgisayar Mühendisliği bitirme projesi · Ozan Özyurt · Danışman: Nizamettin Aydın · Eş danışman: Fikret Sivrikaya
 
-> **Durum (23 Aralık 2026):** Literatürdeki ajan benchmarklarının yöntem çözümlemesi yapıldı ([`docs/benchmark_analizi.md`](docs/benchmark_analizi.md)) ve ana deney düzeneği buna göre UHeM için yazıldı ([`uhem/`](uhem/BENIOKU.md)); düzenek sahte sunucuyla uçtan uca sınandı. Önceki durum (16 Aralık 2026): Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor. AS3'ün ilk müdahalesi (Türkçe normalleştirme katmanı) yazıldı ve sınandı.
+> **Durum (23 Aralık 2026):** Mini düzenek ve pilotun yerine **ana deney düzeneği** (`turkce_ajan/`) kuruldu: üç alanda 278 görev, sekiz yerelleştirme kademesi (K1–K7 + K2Z; K6/K7 Türkçe kişi adlarıyla güçlük katmanı), sabitlenmiş ve doğrulanmış Türkçe varlıklar (BabelArena + proje çevirisi), τ²-bench 2.0 üzerinde; sahte sunucuyla uçtan uca sınandı ([`docs/ana_duzenek.md`](docs/ana_duzenek.md), Bölüm 8.5). Bundan önce literatürdeki ajan benchmarklarının yöntem ve düzenek çözümlemesi yapıldı ([`docs/benchmark_analizi.md`](docs/benchmark_analizi.md)) ve ana deney düzeneği buna göre UHeM için yazıldı ([`uhem/`](uhem/BENIOKU.md)); düzenek sahte sunucuyla uçtan uca sınandı. τ-bench-LILT verisi denetlendi: Türkçe perakende verisi açık değil, yalnızca Türkçe bankacılık (97 görev, erişim kapılı) yayımlanmış ([`docs/tau_bench_lilt_denetimi.md`](docs/tau_bench_lilt_denetimi.md)). Önceki durum (16 Aralık 2026): Pilot aşaması. Mini deney düzeneğinde ilk bulgular elde edildi; çalışma τ²-bench 2.0'a taşındı ve Türkçe dil paketleri yazıldı. τ²-bench pilotu (20 görev × 3 koşul) yürütülüyor. AS3'ün ilk müdahalesi (Türkçe normalleştirme katmanı) yazıldı ve sınandı.
 
 ---
 
@@ -71,7 +71,7 @@ Hipotezlerin doğrulanmaması da raporlanabilir bir sonuçtur. Örneğin H2'nin 
 
 ### 5.1 Yerelleştirme kademeleri
 
-Aynı görev beş kademede sorulur. Kademeler arasında tek bir etken değiştiği için gözlenen her düşüş o etkene bağlanabilir.
+Aynı görev temel beş kademede sorulur (ana düzenekte K2Z, K6 ve K7 de eklendi; bkz. 8.5). Kademeler arasında tek bir etken değiştiği için gözlenen her düşüş o etkene bağlanabilir.
 
 | Kademe | Kullanıcı diyaloğu | Araç şemaları | Veritabanı ve kurallar | Türkçeye özgü güçlük |
 |---|---|---|---|---|
@@ -80,8 +80,10 @@ Aynı görev beş kademede sorulur. Kademeler arasında tek bir etken değişti�
 | K3: Türkçe araçlar | İngilizce | Türkçe | İngilizce | Yok |
 | K4: Tam yerelleştirme | Türkçe | Türkçe | Türkçe | Yok |
 | K5: Tam yerelleştirme + güçlük | Türkçe | Türkçe | Türkçe | Var |
+| K6: K4 + Türkçe kişi adları | Türkçe | Türkçe | Türkçe, adlar Türkçe | Adlar |
+| K7: K6 + karaktersiz yazım | Türkçe | Türkçe | Türkçe, adlar Türkçe | Adlar + yazım |
 
-K1 ile K4 arasındaki fark yerelleştirmenin, K4 ile K5 arasındaki fark ise Türkçeye özgü güçlüklerin etkisini verir. İlk dört kademe SEATauBench'ten alınmıştır, beşinci kademe bu projenin katkısıdır.
+K1 ile K4 arasındaki fark yerelleştirmenin, K4 ile K5 arasındaki fark ise Türkçeye özgü güçlüklerin etkisini verir. K5 → K7 farkı, Türkçe karakter kullanmayan müşterinin Türkçe adlı bir kaydı doğrulatmaya çalışmasının etkisidir. Bu etki adında noktasız ı bulunan görevlerde beklenir, diğerlerinde beklenmez. İlk dört kademe SEATauBench'ten alınmıştır; K5, K6 ve K7 bu projenin katkısıdır.
 
 ### 5.2 Türkçeye özgü güçlük sınıflaması
 
@@ -130,7 +132,7 @@ GPU erişimi sağlanırsa (İTÜ UHeM) küçük bir açık modelin Türkçe ajan
 3. **Türkçeye özgü güçlük katmanı** ve **Türkçe hata sınıflaması**, dil tutarlılığı ölçümüyle birlikte.
 4. Konuşmalı, durumlu ortamda **GPU gerektirmeyen müdahaleler** (AS3).
 5. Koşul farkları için **eşleştirilmiş güven aralıkları** (incelenen çok dilli ajan çalışmalarında yok).
-6. Uygulama katkısı: τ²-bench 2.0'ın dil paketi biçiminde Türkçe paketler (resmi depoda Türkçe paket yok; τ-bench-LILT Türkçe veriyi ayrı bir çatalda yayımladı).
+6. Uygulama katkısı: τ²-bench 2.0'ın dil paketi biçiminde Türkçe paketler (resmi depoda Türkçe paket yok; τ-bench-LILT'in Türkçe verisinden yalnızca bankacılık alanı açık).
 
 ## 7. Şu ana kadarki bulgular
 
@@ -293,9 +295,36 @@ TR100200302 haftaya saliya kalsin
 
 Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dört koşul karşılaştırılabilir (`windows/mudahale_calistir.bat`). Müdahale deneyleri, sağlam düzenek UHeM'de kurulduktan sonra yapılacaktır.
 
+### 8.5 Ana deney düzeneği (`turkce_ajan`, 23 Aralık 2026)
+
+Mini düzenek ve 20 görevlik pilot, literatürdeki düzeneklerin (τ-i18n, SEATauBench, BabelArena, τ-bench-LILT; bkz. `docs/pipeline_incelemesi.md`) incelenmesinden sonra τ²-bench 2.0 üzerine kurulan bir ana düzenekle değiştirildi. Ayrıntılar: [`docs/ana_duzenek.md`](docs/ana_duzenek.md).
+
+- **278 görev, üç alan.** Perakende 114 (τ²'nin tamamı), havayolu 50 (tamamı), telekom 114 (τ² temel kümesi). Türkçe metinler BabelArena'dan alındı. BabelArena'nın çevirmediği 57 perakende görevi proje içinde çevrildi. Telekomun 57 görevi, İngilizcesi birebir aynı olan BabelArena görevlerinden kardeş çevirisiyle tamamlandı.
+- **Sekiz kademe, her adımda tek etken:**
+  - K1: İngilizce.
+  - K2: Türkçe müşteri.
+  - K2Z: gündelik Türkçe.
+  - K3: yalnız araç açıklamaları Türkçe.
+  - K4: tam yerelleştirme.
+  - K5: K4 + gündelik, Türkçe karaktersiz yazım.
+  - **K6:** K4 + Türkçe kişi adları.
+  - **K7:** K6 + karaktersiz yazım.
+- **Türkçe güçlük katmanı (K6/K7).** τ²'nin ad eşleştirmesi Ş/Ç/Ğ/Ö/Ü/İ'yi ASCII'ye indirir ama noktasız **ı**'yı indirmez. Bu yüzden müşteri "Emre Akinci" yazınca "Emre Akıncı" bulunmuyor. Perakende ve havayolu veritabanlarındaki adlar birebir Türkçe adlara eşlendi. Görevler ad gruplarına ayrıldı (`ı` / `tr_harf` / `ascii` / `ad_yok`), böylece etki görev içi bir karşıtlıkla ölçülebiliyor.
+- **Sabitlenmiş, doğrulanmış Türkçe varlıklar.** BabelArena (Apache-2.0) sabit revizyon ve SHA-256 ile indirilir. Çeviri hataları gerekçeli bir düzeltme dosyasıyla giderilir:
+  - 60 kişi adı.
+  - Görev talimatlarında çevrilmiş adlar: "Lei" → "Çelenk", "Ahmed" → "Ahmet". Bu dört görev BabelArena'nın Türkçesinde çözülemiyordu.
+  - 10 seçenek değeri.
+  - 19 fatura kalemi.
+  - Eke yapışmış kimlik ve adlar.
+
+  Altın eylemler kanonik ve Türkçe ortamda yeniden oynatılır; ayrıca kimlik ve kişi adı denetimi yapılır. Sonuç: 278/278 görev tutarlı, K4ad 164/164 tutarlı.
+- **τ²'ye dokunmadan bağlanır.** Kademe alanları (11 alan) τ² kaydına eklenir; koşucu, simülatör ve puanlayıcı τ²'nindir. Her koşuya bir manifest yazılır.
+- **Puanlama:** τ² ödülü (perakende DB × iddialar; havayolu DB × iletişim; telekom ortam iddiaları), yargıçsız ölçüt ve boş ajan tabanı. Havayolu görevlerinin yarıya yakını reddetme görevidir ve boş ajanla geçilir; bu görevler ayrıca raporlanır.
+- **Durum:** Sekiz kademe üç alanda sahte sunucuyla uçtan uca sınandı. UHeM betikleri (`uhem/gonder.sh --alanlar ... --kademeler ... --yargic ...`) bu düzeneği kullanıyor.
+
 ## 9. Sınırlılıklar
 
-- **Görev sayısı:** Mini düzenekte 6 görev var, istatistiksel çıkarım için yetersiz. Ana deneylerde 60–80 görev hedefleniyor.
+- **Görev sayısı ve çeviri:** Ana düzenek 278 görev kullanıyor. 57 perakende görevinin Türkçesi model yardımıyla proje içinde yapıldı ve yazarın gözden geçirmesini bekliyor. Sonuçlar çeviri kaynağına göre ayrıca verilir. Doğal dil iddiası taşıyan 40 perakende görevi bir LLM yargıcına bağlı.
 - **Model sayısı:** Tam sonuç yalnızca 4B ve 27B iki Qwen modeli için var.
 - **Söyleyiş:** Mini düzenekteki ilk deneylerde her görev tek bir cümleyle soruldu. Düzenek artık her görevi üç farklı söyleyişle sorabiliyor (54 deneme/tur).
 - **Müşteri simülatörü:** τ²-bench pilotunda müşteriyi de küçük bir model oynuyor. Daha güçlü bir simülatör için bütçe veya UHeM erişimi gerekiyor.
@@ -306,8 +335,8 @@ Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dör
 | Dönem | İş | Çıktı |
 |---|---|---|
 | Kasım 2026 ✓ | Literatür, yöntem, mini düzenek, ilk deneyler | Proje planı, ilk bulgular |
-| Aralık 2026 (sürüyor) | τ²-bench'e geçiş, Türkçe dil paketleri, 20 görevlik pilot | Pilot sonuçları |
-| Ocak 2027 | **Sağlam değerlendirme düzeneği** (betikler hazır: `uhem/`): UHeM kurulumu, simülatör seçimi, boş ajan tabanı, görev çözülebilirlik denetimi, İngilizce kalibrasyon; τ-bench-LILT Türkçe verisinin lisans ve kapsam denetimi; ara rapor | Çalışan UHeM düzeneği, ara rapor |
+| Aralık 2026 ✓ | τ²-bench'e geçiş, Türkçe dil paketleri, 20 görevlik pilot; literatür düzenek incelemesi; 278 görevlik, üç alanlı, sekiz kademeli ana düzenek (`turkce_ajan/`) | Pilot sonuçları, ana düzenek |
+| Ocak 2027 | **Sağlam değerlendirme düzeneği** (betikler hazır: `uhem/`): UHeM kurulumu, simülatör seçimi, boş ajan tabanı, görev çözülebilirlik denetimi, İngilizce kalibrasyon; τ-bench-LILT Türkçe perakende verisi için izin başvurusu; ara rapor | Çalışan UHeM düzeneği, ara rapor |
 | Şubat–Mart 2027 | 60–80 görevlik Türkçe set, elle doğrulama; bölgesel Türkçe veritabanı (LanguageFactory) | Etiketli Türkçe görev seti |
 | Nisan 2027 | Ana deneyler: 4–6 model, tüm kademeler, ≥3 tekrar; büyük açık modeller UHeM'de | AS1 sonuçları |
 | Mayıs 2027 | Hata çözümlemesi; ana deneylerin hata dağılımına göre normalleştirme katmanının tasarımı ve müdahale deneyleri (UHeM) | AS2 ve AS3 sonuçları |
@@ -320,8 +349,21 @@ Mini düzenekte `--mudahale {yok,normallestirme,istem,ikisi}` seçeneğiyle dör
 ├── README.md
 ├── docs/
 │   ├── benchmark_analizi.md       # literatürdeki ajan benchmarklarının yöntem çözümlemesi ve tasarım kararları
+│   ├── tau_bench_lilt_denetimi.md # τ-bench-LILT Türkçe verisinin kapsam ve lisans denetimi
+│   ├── pipeline_incelemesi.md     # literatürdeki benchmarkların düzenek mimarileri
+│   ├── ana_duzenek.md             # ana deney düzeneği: kademeler, varlıklar, doğrulama, komutlar
 │   └── ilerleme_raporu.pdf        # danışmana sunulan ilerleme raporu
-├── mini_pipeline/                 # küçük, bağımsız deney düzeneği
+├── turkce_ajan/                   # ANA DÜZENEK: python -m turkce_ajan {varlik,paket,kademeler,kos,ozet}
+│   ├── kademeler.yaml             # K1–K7 tanımları (düzey + dil paketi), alanlar ve düzeyler
+│   ├── gorevler/                  # retail.txt (114), airline.txt (50), telecom.txt (114)
+│   ├── ceviri/retail_proje.json   # BabelArena'da olmayan 57 perakende görevinin proje çevirisi
+│   ├── turkce_adlar.json, turkce_adlar.py  # K6/K7: Türkçe kişi adları, ad grupları, K4ad doğrulaması
+│   ├── kaynak_kilidi.json         # BabelArena revizyonu ve SHA-256 değerleri
+│   ├── duzeltmeler.json           # Türkçe varlık düzeltmeleri ve gerekçeleri
+│   ├── varliklar.py, dogrulama.py # indir/düzelt/manifest; altın eylem, şema ve kimlik denetimi
+│   ├── alanlar.py, paketler.py    # τ² kaydına <alan>_k1/k3/k4/k4ad; kademe dil paketleri
+│   └── kos.py, ozet.py            # kademe koşusu (τ² run) ve kademe karşılaştırmaları
+├── mini_pipeline/                 # küçük, bağımsız deney düzeneği (ilk aşama)
 │   ├── mini_pipeline.py           # 6 görev × 3 biçim × 3 söyleyiş, 8 araç, durum tabanlı değerlendirme
 │   ├── normallestirme.py          # AS3: Türkçe tarih/sayı normalleştirme katmanı + istem kuralları (ön prototip)
 │   ├── test_normallestirme.py     # katmanın 36 düzenek + 15 ayrı ifade üzerinde sınanması

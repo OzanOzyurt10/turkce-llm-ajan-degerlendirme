@@ -1,0 +1,169 @@
+{
+  "aciklama": "K4ad düzeyi: τ² perakende ve havayolu veritabanlarındaki 30 ad ve 30 soyadının birebir Türkçe karşılıkları. Kimlik ve e-postalarda ASCII'ye katlanmış biçim kullanılır. Adların yaklaşık üçte biri noktasız 'ı' içerir: τ²'nin ad eşleştirmesi (tau2.utils.text_match.fold_for_match: NFD + birleşen işaret atma + casefold) ş, ç, ğ, ö, ü ve İ'yi ASCII karşılığına indirir ama 'ı' ayrışmayan bir harf olduğu için indirmez; Türkçe karakter kullanmayan müşterinin yazdığı 'Yildiz' veritabanındaki 'Yıldız' ile eşleşmez. Gruplar: 'ı' (noktasız ı içeren), 'tr_harf' (yalnız ş/ç/ğ/ö/ü/İ/I), 'ascii' (Türkçe harf yok).",
+  "adlar": {
+    "Amelia": [
+      "Ebru",
+      "kadin"
+    ],
+    "Anya": [
+      "Defne",
+      "kadin"
+    ],
+    "Ava": [
+      "Ayşe",
+      "kadin"
+    ],
+    "Emma": [
+      "Yağmur",
+      "kadin"
+    ],
+    "Evelyn": [
+      "İpek",
+      "kadin"
+    ],
+    "Fatima": [
+      "Sıla",
+      "kadin"
+    ],
+    "Harper": [
+      "Çiğdem",
+      "kadin"
+    ],
+    "Isabella": [
+      "Aslı",
+      "kadin"
+    ],
+    "Mei": [
+      "Gülşen",
+      "kadin"
+    ],
+    "Mia": [
+      "Özlem",
+      "kadin"
+    ],
+    "Olivia": [
+      "Nazlı",
+      "kadin"
+    ],
+    "Sofia": [
+      "Fatma",
+      "kadin"
+    ],
+    "Sophia": [
+      "Şule",
+      "kadin"
+    ],
+    "Yara": [
+      "Işıl",
+      "kadin"
+    ],
+    "Aarav": [
+      "Mehmet",
+      "erkek"
+    ],
+    "Daiki": [
+      "Cem",
+      "erkek"
+    ],
+    "Ethan": [
+      "Tarık",
+      "erkek"
+    ],
+    "Ivan": [
+      "Hakan",
+      "erkek"
+    ],
+    "James": [
+      "Barış",
+      "erkek"
+    ],
+    "Juan": [
+      "Ömer",
+      "erkek"
+    ],
+    "Liam": [
+      "Kerem",
+      "erkek"
+    ],
+    "Lucas": [
+      "Doğukan",
+      "erkek"
+    ],
+    "Mason": [
+      "Fırat",
+      "erkek"
+    ],
+    "Mohamed": [
+      "Ilgaz",
+      "erkek"
+    ],
+    "Noah": [
+      "Emre",
+      "erkek"
+    ],
+    "Omar": [
+      "Uğur",
+      "erkek"
+    ],
+    "Raj": [
+      "Yiğit",
+      "erkek"
+    ],
+    "Yusuf": [
+      "Rıza",
+      "erkek"
+    ],
+    "Chen": [
+      "Deniz",
+      "ortak"
+    ],
+    "Lei": [
+      "Evren",
+      "ortak"
+    ],
+    "Kevin": [
+      "Nuri",
+      "erkek"
+    ]
+  },
+  "soyadlar": {
+    "Ahmed": "Ünal",
+    "Anderson": "Şahin",
+    "Brown": "Akıncı",
+    "Davis": "Şimşek",
+    "Garcia": "Yıldız",
+    "Gonzalez": "Güler",
+    "Hernandez": "Polat",
+    "Ito": "Erdoğan",
+    "Jackson": "Yılmaz",
+    "Johansson": "Çetin",
+    "Johnson": "Kurt",
+    "Khan": "Tunalı",
+    "Kim": "Kılıç",
+    "Kovacs": "Öztürk",
+    "Lee": "Doğan",
+    "Li": "Kırca",
+    "Lopez": "Gürsoy",
+    "Martin": "Sarıgül",
+    "Moore": "Uçar",
+    "Muller": "Coşkun",
+    "Nguyen": "Aslan",
+    "Patel": "Akın",
+    "Rossi": "Ilıcak",
+    "Sanchez": "Bozkurt",
+    "Santos": "Altıntaş",
+    "Silva": "Koç",
+    "Smith": "Özdemir",
+    "Taylor": "Tekin",
+    "Thomas": "Keskin",
+    "Wilson": "Karaca"
+  },
+  "yalniz_gorev_metninde": {
+    "Silvia": "Koç"
+  },
+  "notlar": {
+    "Kevin": "Veritabanında yok; havayolu görev 8'de eklenecek yeni yolcu (Kevin Smith).",
+    "Silvia": "Kanonik görev 8 metnindeki yazım hatası (veritabanında Sophia Silva); aynı kişi olduğu için Silva ile aynı karşılık."
+  },
+  "atama": "Türkçe ad ve soyad kümeleri sabittir. Hangi İngilizce ada hangisinin verileceği, kişi adının işlevi olan görevlerin (altın eylem argümanlarında ad geçen ya da perakendede müşterinin ad + posta koduyla doğrulandığı görevler) yaklaşık yarısı 'ı' grubuna, beşte biri 'ascii' grubuna düşecek biçimde seçilmiştir (cinsiyet korunarak; tohum 1, 60.000 rastgele deneme). Sonuç, 99 görev: 'ı' 50, 'tr_harf' 29, 'ascii' 20. Perakendede 88 görevden 44'ü, havayolunda 11 görevden 6'sı 'ı' grubunda."
+}

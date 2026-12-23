@@ -29,7 +29,10 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         g = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         msj = g["messages"]
-        if g.get("tools"):
+        sistem = " ".join(m.get("content") or "" for m in msj if m["role"] == "system")
+        # Musteri simulatorunun isteminde ###STOP### yonergesi vardir; telekomda musterinin de araclari olur.
+        kullanici_mi = "###STOP###" in sistem
+        if g.get("tools") and not kullanici_mi:
             araclar = {t["function"]["name"] for t in g["tools"]}
             arac_var = any(m["role"] == "tool" for m in msj)
             if not arac_var and "find_user_id_by_name_zip" in araclar:
@@ -39,6 +42,12 @@ class H(BaseHTTPRequestHandler):
                         "arguments": json.dumps({"first_name": "Şükrü", "last_name": "Öztürk", "zip": "34710"})}}]}
             else:
                 yanit = {"role": "assistant", "content": "Teşekkürler, hesabınızı buldum. Size nasıl yardımcı olabilirim?"}
+        elif "expectedOutcome" in (msj[0].get("content") or ""):
+            # Dogal dil iddia yargici: her iddiayi karsilanmadi say (bos ajan tabani da boyle olcer).
+            iddialar = msj[-1]["content"].split("expectedOutcomes:", 1)[-1]
+            yanit = {"role": "assistant", "content": json.dumps({"results": [
+                {"expectedOutcome": iddialar.strip()[:200], "reasoning": "sahte yargic",
+                 "metExpectation": False}]})}
         else:
             kullanici_turu = sum(1 for m in msj if m["role"] == "assistant")
             yanit = {"role": "assistant",

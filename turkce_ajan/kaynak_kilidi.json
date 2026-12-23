@@ -1,0 +1,90 @@
+{
+  "babelarena": {
+    "aciklama": "BabelArena tau3 Turkce varliklari (BabelFlow cevirisi). Lisans Apache-2.0; https://huggingface.co/datasets/Qwen/BabelArena",
+    "url_kok": "https://huggingface.co/datasets/Qwen/BabelArena/resolve/e8f095bcd3c1a0e01cfa7d7fad526bf448e09823/tau3",
+    "revizyon": "e8f095bcd3c1a0e01cfa7d7fad526bf448e09823",
+    "lisans": "Apache-2.0",
+    "alanlar": {
+      "retail": {
+        "db": [
+          "tau2/domains/retail/db_Turkish.json",
+          "d1bd3ce766ba5bcb5a9717e1dace3a42c7b5ddf8850a8c84edb6404f83293a7f"
+        ],
+        "gorevler": [
+          "tau2/domains/retail/tasks_Turkish.json",
+          "89dfb03a3d1a7675da110f36c5687a947cd5f1c916d7053e896f7cbd972fdb29"
+        ],
+        "araclar": [
+          "tau2/domains/retail/tools_Turkish.json",
+          "945cacf5b8b3599864dceb200a44d331d8b173544110533803b85949df622068"
+        ],
+        "politika": [
+          "tau2/domains/retail/policy_Turkish.md",
+          "43f9dbd3eb42df0510f2d731d2ef3014b1edda490d3386cb5739ae4384e2f24b"
+        ],
+        "gorev_kumesi": [
+          "task_subsets/standard/retail/base.txt",
+          "031afdbd4fc3cbde70567f46f24102b49805e3deb8ace8d4a0ed86f306e0097d"
+        ]
+      },
+      "airline": {
+        "db": [
+          "tau2/domains/airline/db_Turkish.json",
+          "bc15af474ccafb2715e4edaf63f22e3ee2b31fb38af979ab9bc646a0a221e9be"
+        ],
+        "gorevler": [
+          "tau2/domains/airline/tasks_Turkish.json",
+          "6ec3b0d3d6bb60ea1d441e686845b91a34c67a973f584e856712a2faa51137bf"
+        ],
+        "araclar": [
+          "tau2/domains/airline/tools_Turkish.json",
+          "ccf03237f8d31c116c1b190c0b7c3502bc5cf1ea4d7bf9f2f72dda27c2f16df2"
+        ],
+        "politika": [
+          "tau2/domains/airline/policy_Turkish.md",
+          "5d8b19f0c54542de1d8bd351ee27768b974c7c9594c42fac08c12ddbaceb5b6b"
+        ],
+        "gorev_kumesi": [
+          "task_subsets/standard/airline/base.txt",
+          "618de2fc9aec173338d0cb6dd6b68aed926bb2e8bcc7b9de17b340057355dc70"
+        ]
+      },
+      "telecom": {
+        "db": [
+          "tau2/domains/telecom/db_Turkish.toml",
+          "d0c90aa212f6c9bca98cec3f1bdfcd8ad017c6dd9c1320789d51f55a45ea4b9c"
+        ],
+        "kullanici_db": [
+          "tau2/domains/telecom/user_db_Turkish.toml",
+          "4886107ea0c16f8e16d74bef91cfb557de61822afe9361f5a9b241806aea2e4c"
+        ],
+        "gorevler": [
+          "tau2/domains/telecom/tasks_Turkish.json",
+          "8ffcfdc3a2596d1f16a254c7096e234b085076303516324c78dc27e6fd9b7014"
+        ],
+        "araclar": [
+          "tau2/domains/telecom/tools_Turkish.json",
+          "ca6b6cfa811814cca6d67c41337031484f0908cbdd8c3c0b5dbc0dc23adda513"
+        ],
+        "politika": [
+          "tau2/domains/telecom/main_policy_Turkish.md",
+          "32d0349c88da71ae035113221cc0cf26a39498dfb850a0514b4db17a06936280"
+        ],
+        "teknik_destek": [
+          "tau2/domains/telecom/tech_support_manual_Turkish.md",
+          "28dc83beba77a000b8548d46f41b07b979d19cfa81446155a844e43fa2d8b569"
+        ],
+        "gorev_kumesi": [
+          "task_subsets/standard/telecom/base.txt",
+          "be84b03f431ff44aad022e6bbce4fc5aa0bbcdfba5f489dad1b10d6b5a011df3"
+        ]
+      }
+    }
+  },
+  "tau2": {
+    "aciklama": "Temel duzenek; uzerinde degisiklik yapilmaz.",
+    "depo": "https://github.com/sierra-research/tau2-bench",
+    "commit": "ac0d50e8897c12788a52b16cf57cc1d148715637",
+    "surum": "2.0.0"
+  }
+}

@@ -5,8 +5,11 @@
 # Girdi degiskenleri (gonder.sh verir):
 #   AJAN           modeller.tsv etiketi (ajan)
 #   KULLANICI      api:<litellm modeli>  |  vllm:<modeller.tsv etiketi>  |  ayni
-#   DILLER         ornek: "en tr tr-x-zor"
-#   KAPSAM         db (32 veritabani gorevi, hakem gerekmez) | tam (50 gorev, OpenAI hakemi gerekir)
+#   KADEMELER      ornek: "K1 K2 K3 K4 K5 K6 K7" (tanimlar: turkce_ajan/kademeler.yaml;
+#                  K6/K7 yalniz retail ve airline'da tanimli, telekomda atlanir)
+#   ALANLAR        ornek: "retail airline telecom"
+#   YARGIC         dogal dil iddialarini puanlayan model: kullanici (musteri simulatoruyle ayni) |
+#                  api:<litellm modeli> | vllm (ajan sunucusu; onerilmez)
 #   TEKRAR         gorev basina deneme sayisi (pass^k icin >= 3)
 #   ESZAMANLI      ayni anda yurutulen konusma sayisi
 #   DENEY          sonuc klasoru adi
@@ -60,30 +63,33 @@ esac
 "$TAU2_DIZINI/.venv/bin/python" "$DEPO/uhem/arac_sinamasi.py" \
   --api-base http://127.0.0.1:8000/v1 --model "$AJAN" | tee "$IS_DIZINI/arac_sinamasi_${AJAN}.txt"
 
-# --- kosular --------------------------------------------------------------------------
-GOREV_ARG=()
-PUAN_ARG=(--communicate-scorer substring)
-if [ "$KAPSAM" = "db" ]; then
-  read -r -a DB_GOREVLER <"$DEPO/uhem/gorevler_db32.txt"
-  GOREV_ARG=(--task-ids "${DB_GOREVLER[@]}")
-else
-  api_anahtari_yukle
-  PUAN_ARG=()
-fi
-cd "$TAU2_DIZINI"
-for L in $DILLER; do
-  KAYIT="${DENEY}__${AJAN}__${L}"
-  echo "== $KAYIT  ($(date '+%F %T'))"
-  .venv/bin/tau2 run --domain retail --language "$L" "${GOREV_ARG[@]}" \
-    --agent-llm "$AJAN_LLM" --agent-llm-args "$AJAN_ARGS" \
-    --user-llm "$KULLANICI_LLM" --user-llm-args "$KULLANICI_ARGS" \
-    "${PUAN_ARG[@]}" --num-trials "$TEKRAR" --max-steps 100 \
-    --max-concurrency "$ESZAMANLI" --seed 300 --auto-resume --save-to "$KAYIT" \
-    2>&1 | tail -n 40
-  cp -R "data/simulations/$KAYIT" "$IS_DIZINI/" || true
+# --- yargic (57 gorevin 19'u dogal dil iddiasi tasir) ---------------------------------
+case "$YARGIC" in
+  kullanici) YARGIC_LLM="$KULLANICI_LLM"; YARGIC_ARGS="$KULLANICI_ARGS" ;;
+  vllm)      YARGIC_LLM="$AJAN_LLM"; YARGIC_ARGS="$AJAN_ARGS" ;;
+  api:*)     YARGIC_LLM="${YARGIC#api:}"; YARGIC_ARGS='{"temperature": 0.0}'; api_anahtari_yukle ;;
+  *) echo "YARGIC anlasilmadi: $YARGIC"; exit 1 ;;
+esac
+
+# --- kosular (ana duzenek: turkce_ajan) --------------------------------------------------
+cd "$DEPO"
+# shellcheck disable=SC2086
+"$TAU2_DIZINI/.venv/bin/python" -m turkce_ajan kos --alan ${ALANLAR:-retail airline telecom} \
+  --kademe $KADEMELER --on-ek "${DENEY}__${AJAN}" \
+  --yargic-llm "$YARGIC_LLM" --yargic-llm-args "$YARGIC_ARGS" -- \
+  --agent-llm "$AJAN_LLM" --agent-llm-args "$AJAN_ARGS" \
+  --user-llm "$KULLANICI_LLM" --user-llm-args "$KULLANICI_ARGS" \
+  --communicate-scorer substring --num-trials "$TEKRAR" --max-steps 100 \
+  --max-concurrency "$ESZAMANLI" --auto-resume 2>&1 | tail -n 200
+# Kayit adi: <deney>__<ajan>__<alan>__<kademe>
+for KLASOR in "$TAU2_DIZINI"/data/simulations/"${DENEY}__${AJAN}"__*__*; do
+  [ -d "$KLASOR" ] && cp -R "$KLASOR" "$IS_DIZINI/"
 done
 
-# --- analiz ---------------------------------------------------------------------------
+# --- ozet ve analiz -------------------------------------------------------------------
+"$TAU2_DIZINI/.venv/bin/python" -m turkce_ajan ozet "$IS_DIZINI"/${DENEY}__${AJAN}__*__* \
+  --cikti "$IS_DIZINI/ozet_${AJAN}.csv" > "$IS_DIZINI/ozet_${AJAN}.txt" 2>&1 || true
+cd "$TAU2_DIZINI"
 .venv/bin/python "$DEPO/tau2_turkce/tau2_analiz.py" "$IS_DIZINI"/${DENEY}__${AJAN}__* > "$IS_DIZINI/analiz_${AJAN}.txt" 2>&1 || true
 .venv/bin/python "$DEPO/tau2_turkce/persona_denetimi.py" "$IS_DIZINI"/${DENEY}__${AJAN}__* > "$IS_DIZINI/persona_${AJAN}.txt" 2>&1 || true
 echo "bitti: $IS_DIZINI"

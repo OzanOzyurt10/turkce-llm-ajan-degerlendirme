@@ -103,7 +103,7 @@ Kümelenmiş standart hatalar, popüler değerlendirmelerde saf standart hatanı
 - **Yerelleştirme:** Varlıklar (ad, adres, ürün, para birimi) yerelleştirilir; politika ve düzyazı İngilizce kalır.
 - **Sonuç:** Korece ve Çince İngilizcenin belirgin gerisindedir.
 
-**τ-bench-LILT (Arslan, Mokhtari, Uhlig, Kim, Wuebker; 2026)** τ³-bench'in Almanca, Korece, **Türkçe** ve Farsça uzantısıdır. Bu projeyle en çok örtüşen çalışmadır.
+**τ-bench-LILT (Uhlig, Mokhtari, Arslan, Kim, Wuebker; 2026)** τ³-bench'in Almanca, Korece, **Türkçe** ve Farsça uzantısıdır. Bu projeyle en çok örtüşen çalışmadır.
 - **Kapsam:** Havayolu (50), perakende (114), telekom (114) ve bankacılık (20 görevlik örneklem).
 - **Yerelleştirilenler:** Müşteri veritabanı, görev talimatları, kişilikler, beklenen veritabanı durumları ve hakem ölçütleri. Kullanıcı simülatörü istemleri anadil konuşanlarla iyileştirilmiştir.
 - **İngilizce kalanlar:** Ajan sistem istemi, politika ve araç tanımları.
@@ -216,6 +216,11 @@ Her karar bir kaynağa dayanır ve depoda bir bileşene karşılık gelir.
 - Tam yerelleştirme basamağı (K4) için kendi veritabanımızı sıfırdan üretmek yerine bu veri kullanılabilir. Bu aylar kazandırır ve dış karşılaştırılabilirlik sağlar.
 - Projenin emeği yukarıdaki 2–6. maddelere ayrılır.
 
+**Denetim sonucu (23 Aralık 2026, ayrıntı: [`tau_bench_lilt_denetimi.md`](tau_bench_lilt_denetimi.md)):**
+- Türkçe perakende verisi yayımlanmamıştır. Açık olan tek Türkçe veri bankacılıktır (97 görev; MIT, erişim kapılı, yeniden dağıtılamaz). Perakende için LILT'ten izin istenmesi gerekir.
+- LILT'in belirsiz bulup düzelttiği perakende görevlerinden 66 ve 74, pilotta ve 32 görevlik kümede vardır. İkisinde de kullanıcı talimatında iptal nedeni eksiktir. Bu iki görev K2 ve K9 kapsamında ayrıca işaretlenir.
+- LILT'in Türkçe simülatör yönergesi ve GlotLID dil tespiti ayarları açıktır (MIT). K4 ve K6 için kullanılabilir.
+
 ## 6. Ana deney protokolü (taslak)
 
 1. **Sunucu ve simülatör seçimi.** 2–3 simülatör adayı, 10 görevlik bir altkümede, güçlü bir ajanla karşılaştırılır.
@@ -242,7 +247,7 @@ Her karar bir kaynağa dayanır ve depoda bir bileşene karşılık gelir.
 - Barres ve ark. (2025). τ²-bench: Evaluating Conversational Agents in a Dual-Control Environment. https://github.com/sierra-research/tau2-bench
 - Shi ve ark. (2026). τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge. https://arxiv.org/abs/2603.04370
 - Sierra (2026). τ-Multilingual: Benchmarking Voice Agents Across Languages. arXiv 2609.35820
-- Arslan, Mokhtari, Uhlig, Kim, Wuebker (2026). τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks. https://arxiv.org/abs/2611.07203
+- Uhlig, Mokhtari, Arslan, Kim, Wuebker (2026). τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks. https://arxiv.org/abs/2611.07203
 - Yano, Hirako, Yamagiwa, Hirobuchi (2026). J-τ: A Fully Localized Japanese Benchmark for Tool-Agent-User Interaction. https://arxiv.org/abs/2610.19638
 - BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents (2026). https://arxiv.org/abs/2609.23490
 - Hofman ve ark. (2026). MAPS: A Multilingual Benchmark for Agent Performance and Security. Findings of EACL 2026. https://arxiv.org/abs/2505.15935

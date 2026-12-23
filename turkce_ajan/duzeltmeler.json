@@ -1,0 +1,131 @@
+{
+  "aciklama": "BabelArena Turkce varliklarina uygulanan duzeltmeler, alan alan ve gerekceleriyle. Uygulama sirasi: kisisel veri -> secenek degerleri -> veritabani metinleri -> gorev metinleri. Bkz. docs/ana_duzenek.md Bolum 2.",
+  "kisisel_veri": {
+    "gerekce": "Ad ve adresler her alanda kanonik (Ingilizce) halde tutulur. BabelArena perakendede adresleri Ingilizce birakmis ama 60 kisi adini sozcuk anlamiyla cevirmis (Brown -> Kahverengi); havayolu ve telekomda adresleri kismen cevirmis ('456 Oak Caddesi', '742 Sedir Cadde', '123 Main St'). Tek kural uc alanda tutarlilik saglar ve ceviri hatalarini giderir; kisi adi ve adres dogrulama araclarina arguman olarak da girer.",
+    "yollar": {
+      "retail": [
+        "users/*/name",
+        "users/*/address",
+        "orders/*/address"
+      ],
+      "airline": [
+        "users/*/name",
+        "users/*/address"
+      ],
+      "telecom": [
+        "customers/*/full_name",
+        "customers/*/address"
+      ]
+    }
+  },
+  "secenek_degerleri": {
+    "retail": {
+      "gerekce": "Cevrilmis secenek degerlerindeki dil bilgisi hatalari. Degistirilen deger hem veritabaninda (urun cesitleri ve siparis kalemleri) hem de gorev metinlerinde ayni bicimde degistirilir.",
+      "degisiklikler": {
+        "capacity": {
+          "1 Litreye": "1 Litre",
+          "2 Fincanlar": "2 Fincan",
+          "4 Fincanlar": "4 Fincan",
+          "8 Fincanlar": "8 Fincan"
+        },
+        "diameter": {
+          "10 İnçler": "10 İnç",
+          "12 İnçler": "12 İnç",
+          "14 İnçler": "14 İnç"
+        },
+        "battery type": {
+          "AA pill": "AA pil"
+        },
+        "connectivity": {
+          "Wi-Fi + Hücreli": "Wi-Fi + Hücresel"
+        },
+        "water resistance": {
+          "Dayanıklı Değil": "Suya Dayanıklı Değil"
+        }
+      }
+    }
+  },
+  "veritabani_metinleri": {
+    "telecom": {
+      "gerekce": "Fatura kalemi aciklamalarinda telefon hatti 'Line' yaziya iliskin 'Satir' diye cevrilmis, bazi kalemler yarim cevrilmis ('Veri Overage', 'Aski Fee'). item_type ise bir kategori kodudur ve araclar yeni kalemleri Ingilizce ('Charge', 'Credit') yazar; bu yuzden kanonik haline dondurulur.",
+      "kanonik_yollar": [
+        "bills/*/line_items/*/item_type"
+      ],
+      "yol": "bills/*/line_items/*/description",
+      "degisiklikler": [
+        [
+          "- Satır ",
+          "- Hat "
+        ],
+        [
+          "- Hattı ",
+          "- Hat "
+        ],
+        [
+          "Veri Overage",
+          "Veri Aşımı"
+        ],
+        [
+          "Askı Fee",
+          "Askıya Alma Ücreti"
+        ]
+      ]
+    }
+  },
+  "gorev_metinleri": {
+    "retail": {
+      "gerekce": "Kimlik ve kişi adları görevin tanımının parçasıdır: kullanıcı simülatörü bunları talimattan kopyalar ve ajan find_user_id_by_name_zip gibi araçlara aynen geçirir. (1) Kesme işaretsiz yapışan ek kimliğin/adın yanlış kopyalanmasına yol açar (Türkçe yazımda özel ad ve kısaltmalara gelen ek kesmeyle ayrılır). (2) BabelArena çevirisinde iki kişi adı çevrilmiştir: 'Lei' Havaiceden 'çelenk' anlamıyla 'Çelenk', 'Ahmed' soyadı 'Ahmet' olmuştur; veritabanında bu adlarla kullanıcı yoktur, dolayısıyla müşteri kendini doğru tanıtsa bile ad+posta kodu doğrulaması başarısız olur.",
+      "degisiklikler": [
+        {
+          "gorev": "5",
+          "eski": "mei_kovacs_8020siniz",
+          "yeni": "mei_kovacs_8020'siniz"
+        },
+        {
+          "gorev": "4",
+          "eski": "Yusuf Rossisiniz",
+          "yeni": "Yusuf Rossi'siniz"
+        },
+        {
+          "gorev": "74",
+          "eski": "Çelenk Li",
+          "yeni": "Lei Li"
+        },
+        {
+          "gorev": "91",
+          "eski": "Mei Ahmet",
+          "yeni": "Mei Ahmed"
+        },
+        {
+          "gorev": "93",
+          "eski": "Çelenk Wilson",
+          "yeni": "Lei Wilson"
+        },
+        {
+          "gorev": "95",
+          "eski": "Çelenk Wilson",
+          "yeni": "Lei Wilson"
+        }
+      ]
+    },
+    "telecom": {
+      "gerekce": "Kişi adına kesme işaretsiz yapışan ek (bkz. retail gerekçesi).",
+      "degisiklikler": [
+        {
+          "gorev": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "eski": "John Smithsiniz",
+          "yeni": "John Smith'siniz"
+        }
+      ]
+    }
+  },
+  "cevrilmemis_secenekler": {
+    "kural": "oldugu_gibi",
+    "gerekce": "BabelArena 302 secenek degerinin 242'sini (renk, malzeme vb.) Ingilizce birakmistir. Bu kademe BabelArena'nin K4 kosuluyla karsilastirilabilir kalsin diye varsayilan olarak dokunulmaz. Tum katalogun cevrilmesi ayri bir yontem karari olarak acik tutulur."
+  },
+  "kardes_cevirisi": {
+    "telecom": {
+      "aciklama": "τ² telekom temel kümesinin (base, 114 görev) BabelArena'da çevrilmeyen 57 görevi; metin alanları İngilizcesi birebir aynı olan BabelArena görevinden alınır (varliklar._kardes_cevirisi)."
+    }
+  }
+}
