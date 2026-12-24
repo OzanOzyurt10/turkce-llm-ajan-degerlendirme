@@ -11,12 +11,15 @@ Her SLURM işi şu adımları izler:
 4. Seçilen alan ve kademelerde (üç alan, 278 görev; K1–K7, K6/K7 yalnız perakende ve havayolu) ana düzenekle (`python -m turkce_ajan kos`) τ²-bench koşularını yapar. Kademeler ve gerekçesi: [`docs/ana_duzenek.md`](../docs/ana_duzenek.md).
 5. Kademe özetini (`turkce_ajan ozet`), analizi (`tau2_analiz.py`) ve persona denetimini (`persona_denetimi.py`) çıkarır.
 
+> **Başlangıç sırası ve UHeM'e özgü notlar:** [`YAPILACAKLAR.md`](YAPILACAKLAR.md). Kurulumdan önce `bash uhem/on_kontrol.sh --gpu` çalıştırın.
+
 ## Kurulum (tek sefer, giriş düğümünde)
 
 ```bash
 git clone https://github.com/OzanOzyurt10/turkce-llm-ajan-degerlendirme.git
 cd turkce-llm-ajan-degerlendirme
-nano uhem/ayarlar.sh                 # UHEM_HESAP, kuyruk adları, modül adları
+echo 'export UHEM_HESAP=<proje_adı>' > uhem/ayarlar.yerel.sh   # depoya girmez
+bash uhem/on_kontrol.sh --gpu        # sürücü, internet, kota denetimi
 bash uhem/kur.sh                     # uv, tau2-bench (sabit sürüm), Türkçe varlıklar + doğrulama, kademe paketleri, vLLM
 bash uhem/model_indir.sh gptoss-20b  # modeller giriş düğümünde indirilir
 ```
@@ -52,7 +55,8 @@ API kullanılan durumlarda (`--kullanici api:...` ya da `--yargic api:...`) Open
 | `ayarlar.sh` | hesap, kuyruk, yol ve sürüm ayarları |
 | `modeller.tsv` | aday modeller: GPU sayısı, tensör paralelliği, araç ve düşünce ayrıştırıcıları |
 | `kur.sh`, `model_indir.sh` | kurulum ve model indirme |
-| `gonder.sh` | işi doğru kuyruk ve GPU sayısıyla gönderir |
+| `on_kontrol.sh` | kurulumdan önce: glibc, internet, kota; `--gpu` ile sürücü ve iş düğümü interneti |
+| `gonder.sh` | işi doğru kuyruk ve GPU sayısıyla gönderir (`--tau2-ek` ile kısa sınamalar) |
 | `tau2_vllm.sbatch`, `ortak.sh` | işin kendisi |
 | `arac_sinamasi.py` | vLLM sunucusunun araç çağrısı ve Türkçe yanıt sınaması |
 | `sahte_vllm.py` | GPU gerektirmeyen sahte sunucu: düzeneğin borularını sınamak ve boş ajan tabanını ölçmek için |

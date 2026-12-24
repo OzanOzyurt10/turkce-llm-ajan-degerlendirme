@@ -33,7 +33,7 @@ Bu depo Ozan Özyurt'un İTÜ Bilgisayar Mühendisliği bitirme projesidir: **T�
    - 242 çevrilmemiş seçenek değeri;
    - LILT'in düzelttiği 16 perakende görevi için düzeltmeli ve düzeltmesiz raporlama.
 3. `tau2_analiz.py` ve `persona_denetimi.py`'yi yeni kayıt adlarıyla (`__<alan>__<kademe>`) sınamak; dil tutarlılığını GlotLID ile yeniden yazmak (LILT ayarı: tr eşiği 0,4).
-4. UHeM erişimi gelince: `uhem/BENIOKU.md` adımları, simülatör seçimi, ilk gerçek model koşusu (önce K1 perakende ile kalibrasyon).
+4. **UHeM (24 Aralık 2026'da hesap onaylandı):** `uhem/YAPILACAKLAR.md` B bölümünü sırayla izle; DURAK noktalarında kullanıcıya sor. İlk adım: `bash uhem/on_kontrol.sh --gpu` (NVIDIA sürücüsü ≥ 580 mü, iş düğümleri internete çıkıyor mu).
 5. İlerleme raporuna ana düzenek bölümü eklemek (kullanıcı isterse).
 
 ## Kurallar
@@ -42,4 +42,5 @@ Bu depo Ozan Özyurt'un İTÜ Bilgisayar Mühendisliği bitirme projesidir: **T�
 - API anahtarları sohbete ya da depoya yazılmaz; betikler gizli girişle okur, ortam değişkeninde ya da `~/.config/turkce-ajan/` altında tutar.
 - "HalletBench" adı kullanılmaz.
 - Belgelerde ad "Ozan Özyurt", danışman "Nizamettin Aydın".
+- UHeM: proje ve kullanıcı adı yalnızca `uhem/ayarlar.yerel.sh` içinde (depoya girmez). Giriş düğümünde model sunulmaz, koşu yapılmaz; her şey SLURM işiyle. Kullanıcı onayı olmadan 1 GPU-günden büyük iş gönderilmez. Şifre ya da token sohbete yazılırsa kullanıcıyı uyar, tekrarlama.
 - Kullanıcının bilgisayarındaki proje klasörü: `C:\Users\Ozan\Desktop\Bitirme Çalışması` (tau2-bench kopyası ve pilot sonuçları orada).

@@ -10,3 +10,6 @@ lilt_veri/
 
 # turkce_ajan turetilmis verisi (indirilen ve duzeltilen varliklar; depoya konmaz)
 veri/
+
+# UHeM kisisel ayarlari (proje adi vb.)
+uhem/ayarlar.yerel.sh

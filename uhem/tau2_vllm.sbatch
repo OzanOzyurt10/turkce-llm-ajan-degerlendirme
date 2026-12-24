@@ -13,6 +13,7 @@
 #   TEKRAR         gorev basina deneme sayisi (pass^k icin >= 3)
 #   ESZAMANLI      ayni anda yurutulen konusma sayisi
 #   DENEY          sonuc klasoru adi
+#   TAU2_EK        tau2 run'a eklenecek bayraklar (istege bagli, ornegin "--num-tasks 5")
 #SBATCH -J tau2-tr
 #SBATCH -N 1
 #SBATCH -t 2-00:00:00
@@ -80,7 +81,7 @@ cd "$DEPO"
   --agent-llm "$AJAN_LLM" --agent-llm-args "$AJAN_ARGS" \
   --user-llm "$KULLANICI_LLM" --user-llm-args "$KULLANICI_ARGS" \
   --communicate-scorer substring --num-trials "$TEKRAR" --max-steps 100 \
-  --max-concurrency "$ESZAMANLI" --auto-resume 2>&1 | tail -n 200
+  --max-concurrency "$ESZAMANLI" --auto-resume ${TAU2_EK:-} 2>&1 | tail -n 200
 # Kayit adi: <deney>__<ajan>__<alan>__<kademe>
 for KLASOR in "$TAU2_DIZINI"/data/simulations/"${DENEY}__${AJAN}"__*__*; do
   [ -d "$KLASOR" ] && cp -R "$KLASOR" "$IS_DIZINI/"

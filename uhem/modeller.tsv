@@ -1,8 +1,8 @@
 # etiket	hf_model	gpu	tp	tool_parser	reasoning_parser	max_model_len	not
 # Aday modeller. GPU = istenecek GPU sayisi (1: UHEM_KUYRUK_TEK, >1: UHEM_KUYRUK_COK).
-# Bellek tahminleri bf16 icindir; a100q GPU belleginin 40 mi 80 GB mi oldugu dogrulanmali.
-qwen35-27b	Qwen/Qwen3.5-27B	2	2	qwen3_coder	qwen3	65536	yogun 27B, ~54 GB agirlik
+# Bellek tahminleri bf16 icindir. a100q = 1 x A100 80GB (UHeM wiki); 80 GB'a sigmayanlar a100x4q'ya gider.
+qwen35-27b	Qwen/Qwen3.5-27B	1	1	qwen3_coder	qwen3	65536	yogun 27B, ~54 GB agirlik
 qwen35-35b-a3b	Qwen/Qwen3.5-35B-A3B	2	2	qwen3_coder	qwen3	65536	MoE, 3B etkin, ~70 GB agirlik
 gptoss-20b	openai/gpt-oss-20b	1	1	openai	openai_gptoss	65536	MXFP4, ~16 GB
-gptoss-120b	openai/gpt-oss-120b	2	2	openai	openai_gptoss	65536	MXFP4, ~61 GB
+gptoss-120b	openai/gpt-oss-120b	1	1	openai	openai_gptoss	65536	MXFP4, ~61 GB
 qwen35-122b-a10b	Qwen/Qwen3.5-122B-A10B-FP8	4	4	qwen3_coder	qwen3	65536	musteri simulatoru adayi; A100'de FP8 agirlik-yalniz calisir
