@@ -127,6 +127,26 @@ h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;color:var(--ink);
 .todo-item .num{width:76px;flex-shrink:0;}
 .repo a{color:var(--peach);}
 
+/* literatürdeki düzenekler */
+.flow{display:flex;align-items:stretch;gap:0;}
+.step{width:236px;background:var(--card);border-top:6px solid var(--accent);padding:28px 24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;}
+.step-num{font-family:'Space Grotesk',Arial,sans-serif;font-size:32px;font-weight:600;color:var(--accent);margin:0;line-height:1;}
+.step-title{font-size:28px;font-weight:600;line-height:1.2;margin:0;}
+.step-text{font-size:22px;line-height:1.4;color:var(--soft);margin:0;}
+.arrow{width:50px;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--rule);}
+.cmp{width:1664px;font-size:22px;color:var(--ink);font-family:'Inter',Arial,sans-serif;line-height:1.3;}
+.cmp th{text-align:left;font-weight:600;color:var(--soft);font-size:22px;}
+.cmp td.adim{font-weight:600;}
+.cmp .on{background:var(--accent-soft);}
+.cmp .plan{color:var(--blue);font-weight:600;}
+.twocol{display:flex;gap:56px;}
+.col{flex:1;display:flex;flex-direction:column;gap:20px;}
+.col-head{font-size:32px;font-weight:600;margin:0;padding-bottom:16px;border-bottom:4px solid var(--accent);}
+.col-head.blue{border-bottom-color:var(--blue);}
+.pt{font-size:24px;line-height:1.4;color:var(--ink);margin:0;}
+.pt b{font-weight:600;}
+.weak{font-size:24px;line-height:1.45;color:var(--ink);margin:0;border-top:2px solid var(--rule);padding-top:24px;}
+
 
 html,body{margin:0;padding:0;}
 body{background:#2a2f38;}
@@ -180,6 +200,68 @@ th,td{padding:0.35em 0.6em;border-bottom:1px solid rgba(19,35,58,0.16);vertical-
 <div class="spacer"></div>
 <p class="note">Onlar önde: yayımlanmış sonuçları var. Bizim ana düzenek henüz gerçek bir modelle koşulmadı.</p>
 <aside class="notlar">Ölçme yöntemi τ²-bench’in, kademe fikri SEATauBench’e yakın. BabelArena ve τ-bench-LILT dil başına tek koşul veriyor; biz aynı görevleri sekiz kademede koşarak düşüşün nereden geldiğini ayırıyoruz. Onların önde olduğu yer: yayımlanmış sonuçları var, bizim ana düzenek henüz gerçek bir modelle koşulmadı.</aside>
+</section>
+
+<section id="duzenekler" class="sand" lang="tr">
+<p class="eyebrow">LİTERATÜRDEKİ DÜZENEKLER</p>
+<h2 class="title" style="margin-bottom:48px">Kabul gören çok dilli ajan benchmarkları aynı altı adımı izliyor</h2>
+<div class="flow">
+<div class="step rise" style="--i:0"><p class="step-num">1</p><p class="step-title">Görev kaynağı</p><p class="step-text">Elle yazılmış ya da üretilmiş İngilizce görevler; her görevin altın eylem dizisi ve beklenen son durumu var.</p></div>
+<div class="arrow">→</div>
+<div class="step rise" style="--i:1"><p class="step-num">2</p><p class="step-title">Dile uyarlama</p><p class="step-text">Çeviri ya da yerelleştirme: talimatlar, veritabanı, adlar, adresler, para birimi. İnsan incelemesi ve bozuk görevlerin onarımı.</p></div>
+<div class="arrow">→</div>
+<div class="step rise" style="--i:2"><p class="step-num">3</p><p class="step-title">Ortam</p><p class="step-text">Durumlu bir veritabanı, araçlar ve politika belgesi. Ajan yalnız araçlarla veritabanını değiştirebilir.</p></div>
+<div class="arrow">→</div>
+<div class="step rise" style="--i:3"><p class="step-num">4</p><p class="step-title">Kullanıcı simülatörü</p><p class="step-text">Gizli talimatla müşteriyi bir LLM oynar. Seçimi sonucu etkiler; simülatör hataları ayrıca sayılır.</p></div>
+<div class="arrow">→</div>
+<div class="step rise" style="--i:4"><p class="step-num">5</p><p class="step-title">Puanlama</p><p class="step-text">Son veritabanı durumu beklenenle karşılaştırılır; iletilmesi gereken bilgi ve doğal dil iddiaları için LLM yargıç.</p></div>
+<div class="arrow">→</div>
+<div class="step rise" style="--i:5"><p class="step-num">6</p><p class="step-title">Raporlama</p><p class="step-text">Görev başına 3–4 deneme; pass^1 ve pass^k. Bazıları dil tutarlılığı ekler; güven aralığı nadiren verilir.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">Bizim düzenek de bu altı adımı izliyor. Farklar adım 2, 4, 5 ve 6’da; sonraki sayfa adım adım karşılaştırıyor.</p>
+<aside class="notlar">τ-bench’ten beri kabul gören düzenek altı adımdan oluşuyor. Çok dilli uzantılar asıl olarak ikinci adımda ayrışıyor: düz çeviri mi, varlıklarıyla birlikte yerelleştirme mi. Son bir yılda iki konu öne çıktı: kullanıcı simülatörünün seçimi sonuçları oynatıyor, puanlamada da hiçbir şey yapmayan ajanın geçebildiği görevler var.</aside>
+</section>
+
+<section id="karsilastirma" lang="tr">
+<p class="eyebrow">ADIM ADIM KARŞILAŞTIRMA</p>
+<h2 class="title" style="margin-bottom:32px">Ortak iskelet, farklı seçimler</h2>
+<table class="cmp">
+<tr><th style="width:190px">Adım</th><th style="width:240px">τ²-bench</th><th style="width:300px">τ-bench-LILT</th><th style="width:280px">J-τ</th><th style="width:250px">BabelArena</th><th class="on">Bu proje</th></tr>
+<tr><td class="adim">1 Görev kaynağı</td><td>Elle yazılmış; telekom üretilmiş</td><td>τ³-bench, 4 alan</td><td>τ-bench: perakende, havayolu</td><td>τ³ dahil 4 benchmark</td><td class="on">278 görev: 164 BabelArena + 114 proje ve kardeş çevirisi</td></tr>
+<tr><td class="adim">2 Dile uyarlama</td><td>Yok (İngilizce)</td><td>Tam yerelleştirme (veritabanı, talimatlar, beklenen durumlar); tek koşul</td><td>Tam yerelleştirme, 3 kişilik inceleme, görev onarımı; tek koşul</td><td>Alan türüne göre çeviri, 3 doğrulayıcı; tek koşul</td><td class="on"><b>8 kademe:</b> diyalog, araç, veri, ad ve yazım ayrı ayrı; 278/278 doğrulama</td></tr>
+<tr><td class="adim">3 Ortam</td><td>τ² veritabanı ve araçları</td><td>τ³ ortamı</td><td>Yen ve saat dilimi araç koduna işlendi</td><td>Kendi ortamları</td><td class="on">τ² kodu değişmeden; UHeM’de vLLM</td></tr>
+<tr><td class="adim">4 Simülatör</td><td>GPT-4.1</td><td>Gemini 3.5 Flash</td><td>Hata oranı ölçülerek seçildi (açık model)</td><td>Gemini</td><td class="on">Ölçerek seçim + persona denetimi <span class="plan">(plan)</span></td></tr>
+<tr><td class="adim">5 Puanlama</td><td>Son durum + LLM yargıç</td><td>τ³ ölçütleri, yerelleştirilmiş</td><td>Son durum; boş çıktı ajan hatası</td><td>Kendi ölçütleri + dil tutarlılığı</td><td class="on">τ² puanlaması; boş çıktı hata; sabit yargıç <span class="plan">(plan)</span>; boş ajan tabanı</td></tr>
+<tr><td class="adim">6 Raporlama</td><td>pass^k, 4 deneme</td><td>pass^1, pass^4</td><td>3 deneme, ortalama ± ss</td><td>pass^1, pass^3; güven aralığı yok</td><td class="on">pass^1, pass^3; eşleştirilmiş güven aralığı; bedava görevler dahil ve hariç</td></tr>
+</table>
+<aside class="notlar">Altyapıda τ²-bench’e bağlıyız; puanlayıcıya dokunmuyoruz. Böylece sonuçlarımız τ² ailesiyle aynı ölçüyle okunabiliyor. Ayrıştığımız yerler: uyarlamayı tek koşul değil sekiz kademe olarak yapıyoruz; simülatörü J-τ gibi ölçerek seçiyoruz; raporlamaya boş ajan tabanı ve eşleştirilmiş güven aralığı ekliyoruz.</aside>
+</section>
+
+<section id="benzer" class="sand" lang="tr">
+<p class="eyebrow">BENZER VE FARKLI YANLAR</p>
+<h2 class="title" style="margin-bottom:44px">Ölçümü literatürden aldık, karşılaştırmayı inceltiyoruz</h2>
+<div class="twocol">
+<div class="col">
+<p class="col-head blue">Literatürle aynı</p>
+<p class="pt"><b>Puanlama:</b> son veritabanı durumu ve pass^k (τ-bench, τ²-bench).</p>
+<p class="pt"><b>Yerelleştirme:</b> adlar, veritabanı ve talimatlar Türkçeleşir; politika ve araç adları sabit (τ-bench-LILT, J-τ).</p>
+<p class="pt"><b>Alan ayrımı:</b> kimlik ve kodlar korunur, metin çevrilir (BabelArena).</p>
+<p class="pt"><b>Hata kuralı:</b> boş ya da bozuk model çıktısı ajan hatası (J-τ).</p>
+<p class="pt"><b>Dil tutarlılığı:</b> ajanın Türkçeden çıkması ayrıca ölçülür (BabelArena).</p>
+</div>
+<div class="col">
+<p class="col-head">Bizim farkımız</p>
+<p class="pt"><b>Kademeli tasarım:</b> düşüşün diyalogdan mı, araçtan mı, veriden mi, yazımdan mı geldiği ayrışıyor; diğerlerinde tek koşul var.</p>
+<p class="pt"><b>Türkçe güçlükler:</b> gündelik, karaktersiz yazım ve ı’ya göre dengelenmiş Türkçe adlar (K5–K7).</p>
+<p class="pt"><b>Açık modeller, kendi altyapımızda:</b> 20B–120B, UHeM; Türkçe sonuçlar şimdiye kadar ağırlıkla kapalı modellerden.</p>
+<p class="pt"><b>Geçerlilik denetimleri:</b> boş ajan tabanı ve persona denetimi (ABC kontrol listesi, pilot dersi).</p>
+<p class="pt"><b>İstatistik:</b> görev düzeyinde eşleştirilmiş güven aralıkları (Miller 2024).</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="weak"><b>Zayıf yanlarımız:</b> 57 görevin çevirisi model yardımıyla yapıldı, insan incelemesi henüz yazarla sınırlı. Ana düzenek gerçek bir modelle henüz koşulmadı. Yalnızca metin; τ-Multilingual gibi ses yok.</p>
+<aside class="notlar">Ölçme kısmında yenilik iddiamız yok; bilerek literatürün kabul gördüğü puanlamayı kullanıyoruz ki sonuçlar karşılaştırılabilsin. Katkı, karşılaştırmanın inceliğinde: kademeler, Türkçe güçlükler, açık modeller, geçerlilik denetimleri ve istatistik. Zayıf yanları da açıkça söylemek gerekiyor.</aside>
 </section>
 
 <section id="katki" class="sand" lang="tr">
